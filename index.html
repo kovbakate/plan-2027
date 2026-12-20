@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="План 2027">
+<meta name="theme-color" content="#efe4ff">
+<title>Мой план на 2027 год</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9b6ff'/%3E%3Cstop offset='1' stop-color='%237b5bd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z' fill='%23ffd76a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Marck+Script&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<script src="photos.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--font:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;--script:"Marck Script","Segoe Script","Brush Script MT",cursive;--r:24px;--gold:#f2c14e}
+/* ---------- цветовые темы ---------- */
+body[data-c=lavender]{--sky1:#e6d8ff;--sky2:#ffe1f0;--sky3:#f4ecff;--sky4:#fbf0fa;--acc:#7656d1;--acc2:#a487f0;--tint:#efe7ff;--ink:#2f2552;--mut:#7d7199;--soft:#c8b8f2}
+body[data-c=rose]{--sky1:#ffd9e8;--sky2:#ffe8dc;--sky3:#fff0f5;--sky4:#fff6f2;--acc:#cf5a88;--acc2:#ee93b6;--tint:#ffe7f0;--ink:#4a2236;--mut:#9a6f83;--soft:#f3bcd2}
+body[data-c=peach]{--sky1:#ffdcc8;--sky2:#ffe9d6;--sky3:#fff3ea;--sky4:#fff8f0;--acc:#d6764f;--acc2:#f2a582;--tint:#ffece2;--ink:#4b2a1f;--mut:#9a7566;--soft:#f6c7ae}
+body[data-c=mint]{--sky1:#cdeee2;--sky2:#e3f1ff;--sky3:#effaf5;--sky4:#f4fbff;--acc:#2f8f76;--acc2:#6cc3a9;--tint:#dff3ec;--ink:#1d3d35;--mut:#5f8378;--soft:#a9dcca}
+body[data-c=sky]{--sky1:#d6e4ff;--sky2:#ece0ff;--sky3:#f0f5ff;--sky4:#f7f2ff;--acc:#4a72cc;--acc2:#89aaf0;--tint:#e4ecff;--ink:#1f2d52;--mut:#67769a;--soft:#b5c9f4}
+body[data-c=night]{--sky1:#3c2560;--sky2:#552248;--sky3:#1f1531;--sky4:#160f22;--acc:#a98cff;--acc2:#e59ad0;--tint:#ffffff14;--ink:#f7f0ff;--mut:#cbbde0b8;--soft:#6b5596}
+body{font-family:var(--font);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;transition:color .4s;
+ background:radial-gradient(90% 55% at 10% 0%,var(--sky1) 0%,transparent 65%),radial-gradient(80% 50% at 100% 70%,var(--sky2) 0%,transparent 60%),linear-gradient(175deg,var(--sky3),var(--sky4));background-attachment:fixed;
+ --card:#ffffffd9;--card2:#ffffff99;--line:#2f25521a;--chip:#2f25520c;--shadow:0 12px 30px rgba(110,80,190,.14)}
+body[data-c=night]{--card:#ffffff14;--card2:#ffffff0c;--line:#ffffff1f;--chip:#ffffff12;--shadow:0 14px 34px #0007}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+input,select,textarea{outline:0;border:0;background:none}
+::placeholder{color:var(--mut)}
+/* звёздное небо */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky i{position:absolute;color:var(--gold);font-style:normal;text-shadow:0 0 10px #ffd76acc;animation:tw 3.5s ease-in-out infinite}
+.sky i:nth-child(2n){animation-delay:1.2s}.sky i:nth-child(3n){animation-delay:2.1s}
+@keyframes tw{50%{opacity:.35;transform:scale(.8)}}
+.sky b{position:absolute;border-radius:50%;background:#fff;filter:blur(28px);opacity:.55}
+body[data-c=night] .sky b{opacity:.06}
+.wrap{position:relative;z-index:1;max-width:500px;margin:0 auto;min-height:100vh;padding:calc(16px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid #ffffff80;border-radius:var(--r);padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);margin-bottom:12px}
+body[data-c=night] .card{border-color:var(--line)}
+h1{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:20px;font-weight:800}
+h3{font-size:16px;font-weight:800}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0}
+.mut{color:var(--mut)}
+.sm{font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.top{text-align:center;margin:2px 0 16px;position:relative}
+.top h2{font-size:21px}
+.top .sub{font-size:19px;font-weight:700;margin-top:10px;line-height:1.3}
+.top .act{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--acc);font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 22px color-mix(in srgb,var(--acc) 35%,transparent),inset 0 1px 0 #ffffff55;transition:.15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--card);color:var(--acc);box-shadow:var(--shadow);border:1px solid #ffffff90}
+.btn.sm{padding:9px 15px;font-size:13px}
+.btn.wide{width:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;white-space:nowrap}
+button.pill:active{transform:scale(.96)}
+.pill.on{background:var(--acc);color:#fff;border-color:transparent}
+.field{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 14px;width:100%}
+.field:focus{border-color:var(--acc)}
+.bar{height:8px;border-radius:8px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .6s}
+.empty{padding:18px;border:1.5px dashed var(--soft);border-radius:18px;text-align:center;color:var(--mut);font-size:14px}
+.chev{color:var(--mut);font-size:22px;font-weight:600}
+/* нижнее меню */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(480px,calc(100% - 20px));display:flex;background:var(--card);border:1px solid #ffffff90;border-radius:28px;padding:8px 4px 6px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(80,50,150,.18);z-index:30}
+body[data-c=night] .tabs{border-color:var(--line);background:#2a1d3ef0}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;font-size:10.5px;font-weight:700;color:var(--mut);position:relative}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--acc)}
+.tabs button.on::after{content:"";position:absolute;bottom:-3px;width:22px;height:3px;border-radius:3px;background:var(--acc)}
+/* главная */
+.hero-top{position:relative;border-radius:30px;overflow:hidden;padding:22px 18px 18px;margin-bottom:12px;background:linear-gradient(170deg,#ffffff60,#ffffff10);border:1px solid #ffffff80;box-shadow:var(--shadow);min-height:330px}
+body[data-c=night] .hero-top{background:#ffffff0a;border-color:var(--line)}
+.hero-top .title{font-family:var(--script);font-size:64px;line-height:.9;color:var(--ink);transform:rotate(-6deg);transform-origin:left;margin:6px 0 0 4px}
+.hero-top .tag{font-family:var(--script);font-size:21px;color:var(--ink);opacity:.85;transform:rotate(-6deg);margin:14px 0 0 30px;max-width:190px;line-height:1.15}
+.hero-top .girl{position:absolute;right:-6px;bottom:72px;width:200px;height:230px;z-index:1}
+.hero-top .girl svg{width:100%;height:100%}
+.hero-top .city{position:absolute;left:0;right:0;bottom:0;height:150px;opacity:.45;z-index:0}
+.hero-top .title,.hero-top .tag{position:relative;z-index:2}
+.hero-top .btn{position:relative;z-index:3}
+.lvlcard{position:relative;z-index:3;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);margin-top:26px;border:1px solid #ffffff90;text-align:left;width:100%}
+body[data-c=night] .lvlcard{border-color:var(--line)}
+.star{font-size:30px;filter:drop-shadow(0 2px 4px #f2c14e88)}
+.bubble{position:absolute;left:16px;top:258px;background:var(--card);border-radius:16px 16px 16px 4px;padding:9px 12px;font-weight:700;font-size:12.5px;line-height:1.3;max-width:140px;box-shadow:var(--shadow);z-index:3}
+.xpfly{position:fixed;z-index:80;font-weight:900;color:var(--acc);font-size:20px;pointer-events:none;animation:fly 1.1s ease-out forwards;text-shadow:0 2px 8px #fff}
+@keyframes fly{to{transform:translateY(-70px);opacity:0}}
+/* шаги */
+.step{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff90;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+body[data-c=night] .step{border-color:var(--line)}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--soft);flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;transition:.2s;background:var(--card2)}
+.ck.on{background:#3fbf6a;border-color:#3fbf6a;box-shadow:0 4px 10px #3fbf6a55}
+.step .t{flex:1;min-width:0}
+.step .t b{display:block;font-size:14.5px;line-height:1.3;font-weight:700}
+.step .t small{color:var(--acc);font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:4px;margin-top:3px}
+.step.done .t b{opacity:.6}
+.thumb{width:62px;height:62px;border-radius:16px;background-size:cover;background-position:center;flex:none;display:grid;place-items:center;font-size:30px;background-color:var(--tint)}
+.amt{width:60px;text-align:center;padding:7px 4px;border-radius:12px;background:var(--tint);font-weight:800;font-size:14px}
+.lite{font-size:11.5px;font-weight:800;color:var(--mut);padding:3px 0 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.ritual{display:flex;align-items:center;gap:12px;border-radius:24px;padding:18px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#2a1650));box-shadow:0 14px 30px color-mix(in srgb,var(--acc) 40%,transparent);position:relative;overflow:hidden}
+.ritual::after{content:"✦  ✧ ✦";position:absolute;right:70px;top:10px;color:#ffd76a;font-size:12px;letter-spacing:6px;opacity:.8}
+.ritual .moon{font-size:40px;filter:drop-shadow(0 0 12px #ffd76a)}
+.ritual h3{font-size:19px}
+.playb{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:18px;flex:none;box-shadow:0 6px 14px #0003}
+.mrow{display:flex;gap:8px}
+.mrow button{flex:1;padding:12px 4px;border-radius:18px;background:var(--card);border:1px solid #ffffff90;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px}
+body[data-c=night] .mrow button{border-color:var(--line)}
+.mrow button span{font-size:24px}
+.mrow button.on{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff}
+.sect{font-weight:800;font-size:15px;margin:18px 4px 10px;display:flex;align-items:center;gap:8px}
+/* оверлеи */
+.overlay{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.overlay.dim{background:radial-gradient(circle at 50% 30%,#3b2460,#120b1c);color:#f5eaff}
+.overlay.glass{background:#2a1846c8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.timer{font-size:72px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:20px 0}
+.float{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:500px;margin:0 auto;background:var(--sky3);border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:0 -10px 40px #0003;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.shade{position:fixed;inset:0;background:#1a0f2666;z-index:55;animation:fade .2s}
+/* квесты */
+.qc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff90;border-radius:22px;padding:10px 12px 10px 10px;margin-bottom:10px;box-shadow:var(--shadow);width:100%;text-align:left}
+body[data-c=night] .qc{border-color:var(--line)}
+.qc .thumb{width:96px;height:84px;border-radius:16px}
+.qc .t{flex:1;min-width:0}
+.qc b{font-size:17px;font-weight:900;display:block;line-height:1.15}
+.qc small{font-size:12.5px;color:var(--mut);font-weight:600;display:block;margin:3px 0 8px;line-height:1.25}
+.qc .pr{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--mut)}
+.qc .pr .bar{flex:1;height:6px}
+.qc.done{background:linear-gradient(135deg,#fff7dc,#ffe9f3)}
+body[data-c=night] .qc.done{background:#4a3a1e66}
+.tpl{display:flex;gap:12px;align-items:center;padding:10px;border-radius:20px;background:var(--card);border:2px solid transparent;margin-bottom:8px;text-align:left;width:100%;box-shadow:var(--shadow)}
+.tpl.on{border-color:var(--acc)}
+.tpl .thumb{width:58px;height:58px}
+.tpl b{display:block;font-size:15px}
+.tpl small{color:var(--mut);font-size:12px;font-weight:700}
+.stage{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;padding:5px 0}
+.stage.d{opacity:.5;text-decoration:line-through}
+/* карта желаний */
+.boardwrap{display:flex;justify-content:center}
+.board{position:relative;width:100%;max-width:400px;border-radius:24px;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px rgba(80,50,150,.22);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.it{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
+.it.ph{background:#fff;padding:1.6cqw 1.6cqw 6.5cqw;border-radius:.8cqw;box-shadow:0 1.2cqw 3.5cqw #2f255240}
+.it.ph .img{width:100%;height:100%;background-size:cover;background-position:center;border-radius:.4cqw}
+.it.ph::before{content:"";position:absolute;left:50%;top:-2cqw;width:14cqw;height:4.2cqw;transform:translateX(-50%) rotate(-3deg);background:#fff3d6cc;box-shadow:0 .3cqw .8cqw #0001}
+.it.ph .pc{position:absolute;left:0;right:0;bottom:1.2cqw;text-align:center;font-family:var(--script);font-size:4cqw;color:#2f2552;white-space:nowrap;overflow:hidden;padding:0 2cqw}
+.it.ph .note{position:absolute;right:-6cqw;bottom:-5cqw;width:22cqw;height:18cqw;background:#fff4c9;transform:rotate(8deg);box-shadow:0 1cqw 2.5cqw #0002;display:grid;place-items:center;font-family:var(--script);font-size:4.6cqw;color:#2f2552;text-align:center;line-height:1.1}
+.it.ph .note::after{content:"★";position:absolute;right:-2cqw;top:-3cqw;font-size:7cqw;color:var(--gold);text-shadow:0 .3cqw .8cqw #0003;font-family:var(--font)}
+.it.tx{white-space:nowrap;line-height:1.05;text-align:center}
+.it.st{line-height:1}
+.it.sel{outline:2px dashed var(--acc);outline-offset:5px}
+.hdl{position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--acc);box-shadow:0 2px 8px #0003;touch-action:none;z-index:5;display:grid;place-items:center;font-size:12px;color:var(--acc);font-weight:900;font-family:var(--font)}
+.hdl.rs{right:-16px;bottom:-16px;cursor:nwse-resize}
+.hdl.rt{left:50%;top:-38px;transform:translateX(-50%);cursor:grab}
+.seltools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:2px 0 12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs button{aspect-ratio:3/4;border-radius:14px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.thumbs button span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(transparent,#0008);text-align:left}
+.thumbs button.on{outline:3px solid var(--acc);outline-offset:2px}
+.thumbs button.on::after{content:"♡";position:absolute;top:6px;right:8px;color:#fff;font-size:20px;font-weight:900;text-shadow:0 1px 4px #0006}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stk button{font-size:30px;padding:8px 0;border-radius:14px;background:var(--card2)}
+.bgs{display:flex;gap:8px;flex-wrap:wrap}
+.bgs button{width:52px;height:52px;border-radius:14px;border:3px solid transparent;box-shadow:var(--shadow)}
+.bgs button.on{border-color:var(--acc)}
+/* героиня */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.hgirl{position:relative;min-height:380px}
+.hgirl svg{width:100%;height:380px}
+.mini{background:var(--card);border:1px solid #ffffff90;border-radius:20px;padding:12px;box-shadow:var(--shadow);margin-bottom:10px}
+body[data-c=night] .mini{border-color:var(--line)}
+.srow{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;font-weight:700;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow b{margin-left:auto;font-weight:900}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themes button{border-radius:18px;padding:10px 6px;background:var(--card2);border:2px solid transparent;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px}
+.themes button i{width:44px;height:44px;border-radius:50%;display:block;box-shadow:inset 0 0 0 3px #fff,0 4px 10px #0002}
+.themes button.on{border-color:var(--acc)}
+/* фото-карточки и лаймовые кнопки как в референсе */
+.btn.lime{background:linear-gradient(180deg,#ecfc9a,#c8ea4c);color:#2f2552;box-shadow:0 10px 22px #b6d93f55,inset 0 1px 0 #ffffffaa}
+.photo-card{color:#fff;background-size:cover;background-position:center;border:0!important}
+.hero-top.photo-card .title,.hero-top.photo-card .tag{color:#fff;text-shadow:0 2px 12px #2a144d99}
+.hero-top.photo-card .lvlcard{background:#ffffff26;color:#fff;border-color:#ffffff40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-top.photo-card .lvlcard .chev{color:#fff}
+.hero-top.photo-card .lvlcard .bar{background:#ffffff40}
+.ritual.photo-card::after{display:none}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wtile{position:relative;aspect-ratio:1/1.05;border-radius:22px;overflow:hidden;background-size:cover;background-position:center;text-align:left;box-shadow:var(--shadow);color:#fff}
+.wtile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#2a144dd9)}
+.wtile span{position:absolute;left:12px;right:12px;bottom:11px}
+.wtile b{display:block;font-size:16px;font-weight:900;line-height:1.15}
+.wtile small{display:block;font-size:11.5px;font-weight:700;opacity:.85;margin-top:2px}
+.wtile em{position:absolute;top:10px;right:10px;font-style:normal;background:#fff;color:var(--acc);font-weight:900;font-size:12px;padding:4px 9px;border-radius:99px}
+.wtile.has{outline:3px solid var(--acc);outline-offset:-3px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgrid button{position:relative;aspect-ratio:3/4;border-radius:18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:var(--shadow)}
+.pgrid button span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(transparent,#0009);text-align:left}
+.pgrid button i{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:#ffffffd0;color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:900}
+.pgrid button.on{outline:4px solid var(--acc);outline-offset:-4px}
+.pgrid button.on i{background:var(--acc);color:#fff}
+.pgrid .add{background:var(--card);border:2px dashed var(--soft);display:grid;place-items:center;color:var(--acc);font-weight:900;font-size:14px;box-shadow:none}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--acc);font-size:15px;padding:4px 0}
+.mini-board{width:120px;flex:none;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.only-check{display:none}
+.it.af{white-space:normal;text-align:center;background:#ffffffe6;color:#2f2552;font-family:var(--script);padding:1.6cqw 3.2cqw;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw #2f255230;line-height:1.15}
+.tips{background:var(--tint);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;font-weight:600}
+.tips b{color:var(--acc)}
+.afftips .w{color:#c2456f;font-size:12.5px;font-weight:700;margin-top:6px;line-height:1.4}
+.afftips .ok{color:#2f8f5b;font-size:12.5px;font-weight:800;margin-top:6px}
+.paper{background:#fffdf7;background-image:repeating-linear-gradient(transparent,transparent 31px,#e9e1f5 32px);background-position:0 12px;border-radius:18px;padding:18px;box-shadow:var(--shadow);color:#2f2552}
+.paper textarea,.paper .txt{display:block;width:100%;min-height:300px;font-family:var(--script);font-size:22px;line-height:32px;resize:vertical;color:#2f2552;white-space:pre-wrap;background:transparent}
+.envelope{position:relative;width:min(300px,80vw);aspect-ratio:1.45;margin:14px auto 18px;background:linear-gradient(160deg,#f5ecff,#e4d6ff);border-radius:14px;box-shadow:0 18px 40px rgba(80,50,150,.25);overflow:hidden}
+.envelope::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(160deg,#ecdfff,#d3c0fa);clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 4px 10px #0002}
+.envelope::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#c9b4f3 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#c9b4f3 50%,transparent 50.4%)}
+.seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e46a92,#a3264f);color:#fff;display:grid;place-items:center;font-size:26px;z-index:2;box-shadow:0 4px 10px #0004}
+.count{font-size:56px;font-weight:900;color:var(--acc);line-height:1}
+.aff{position:relative;z-index:2;font-family:var(--script);font-size:27px;line-height:1.2;color:#fff;text-align:center;margin:56px 6px 0;text-shadow:0 2px 14px #2a144d}
+.hero-top{min-height:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips .pill{padding:6px 10px;font-size:12px}
+.amtrow{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;font-weight:700;color:var(--mut)}
+/* итоги */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid #ffffff90;border-radius:22px;padding:16px 10px;text-align:center;box-shadow:var(--shadow)}
+body[data-c=night] .tile{border-color:var(--line)}
+.tile .e{font-size:34px;line-height:1}
+.tile b{display:block;font-size:26px;font-weight:900;margin-top:6px}
+.tile small{display:block;font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.2}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,10px);gap:3px;overflow-x:auto;padding-bottom:6px}
+.heat i{width:10px;height:10px;border-radius:3px;background:var(--tint)}
+.heat i.l1{background:var(--soft)}.heat i.l2{background:var(--acc2)}.heat i.l3{background:var(--acc)}.heat i.l4{background:#f29bc0}
+.heat i.t{outline:2px solid var(--gold)}
+.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.medal{text-align:center;padding:12px 6px;border-radius:18px;background:var(--card2)}
+.medal .e{font-size:30px;width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#fff3c9,#ffd9e8);box-shadow:0 0 0 3px var(--gold)}
+.medal.off .e{filter:grayscale(1);opacity:.35;box-shadow:none;background:var(--chip)}
+.medal b{font-size:12px;display:block;line-height:1.2}
+.medal small{font-size:10.5px;color:var(--mut);display:block;margin-top:3px;line-height:1.2}
+/* онбординг */
+.ob{min-height:calc(100vh - 60px);display:flex;flex-direction:column}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 16px}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--soft);transition:.3s}
+.dots i.on{width:24px;background:var(--acc)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.looks button{border-radius:18px;background:var(--card);border:2px solid transparent;padding:6px 0 8px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
+.looks button.on{border-color:var(--acc)}
+.looks svg{width:100%;height:92px}
+.colors{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.colors button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0002}
+.colors button.on{box-shadow:0 0 0 3px var(--acc)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);background:#2f2552;color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;transition:.3s;z-index:90;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.conf{position:fixed;top:-20px;width:9px;height:13px;border-radius:2px;z-index:95;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body data-c="lavender">
+<div class="sky" id="sky"></div>
+<div class="wrap" id="app"></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="toast" id="toast"></div>
+<input type="file" id="upPhoto" accept="image/*" multiple hidden>
+<input type="file" id="upJson" accept=".json" hidden>
+<script>
+/* ============ утилиты ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>key(new Date());
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,a,b,c)=>{n=Math.abs(Math.round(n))%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m===1)return a;return c};
+const fmt=n=>Number(n).toLocaleString('ru',{maximumFractionDigits:1});
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const TG=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
+
+/* ============ справочники ============ */
+const STATS={str:['⚡','Сила'],wis:['📖','Мудрость'],harm:['💗','Гармония'],rich:['💎','Богатство'],soul:['🌸','Душа'],art:['🎨','Творчество']};
+const TPL=[
+ {id:'run10',icon:'👟',img:'1711598850173-0b0a0f69b4f4',title:'10 км',sub:'Пробежать без остановки',stat:'str',type:'best',unit:'км',target:10,final:'Забег 10 км без остановки',step:'Бег + ходьба 20–30 минут',ask:'км',amount:2,light:'Прогулка 15 минут',lightAmount:0,titles:[[3,'Начинающая бегунья'],[5,'Бегунья 5 км'],[10,'Покорительница 10 км']]},
+ {id:'split',icon:'🤸‍♀️',img:'1606902965551-dce093cda6e7',title:'Шпагат',sub:'Сесть на продольный шпагат',stat:'str',type:'count',unit:'тренировок',target:48,final:'Продольный шпагат',step:'Растяжка 15 минут',amount:1,light:'Растяжка 5 минут',lightAmount:1,titles:[[24,'Гибкая, как кошка'],[48,'Шпагатница']]},
+ {id:'books',icon:'📚',img:'1543233604-3baca4d35513',title:'24 книги',sub:'Прочитать за год',stat:'wis',type:'sum',unit:'стр.',target:6000,final:'24 книги за год',step:'Прочитать 20 страниц книги',ask:'стр.',amount:20,light:'Прочитать 5 страниц',lightAmount:5,titles:[[500,'Читательница'],[3000,'Книжница'],[6000,'Начитанная']]},
+ {id:'night',icon:'🌙',img:'1663811397207-418a92396ad5',title:'Чтение перед сном',sub:'200 уютных вечеров с книгой',stat:'wis',type:'count',unit:'вечеров',target:200,final:'200 вечеров с книгой',step:'Почитать перед сном',ritual:true,amount:1,light:'5 минут с книгой',lightAmount:1,titles:[[50,'Ночная читательница']]},
+ {id:'eng',icon:'🇬🇧',img:'1769794371055-54436b54577e',title:'Английский B1',sub:'15 минут в день',stat:'wis',type:'count',unit:'занятий',target:250,final:'Уровень B1',step:'15 минут английского',amount:1,light:'Выучить 5 слов',lightAmount:1,titles:[[250,'Speaks English']]},
+ {id:'yoga',icon:'🧘‍♀️',img:'1506126613408-eca07ce68773',title:'100 дней йоги',sub:'Забота о себе',stat:'harm',type:'count',unit:'дней',target:100,final:'100 дней практики',step:'Йога или медитация 10 минут',amount:1,light:'3 минуты дыхания',lightAmount:1,titles:[[100,'Дзен-мастер']]},
+ {id:'sleep',icon:'😴',img:'1635435605591-217d993deb88',title:'Сон до 23:00',sub:'200 ранних вечеров',stat:'harm',type:'count',unit:'вечеров',target:200,final:'200 ранних вечеров',step:'Лечь спать до 23:00',amount:1,light:'Лечь до 23:30',lightAmount:0,titles:[[200,'Королева сна']]},
+ {id:'care',icon:'🧴',img:'1603077864615-538e955d1ad1',title:'Уход за собой',sub:'Ритуал красоты каждый день',stat:'harm',type:'count',unit:'дней',target:100,final:'100 дней ухода',step:'Сделать утренний ритуал красоты',amount:1,light:'Хотя бы вечерний уход',lightAmount:1,titles:[[100,'Сияющая']]},
+ {id:'money',icon:'💰',img:'1593672715438-d88a70629abe',title:'Подушка',sub:'Финансовая свобода',stat:'rich',type:'sum',unit:'₽',target:100000,final:'Своя подушка безопасности',step:'Отложить денежку',ask:'₽',amount:1000,light:'Отложить 100 ₽',lightAmount:100,titles:[[50000,'Копилочка'],[100000,'Финансово свободная']]},
+ {id:'trip',icon:'✈️',img:'1545132147-d037e6c54cfd',title:'Путешествие мечты',sub:'Шаг за шагом к поездке',stat:'soul',type:'check',unit:'этапов',stages:['Выбрать место мечты','Накопить на поездку','Купить билеты','Забронировать жильё','Поехать!'],final:'Поездка мечты',step:'',amount:1,light:'Посмотреть идеи для поездки',lightAmount:0,titles:[[5,'Путешественница']]},
+ {id:'hobby',icon:'🎨',img:'1623697899811-f2403f50685e',title:'Своё хобби',sub:'Время для творчества',stat:'art',type:'count',unit:'занятий',target:100,final:'Готовая работа',step:'Хобби 30 минут',amount:1,light:'Хобби 10 минут',lightAmount:1,titles:[[100,'Мастерица']]},
+];
+const LOOKS=[
+ {name:'Мила',skin:'#f8d9c4',hair:'bob',hc:'#5a3825'},
+ {name:'Лея',skin:'#eab896',hair:'long',hc:'#2b1b17'},
+ {name:'Ника',skin:'#fde3d2',hair:'bun',hc:'#c98a4f'},
+ {name:'Ава',skin:'#8d5a3b',hair:'curly',hc:'#1f1410'},
+ {name:'Соня',skin:'#f3cdb0',hair:'pony',hc:'#b5582e'},
+ {name:'Вера',skin:'#dba57c',hair:'pixie',hc:'#4a2f5e'}];
+const OUTFITS=['#b9a3f0','#f4a6c6','#ffbc9a','#9fdcc4','#9cc3f5','#f2c76b'];
+const THEMES=[['lavender','Лаванда','linear-gradient(140deg,#e6d8ff,#a487f0)'],['rose','Пудра','linear-gradient(140deg,#ffd9e8,#ee93b6)'],['peach','Персик','linear-gradient(140deg,#ffdcc8,#f2a582)'],['mint','Мята','linear-gradient(140deg,#cdeee2,#6cc3a9)'],['sky','Небо','linear-gradient(140deg,#d6e4ff,#89aaf0)'],['night','Ночь','linear-gradient(140deg,#3c2560,#a98cff)']];
+const CATS={travel:'✈️ Путешествия',home:'🔑 Дом и ключи',car:'🚗 Машина',wedding:'💍 Свадьба',family:'👶 Дети',love:'💞 Любовь',money:'💰 Деньги',health:'🧘‍♀️ Здоровье',beauty:'🌸 Красота',joy:'☕ Радость',growth:'🎓 Развитие'};
+const BGS=[['Лаванда',['#efe4ff','#ffe3ec']],['Закат',['#ffd6c2','#f6b3cf','#c7b1f5']],['Ночь',['#2b1d4d','#5b2d63']],['Роза',['#fff0f3','#ffc9d9']],['Мята',['#e6fbf2','#d4ecff']],['Шампань',['#fff8e7','#f6e0c3']],['Белый',['#ffffff','#fbf7ff']]];
+const bgCss=i=>`linear-gradient(160deg,${BGS[i][1].join(',')})`;
+const PHRASES=['Мой 2027','Мечтай. Визуализируй. Сбывай ♡','Мой лучший год','Я путешествую','Финансовая свобода','Я в гармонии','Любовь и семья','Я могу всё','Сбудется!'];
+const STICKERS=['★','✨','💖','🌸','🌙','🦋','🌴','✈️','🏡','💰','📚','🏃‍♀️','🧘‍♀️','💍','🐶','☕','🎄','🥂'];
+const TXCOLORS=['#2f2552','#ffffff','#e5b14a','#d9638f','#7656d1'];
+const RATIOS={'9:16':16/9,'1:1':1,'A4':1.414};
+const ICON={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>',
+ quests:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0zM16 5h3a3 3 0 0 1-3 4M8 5H5a3 3 0 0 0 3 4M12 12v4M8 21h8l-1-5H9z"/></svg>',
+ hero:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+ results:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 20v-6M12 20V6M18 20v-9"/></svg>'};
+
+/* ============ данные ============ */
+const LS='plan2027';
+function blank(){return{v:1,hero:null,color:'lavender',quests:[],log:{},board:{ratio:'9:16',bg:0,items:[]},medals:{}}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.v){if(s.theme==='dark'&&!s.color)s.color='night';return Object.assign(blank(),s)}}catch(e){}return blank()}
+let S=load();
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){if(!save.w){save.w=1;toast('Браузер не даёт сохранять — открой в Safari или Chrome')}}checkMedals()}
+const day=k=>S.log[k]||(S.log[k]={steps:{},rit:{}});
+const dget=k=>S.log[k]||{steps:{},rit:{}};
+
+/* ---- фото ---- */
+const STOCKS=(window.STOCK||[]);
+const USER={};
+let idb=null;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('plan2027',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function idbAll(){return new Promise(r=>{if(!idb)return r();const rq=idb.transaction('photos').objectStore('photos').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){USER[c.key]=c.value;c.continue()}else r()};rq.onerror=()=>r()})}
+function idbPut(k,v){USER[k]=v;if(idb)idb.transaction('photos','readwrite').objectStore('photos').put(v,k)}
+function idbDel(k){delete USER[k];if(idb)idb.transaction('photos','readwrite').objectStore('photos').delete(k)}
+function srcOf(s){if(!s)return'';if(s.startsWith('s:')){const p=STOCKS.find(x=>x.id===s.slice(2));return p?p.s:''}if(s.startsWith('u:'))return USER[s.slice(2)]||'';return s}
+const imgOf=q=>q.cover?srcOf(q.cover):q.img?srcOf('s:'+q.img):'';
+const thumb=(q,cls='thumb')=>{const s=imgOf(q);return s?`<div class="${cls}" style="background-image:url(${s})"></div>`:`<div class="${cls}">${q.icon}</div>`};
+
+/* ============ расчёты ============ */
+const qById=id=>S.quests.find(q=>q.id===id);
+const qTarget=q=>q.type==='check'?q.stages.length:q.target;
+function qProgress(q){let v=0;for(const k in S.log){const st=S.log[k].steps[q.id];if(!st)continue;if(q.type==='best')v=Math.max(v,st.amount||0);else v+=st.amount||0}return v}
+const qPct=q=>Math.min(1,qProgress(q)/qTarget(q));
+const qStages=q=>Math.min(4,Math.floor(qPct(q)*4+1e-9));
+const qDone=q=>qPct(q)>=1;
+function xpTotal(){let x=0;for(const k in S.log){const d=S.log[k];for(const id in d.steps)x+=d.steps[id].xp||0;x+=(d.rit.mXp||0)+(d.rit.nXp||0)}
+  for(const q of S.quests){x+=qStages(q)*100;if(qDone(q))x+=500}return x+S.board.items.filter(i=>i.done).length*200}
+function levelOf(xp){let l=1,need=100;while(xp>=need){xp-=need;l++;need=100+(l-1)*25}return{l,cur:xp,need}}
+function statXp(stat){let x=0;for(const q of S.quests){if(q.stat!==stat)continue;for(const k in S.log){const st=S.log[k].steps[q.id];if(st)x+=st.xp||0}x+=qStages(q)*100}
+  for(const k in S.log){if(stat==='harm')x+=S.log[k].rit.mXp||0;if(stat==='wis')x+=S.log[k].rit.nXp||0}if(stat==='soul')x+=S.board.items.filter(i=>i.done).length*100;return x}
+const activeDay=k=>{const d=dget(k);return Object.keys(d.steps).length>0||!!d.rit.mXp||!!d.rit.nXp};
+function streak(){let d=new Date();if(!activeDay(key(d)))d=addDays(d,-1);let n=0;while(activeDay(key(d))){n++;d=addDays(d,-1)}return n}
+function bestStreak(){const ks=Object.keys(S.log).filter(activeDay).sort();let b=0,r=0,p=null;for(const k of ks){r=p&&key(addDays(fromKey(p),1))===k?r+1:1;b=Math.max(b,r);p=k}return b}
+function mood(){if(activeDay(today()))return'happy';if(activeDay(key(addDays(new Date(),-1))))return'calm';return Object.keys(S.log).length?'miss':'calm'}
+function titles(){const out=[];for(const q of S.quests){const t=TPL.find(x=>x.id===q.tpl);const p=qProgress(q);(t?t.titles:[[qTarget(q),'Мастерица: '+q.title]]).forEach(([v,n])=>{if(p>=v)out.push(n)})}return out}
+const levelTitle=l=>l>=20?'Легенда 2027':l>=10?'Героиня года':l>=5?'Искательница':l>=2?'Мечтательница':'Начало пути';
+const ACCS=[[2,'Серёжки'],[4,'Цветок в волосах'],[7,'Сияние вокруг'],[10,'Диадема']];
+
+/* ============ героиня (SVG) ============ */
+function heroSVG(h,opt={}){
+  const L=LOOKS[h.look]||LOOKS[0],c=h.color||OUTFITS[0],lv=opt.level||1,m=opt.mood||'happy',hc=L.hc,sk=L.skin;
+  const back={bob:`<path d="M54 96Q54 44 100 44Q146 44 146 96L148 128Q134 136 124 124L76 124Q66 136 52 128Z" fill="${hc}"/>`,
+    long:`<path d="M52 96Q52 42 100 42Q148 42 148 96L156 186Q100 198 44 186Z" fill="${hc}"/>`,
+    bun:`<circle cx="100" cy="40" r="20" fill="${hc}"/><path d="M56 96Q56 46 100 46Q144 46 144 96Z" fill="${hc}"/>`,
+    curly:[[62,70],[100,50],[138,70],[54,102],[146,102],[58,132],[142,132],[80,52],[120,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="${hc}"/>`).join(''),
+    pony:`<path d="M56 96Q56 46 100 46Q144 46 144 96Z" fill="${hc}"/><path d="M138 62Q178 70 168 128Q162 150 150 160Q160 120 140 92Z" fill="${hc}"/>`,
+    pixie:`<path d="M58 96Q56 48 100 48Q144 48 142 96Z" fill="${hc}"/>`}[L.hair];
+  const front={bob:`<path d="M60 92Q62 54 100 52Q138 54 140 92Q124 70 104 72Q82 70 60 92Z" fill="${hc}"/>`,
+    long:`<path d="M58 96Q60 52 100 50Q140 52 142 96Q130 66 96 66Q76 74 58 96Z" fill="${hc}"/>`,
+    bun:`<path d="M60 90Q64 56 100 54Q136 56 140 90Q118 72 100 74Q82 72 60 90Z" fill="${hc}"/>`,
+    curly:`<path d="M60 88Q66 58 100 56Q134 58 140 88Q122 72 100 76Q78 72 60 88Z" fill="${hc}"/>`,
+    pony:`<path d="M60 90Q64 54 100 52Q136 54 140 90Q112 64 90 70Q74 76 60 90Z" fill="${hc}"/>`,
+    pixie:`<path d="M58 92Q60 50 104 52Q142 56 142 86Q120 64 96 70Q80 80 58 92Z" fill="${hc}"/>`}[L.hair];
+  const eyes=m==='miss'?`<path d="M80 104q6-5 12 0M108 104q6-5 12 0" stroke="#3b2a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`:
+    `<ellipse cx="86" cy="102" rx="5" ry="6" fill="#3b2a3a"/><ellipse cx="114" cy="102" rx="5" ry="6" fill="#3b2a3a"/><circle cx="88" cy="100" r="1.8" fill="#fff"/><circle cx="116" cy="100" r="1.8" fill="#fff"/><path d="M79 95l-3-3M121 95l3-3" stroke="#3b2a3a" stroke-width="2" stroke-linecap="round"/>`;
+  const mouth=m==='happy'?`<path d="M90 118q10 10 20 0" stroke="#c2456f" stroke-width="3.5" fill="#f58aa8" stroke-linecap="round"/>`:m==='calm'?`<path d="M92 119q8 5 16 0" stroke="#c2456f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`:`<path d="M93 122q7-4 14 0" stroke="#c2456f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  const acc=(lv>=7?`<g fill="#f2c14e">${[[34,70],[168,60],[30,150],[172,150],[150,26]].map(([x,y])=>`<path d="M${x} ${y-8}l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>`).join('')}</g>`:'')+
+    (lv>=2?`<circle cx="58" cy="114" r="4" fill="#f2c14e"/><circle cx="142" cy="114" r="4" fill="#f2c14e"/>`:'')+
+    (lv>=4?`<g transform="translate(130 58)"><circle r="7" fill="#ff8fb8"/><circle cx="-7" cy="-3" r="5" fill="#ffb3cf"/><circle cx="6" cy="-6" r="5" fill="#ffb3cf"/><circle r="3" fill="#f2c14e"/></g>`:'')+
+    (lv>=10?`<path d="M76 52l8-14 8 10 8-16 8 16 8-10 8 14z" fill="#f2c14e" stroke="#e0a83a" stroke-width="2"/><circle cx="100" cy="36" r="3" fill="#ff8fb8"/>`:'');
+  return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">${opt.bg?`<circle cx="100" cy="128" r="94" fill="${c}" opacity=".25"/>`:''}${back}
+   <path d="M86 140h28v16H86z" fill="${sk}"/>
+   <path d="M64 156Q100 140 136 156L152 230Q100 242 48 230Z" fill="${c}"/>
+   <path d="M64 156Q100 140 136 156L140 172Q100 160 60 172Z" fill="#fff" opacity=".25"/>
+   <path d="M86 154Q100 168 114 154" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M68 162Q50 188 56 208" stroke="${c}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M132 162Q150 188 144 208" stroke="${c}" stroke-width="15" fill="none" stroke-linecap="round"/>
+   <circle cx="56" cy="212" r="7" fill="${sk}"/><circle cx="144" cy="212" r="7" fill="${sk}"/>
+   <circle cx="100" cy="100" r="42" fill="${sk}"/>${front}${eyes}
+   <ellipse cx="76" cy="114" rx="7" ry="4.5" fill="#ff9fb8" opacity=".55"/><ellipse cx="124" cy="114" rx="7" ry="4.5" fill="#ff9fb8" opacity=".55"/>${mouth}${acc}</svg>`;
+}
+const CITY=`<svg class="city" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice"><g fill="var(--soft)">
+ <rect x="10" y="70" width="26" height="80" rx="3"/><rect x="40" y="40" width="20" height="110" rx="3"/><path d="M50 14l6 26H44z"/><rect x="64" y="85" width="30" height="65" rx="3"/>
+ <rect x="98" y="55" width="22" height="95" rx="3"/><rect x="124" y="96" width="34" height="54" rx="3"/><rect x="250" y="80" width="26" height="70" rx="3"/>
+ <rect x="280" y="50" width="18" height="100" rx="3"/><path d="M289 22l5 28h-10z"/><rect x="302" y="90" width="32" height="60" rx="3"/><rect x="338" y="64" width="24" height="86" rx="3"/><rect x="366" y="100" width="34" height="50" rx="3"/></g></svg>`;
+
+/* ============ интерфейс ============ */
+let tab=location.hash.slice(1)||'today', ob={step:0,look:0,color:OUTFITS[0],name:'',picked:[],quests:['books','run10','yoga']};
+let sel=null, pcat='travel', ptab='photos', showAll=false;
+const TABS=[['today','Сегодня'],['quests','Цели'],['board','Карта желаний'],['results','Итоги'],['hero','Профиль']];
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+function xpFly(n,el){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2};const f=document.createElement('div');f.className='xpfly';f.textContent=`+${n} опыта`;f.style.left=Math.min(innerWidth-120,r.left-20)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
+function confetti(){const cs=['#b39cff','#f29bc0','#ffbf9e','#f2c14e','#9fdcc4','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%6];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
+function drawSky(){const st=[[6,8,18],[88,6,22],[94,30,12],[4,40,14],[80,52,16],[12,70,11],[92,78,20],[50,3,12],[30,90,10],[70,95,14]];
+  $('#sky').innerHTML=st.map(([x,y,s])=>`<i style="left:${x}%;top:${y}%;font-size:${s}px">✦</i>`).join('')+`<b style="left:-10%;bottom:-6%;width:60%;height:22%"></b><b style="right:-14%;bottom:8%;width:55%;height:20%"></b>`}
+
+function render(){
+  document.body.dataset.c=S.color;
+  $('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--sky3').trim()||'#efe4ff';
+  if(!S.hero){$('#tabs').style.display='none';$('#app').innerHTML=vOnboard();return}
+  $('#tabs').style.display='';
+  $('#tabs').innerHTML=TABS.map(([id,t])=>`<button class="${tab===id?'on':''}" data-tab="${id}">${ICON[id]}${t}</button>`).join('');
+  $('#app').innerHTML=({today:vToday,quests:vQuests,hero:vHero,board:vBoard,results:vResults}[tab]||vToday)();
+  if(tab==='board')bindBoard();
+}
+
+/* ---------- онбординг ---------- */
+function vOnboard(){
+  const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${ob.step===i?'on':''}"></i>`).join('')}</div>`;
+  if(ob.step===0)return `<div class="ob">${dots}<div class="top" style="margin-top:20px"><div class="script" style="font-size:64px;color:var(--acc);line-height:1">Мой 2027 ♡</div><p class="sub">Маленькие шаги —<br>к большой мечте</p></div>
+   <h3 style="margin:10px 4px 8px">Как тебя зовут?</h3>
+   <input class="field" id="obName" placeholder="Твоё имя" value="${esc(ob.name)}" style="background:var(--card);font-size:17px;padding:14px 16px">
+   <h3 style="margin:20px 4px 10px">Выбери цвет приложения</h3>
+   <div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-obtheme="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div>
+   <button class="btn wide" style="margin-top:22px" data-obnext="1">Дальше ✦</button></div>`;
+  if(ob.step===1)return `<div class="ob">${dots}<div class="top"><h2>Карта желаний</h2><p class="sub">Мечтай. Визуализируй.<br>Сбывай ♡</p><p class="mut sm" style="margin-top:6px">Пролистай темы и отметь ♡ то, о чём мечтаешь</p></div>
+   ${STOCKS.length?WTHEMES.map(([id,nm,s])=>`<h3 style="margin:14px 4px 8px">${nm} <span class="mut sm" style="font-weight:700">· ${s}</span></h3><div class="ptabs" style="gap:8px">${STOCKS.filter(p=>p.c===id).map(p=>`<button class="pgridb ${ob.picked.includes(p.id)?'on':''}" style="flex:none;width:116px;aspect-ratio:3/4;border-radius:16px;background:center/cover url(${p.s});position:relative;${ob.picked.includes(p.id)?'outline:4px solid var(--acc);outline-offset:-4px':''}" data-obpick="${p.id}"><span style="position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:${ob.picked.includes(p.id)?'var(--acc)':'#ffffffd0'};color:${ob.picked.includes(p.id)?'#fff':'var(--acc)'};display:grid;place-items:center;font-weight:900">${ob.picked.includes(p.id)?'♥':'♡'}</span></button>`).join('')}</div>`).join(''):'<div class="empty">Нет файла photos.js рядом с приложением. Карту можно собрать позже из своих фото.</div>'}
+   <div style="position:sticky;bottom:12px;margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-obnext="2" data-skip="1">Позже</button><button class="btn" style="flex:1" data-obnext="2">Выбрано ${ob.picked.length} · дальше</button></div></div>`;
+  if(ob.step===2)return `<div class="ob">${dots}<div class="top"><h2>Цели года</h2><p class="sub">Большие цели<br>для счастливой тебя ♡</p><p class="mut sm" style="margin-top:6px">Выбери до 5</p></div>
+   ${TPL.map(t=>`<button class="tpl ${ob.quests.includes(t.id)?'on':''}" data-obq="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="font-size:22px;color:var(--acc)">${ob.quests.includes(t.id)?'♥':'＋'}</span></button>`).join('')}
+   <div style="position:sticky;bottom:12px;margin-top:6px"><button class="btn wide" data-obnext="3" ${ob.quests.length?'':'disabled style="opacity:.5"'}>Выбрано ${ob.quests.length} из 5 · дальше</button></div></div>`;
+  return `<div class="ob" style="justify-content:center;text-align:center">${dots}<div class="float" style="font-size:96px;filter:drop-shadow(0 8px 20px #f2c14e88)">✨</div>
+   <div class="script" style="font-size:44px;color:var(--acc);margin-top:8px">${esc(ob.name||'Всё')}, всё готово!</div><p class="mut" style="margin:8px 0 22px">Маленькие шаги — к большой мечте. Первый шаг ждёт на экране «Сегодня».</p>
+   <button class="btn wide" data-obfinish="1">✦ Начать мой 2027</button></div>`;
+}
+function finishOnboard(){
+  S.hero={name:ob.name.trim()||'Красотка',created:today()};
+  S.quests=ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id)));
+  if(ob.picked.length){S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout();S.board.laid=true}
+  tab='today';location.hash='today';save();render();confetti();
+}
+function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
+
+/* ---------- сегодня ---------- */
+function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
+function speech(m){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)),goal=Math.min(3,act.length),done=act.filter(q=>d.steps[q.id]).length;
+  if(m==='miss')return'Я скучала! Давай сделаем один маленький шаг 🥺';
+  if(goal&&done>=goal)return'Все шаги на сегодня сделаны! Горжусь нами 💜';
+  if(done)return`Отлично идём! Ещё ${goal-done} — и день закрыт ✨`;
+  return[`${greet()}, ${S.hero.name}! Пара шагов к мечте?`,'Ты делаешь свой 2027 особенным ♡','Я готова! С чего начнём?'][new Date().getDate()%3]}
+const AFFIRM=['Я притягиваю свои мечты','Каждый день я ближе к цели','Я заслуживаю самого лучшего','Маленькие шаги — большие перемены','Мой 2027 — мой лучший год','Я верю в себя и свои силы','Я выбираю себя и свою мечту'];
+function vToday(){
+  const k=today(),d=dget(k),xp=xpTotal(),L=levelOf(xp),light=!!d.lightMode,bg=STOCKS.find(p=>p.c==='bg');
+  const act=S.quests.filter(q=>!qDone(q)&&!q.ritual),list=showAll?act:act.slice(0,3),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
+  const stepRow=q=>{const st=d.steps[q.id],base=q.type==='check'?q.stages[Math.min(qProgress(q),q.stages.length-1)]:q.step,label=light&&q.light&&!st?q.light:base;
+    return `<div class="step ${st?'done':''}">${st?`<button class="ck on" data-undo="${q.id}" title="Отменить">✓</button>`:`<button class="ck" data-do="${q.id}" aria-label="Отметить"></button>`}
+     <div class="t"><b>${esc(label)}</b><small>${st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title)}</small>${!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:''}</div>${thumb(q)}</div>`};
+  const r=d.rit,mo=r.water&&r.move&&r.intent;
+  return `<div class="hero-top ${bg?'photo-card':''}" style="${bg?`background-image:linear-gradient(180deg,rgba(46,24,84,.25),rgba(70,36,120,.55) 55%,rgba(60,30,110,.85)),url(${bg.s})`:''}">${bg?'':CITY}
+   <div class="title">Мой<br>&nbsp;&nbsp;2027 ♡</div><div class="tag">Маленькие шаги — к большой мечте ♡</div>
+   <div class="aff">✦ ${esc(aff)} ✦</div>
+   <button class="lvlcard" data-tab="hero"><span class="star">⭐</span><span style="flex:1"><span class="sm" style="font-weight:700">Твой уровень</span><br><b>${L.l} · ${fmt(xp)} опыта</b><div class="bar" style="margin-top:6px;height:5px"><i style="width:${L.cur/L.need*100}%"></i></div></span><span class="chev">›</span></button>
+   <button class="btn lime wide" style="margin-top:10px" data-tab="quests">Мой план на год ♡</button></div>
+  ${S.letter&&!S.letter.opened&&daysTo(S.letter.open)<=0?`<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px" data-letter><span class="moon">💌</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm" style="opacity:.9;font-weight:700">Написано ${longDate(S.letter.written)}</span></span><span class="playb">›</span></button>`:''}
+  <div class="top" style="margin:18px 0 10px"><h2>Сегодня</h2><p class="sub" style="font-size:17px">${greet()}, ${esc(S.hero.name)} ♡</p></div>
+  <div class="row" style="margin:0 2px 10px"><span class="mut sm" style="font-weight:800">Шаги к целям · ${list.filter(q=>d.steps[q.id]).length} из ${list.length}</span><span class="sp"></span>${streak()?`<span class="pill">🔥 ${streak()}</span>`:''}<button class="pill ${light?'on':''}" data-act="lightday">🕯 Лёгкий день</button></div>
+  ${light?`<p class="mut sm" style="margin:-4px 4px 10px;font-weight:700">Сегодня можно меньше — лёгкие шаги тоже засчитываются ♡</p>`:''}
+  ${act.length?list.map(stepRow).join(''):`<div class="empty" style="margin-bottom:10px">Нет активных целей. <button class="lite" data-tab="quests">Выбрать цель</button></div>`}
+  ${act.length>3?`<button class="lite" style="margin:0 4px 12px" data-act="showall">${showAll?'Свернуть':`Ещё ${act.length-3} ${plural(act.length-3,'цель','цели','целей')}`}</button>`:''}
+  <div class="step ${mo?'done':''}"><span class="ck ${mo?'on':''}">${mo?'✓':''}</span><div class="t"><b>Утренний ритуал</b><div class="chips">${[['water','💧','Вода'],['move','🤸‍♀️','Зарядка'],['intent','✨','Намерение']].map(([x,e,n])=>`<button class="pill ${r[x]?'on':''}" data-mr="${x}">${e} ${n}</button>`).join('')}</div>${r.intent&&r.intentText?`<p class="script" style="font-size:19px;color:var(--acc);margin-top:6px">${esc(r.intentText)}</p>`:''}</div><div class="thumb">☀️</div></div>
+  <div class="ritual photo-card" style="background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 35%,color-mix(in srgb,var(--acc) 35%,transparent)),url(${srcOf('s:1663811397207-418a92396ad5')})"><span class="moon">🌙</span><div style="flex:1"><h3>Вечерний ритуал</h3><p class="sm" style="opacity:.9;margin-top:3px;font-weight:700">${r.read?`✓ ${r.read} мин${r.pages?` · ${r.pages} стр.`:''}`:'📖 Почитать перед сном'}</p></div><button class="playb" data-ritual="night">▶</button></div>`;
+}
+function doStep(id,light,el){
+  const q=qById(id);if(!q)return;const before=levelOf(xpTotal()).l,stB=qStages(q),doneB=qDone(q);
+  let amount=light?q.lightAmount:q.amount;
+  if(!light&&q.ask){const v=parseFloat(($('#amt-'+id)||{}).value);if(isNaN(v)||v<=0)return toast('Укажи, сколько получилось');amount=v}
+  day(today()).steps[id]={amount,light:!!light,xp:light?5:10};
+  save();xpFly(light?5:10,el);
+  const L=levelOf(xpTotal()).l;
+  if(qDone(q)&&!doneB)setTimeout(()=>celebrate('🏆','Квест пройден!',`${q.title}: ${q.final}. +500 опыта`),400);
+  else if(qStages(q)>stB)setTimeout(()=>celebrate('⭐',`Этап ${qStages(q)} из 4`,`${q.title} — ${Math.round(qPct(q)*100)}%. +100 опыта`),400);
+  else if(L>before)setTimeout(()=>celebrate('👑',`Уровень ${L}!`,`${S.hero.name}, ты растёшь — так держать ✦`),400);
+  render();
+}
+function celebrate(e,t,s,after){const o=document.createElement('div');o.className='overlay glass';o.innerHTML=`<div class="float" style="font-size:90px">${e}</div><div class="script" style="font-size:44px;margin:12px 0 4px">${esc(t)}</div><p style="opacity:.85;margin-bottom:24px;max-width:300px;font-weight:700">${esc(s)}</p><button class="btn">Ура! ♡</button>`;document.body.appendChild(o);confetti();o.querySelector('button').onclick=()=>{o.remove();if(after)setTimeout(after,250)}}
+
+/* ритуал чтения */
+let rtimer=null;
+function readingRitual(){
+  const o=document.createElement('div');o.className='overlay dim';
+  o.innerHTML=`<div class="float" style="font-size:70px">🌙</div><div class="script" style="font-size:44px;margin:14px 0 4px">Время для книги</div><p style="opacity:.75;margin-bottom:24px">Убери уведомления и выбери, сколько читаешь</p><div class="row" style="justify-content:center">${[10,15,20,30].map(n=>`<button class="btn" data-min="${n}">${n} мин</button>`).join('')}</div><button style="margin-top:26px;opacity:.6;color:#fff;font-weight:800" data-close>Не сегодня</button>`;
+  document.body.appendChild(o);let left=0,total=0;
+  const tick=()=>{const t=o.querySelector('.timer');if(t)t.textContent=`${pad(Math.floor(left/60))}:${pad(left%60)}`};
+  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.close!==undefined){clearInterval(rtimer);o.remove();return}
+    if(b.dataset.min){left=total=+b.dataset.min*60;
+      o.innerHTML=`<div class="float" style="font-size:70px">📖</div><div class="timer">00:00</div><p style="opacity:.7">Читай спокойно. Я подожду ♡</p><button class="btn ghost" style="margin-top:28px" data-finish>Закончила</button>`;tick();
+      rtimer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(rtimer);o.querySelector('[data-finish]').click()}},1000)}
+    if(b.dataset.finish!==undefined){clearInterval(rtimer);const mins=Math.max(1,Math.round((total-left)/60));o.dataset.mins=mins;
+      o.innerHTML=`<div class="float" style="font-size:70px">✨</div><div class="script" style="font-size:40px;margin:14px 0 4px">${mins} ${plural(mins,'минута','минуты','минут')} с книгой</div><p style="opacity:.75;margin-bottom:18px">Сколько страниц прочитала?</p><input type="number" inputmode="numeric" id="rpages" class="field" style="max-width:160px;text-align:center;font-size:22px;font-weight:900;color:#fff;background:#ffffff14" placeholder="0"><button class="btn" style="margin-top:20px" data-save>Сохранить и спать 😴</button>`}
+    if(b.dataset.save!==undefined){const pages=Math.max(0,parseInt($('#rpages').value)||0),mins=+o.dataset.mins,d=day(today());
+      d.rit.read=(d.rit.read||0)+mins;d.rit.pages=(d.rit.pages||0)+pages;d.rit.nXp=15;
+      const nq=S.quests.find(q=>q.tpl==='night'&&!qDone(q));if(nq&&!d.steps[nq.id])d.steps[nq.id]={amount:1,light:mins<10,xp:mins<10?5:10};
+      const bq=S.quests.find(q=>q.tpl==='books'&&!qDone(q));if(bq&&pages){const ex=d.steps[bq.id];d.steps[bq.id]={amount:(ex?ex.amount:0)+pages,light:false,xp:10}}
+      save();o.remove();render();toast(`Спокойной ночи, ${S.hero.name} 🌙 +15 опыта`)}
+  };
+}
+
+/* ---------- квесты ---------- */
+function forecast(q){const p=qProgress(q);if(!p||q.type==='best'||q.type==='check')return'';const days=Math.max(1,(Date.now()-fromKey(q.started))/864e5+1);const left=(qTarget(q)-p)/(p/days);if(!isFinite(left))return'';const d=addDays(new Date(),Math.ceil(left));return `финиш ≈ ${MONN[d.getMonth()]}`}
+function progText(q){const p=qProgress(q),t=qTarget(q);if(q.type==='sum'&&q.unit==='стр.')return `${Math.floor(p/250)} / ${Math.round(t/250)}`;return `${fmt(Math.min(p,t))} / ${fmt(t)}`}
+function vQuests(){
+  return `<div class="top"><h2>Цели года</h2><p class="sub">Большие цели<br>для счастливой тебя ♡</p><span class="act">🎯</span></div>
+  ${S.quests.map(q=>{const done=qDone(q);return `<button class="qc ${done?'done':''}" data-openq="${q.id}">${thumb(q)}<span class="t"><b>${esc(q.title)}</b><small>${esc(q.sub||q.step)}</small><span class="pr"><span class="bar"><i style="width:${qPct(q)*100}%"></i></span>${done?'🏆':progText(q)}</span></span><span class="chev">›</span></button>`}).join('')||'<div class="empty">Пока нет квестов</div>'}
+  <button class="btn ghost wide" style="margin-top:4px" data-act="addq">Добавить цель ＋</button>`;
+}
+function questSheet(id){const q=qById(id);if(!q)return;const p=qProgress(q),t=qTarget(q),pct=qPct(q);
+  sheet(`<div class="row" style="flex-wrap:nowrap;gap:12px">${thumb(q).replace('class="thumb"','class="thumb" style="width:84px;height:84px"')}<div style="flex:1"><h2>${esc(q.title)}</h2><p class="mut sm" style="font-weight:700">${STATS[q.stat][0]} ${STATS[q.stat][1]} · финал: ${esc(q.final||'')}</p></div></div>
+   <div style="display:flex;justify-content:space-between;margin:18px 0 6px;font-weight:800"><span>${q.type==='check'?`${Math.min(p,t)} из ${t} этапов`:q.type==='best'?`Рекорд: ${fmt(p)} из ${fmt(t)} ${q.unit}`:`${fmt(p)} из ${fmt(t)} ${q.unit}`}</span><span>${Math.round(pct*100)}%</span></div>
+   <div class="bar" style="height:10px"><i style="width:${pct*100}%"></i></div>
+   <div class="row" style="justify-content:space-between;margin:8px 0 14px">${[1,2,3,4].map(i=>`<span class="pill ${pct>=i/4?'on':''}">${i<4?'⭐ этап '+i:'👑 финал'}</span>`).join('')}</div>
+   ${q.type==='check'?q.stages.map((s,i)=>`<div class="stage ${i<p?'d':''}">${i<p?'✓':'○'} ${esc(s)}</div>`).join(''):`<p class="sm" style="font-weight:700">Каждый день: ${esc(q.step)}</p>`}
+   <p class="mut sm" style="font-weight:700;margin-top:8px">${qDone(q)?'🏆 Квест пройден! +500 опыта':forecast(q)?'В таком темпе '+forecast(q):'Начато '+fromKey(q.started).toLocaleDateString('ru',{day:'numeric',month:'long'})}</p>
+   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button><span class="sp"></span><button class="pill" data-delq="${q.id}">Удалить</button></div>`)}
+function addQuestSheet(){const used=S.quests.map(q=>q.tpl);
+  sheet(`<h2>Новая цель ♡</h2><p class="mut sm" style="margin-bottom:14px">Придумай свою или возьми готовую</p>
+   <form id="customQ" class="card" style="display:grid;gap:8px;margin-bottom:16px">
+    <h3>✨ Своя цель</h3>
+    <div class="row" style="flex-wrap:nowrap"><input class="field" name="icon" value="⭐" style="width:62px;text-align:center;font-size:20px" aria-label="Эмодзи"><input class="field" name="title" placeholder="Например, научиться плавать" required></div>
+    <input class="field" name="sub" placeholder="Зачем это тебе? (подпись на карточке)">
+    <select class="field" name="type"><option value="count">Сделать N раз (занятия, дни, вечера)</option><option value="sum">Набрать количество (км, страницы, ₽)</option><option value="check">Пройти по этапам (чек-лист)</option></select>
+    <div class="row only-num" style="flex-wrap:nowrap"><input class="field" name="target" type="number" min="1" value="50" style="width:100px" aria-label="Цель"><input class="field" name="unit" value="занятий" aria-label="Единица"></div>
+    <textarea class="field only-check" name="stages" rows="4" placeholder="Этапы, каждый с новой строки:&#10;Выбрать школу&#10;Первое занятие&#10;Проплыть 25 метров"></textarea>
+    <input class="field only-num" name="step" placeholder="Шаг на день: например, 30 минут в бассейне">
+    <select class="field" name="stat">${Object.entries(STATS).map(([k,[e,n]])=>`<option value="${k}">${e} ${n}</option>`).join('')}</select>
+    <p class="mut sm">Обложку-фото можно добавить потом в карточке цели</p>
+    <button class="btn">Добавить цель ＋</button></form>
+   <h3 style="margin-bottom:8px">Или выбери готовую</h3>
+   ${TPL.filter(t=>!used.includes(t.id)).map(t=>`<button class="tpl" data-addtpl="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="color:var(--acc);font-size:20px">＋</span></button>`).join('')}`)}
+document.addEventListener('input',e=>{if(e.target.dataset.afftip===undefined)return;const box=e.target.parentNode.querySelector('.afftips'),t=e.target.value.trim();if(!box)return;
+  const tips=affTips(t);box.innerHTML=!t?'':tips.length?tips.map(x=>`<div class="w">💡 ${esc(x)}</div>`).join(''):(t.length>12?'<div class="ok">✦ Отлично сформулировано!</div>':'')});
+document.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.form&&e.target.form.id==='customQ'){const chk=e.target.value==='check';$$('.only-check',e.target.form).forEach(x=>x.style.display=chk?'block':'none');$$('.only-num',e.target.form).forEach(x=>x.style.display=chk?'none':'');const u=e.target.form.elements.unit;if(e.target.value==='sum'&&u.value==='занятий')u.value='км'}});
+
+/* ---------- героиня ---------- */
+function vHero(){
+  const xp=xpTotal(),L=levelOf(xp),T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));
+  return `<div class="top"><h2>Мой профиль ♡</h2><button class="act" data-act="editHero" title="Изменить имя">⚙</button></div>
+  <div class="card photo-card" style="text-align:center;padding:24px 16px;background:linear-gradient(140deg,var(--acc2),var(--acc))">
+   <div class="script" style="font-size:46px;line-height:1">${esc(S.hero.name)}</div><div style="font-weight:800;opacity:.9;margin-top:6px">👑 ${esc(T.at(-1)||levelTitle(L.l))} ♡</div>
+   <div class="row" style="justify-content:center;margin-top:16px;flex-wrap:nowrap"><span class="star" style="font-size:38px">⭐</span><div style="text-align:left"><div class="sm" style="font-weight:700;opacity:.85">Уровень</div><b style="font-size:30px;font-weight:900;line-height:1">${L.l}</b></div></div>
+   <div class="bar" style="margin:14px auto 6px;max-width:260px;background:#ffffff40"><i style="width:${L.cur/L.need*100}%;background:#fff"></i></div><div class="sm" style="font-weight:800;opacity:.9">${L.cur} / ${L.need} опыта</div></div>
+  <div class="card"><h3 style="margin-bottom:6px">Характеристики</h3>${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1;height:6px"><i style="width:${v/max*100}%"></i></div><b style="width:36px;text-align:right">${v}</b></div>`}).join('')}</div>
+  <div class="card"><h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}</div>
+  <div class="card"><h3 style="margin-bottom:12px">Цвет приложения</h3><div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-color="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div></div>
+  <div class="card"><h3>Данные</h3><p class="mut sm" style="margin:8px 0 12px">Все записи хранятся только на этом устройстве. Сохраняй копию, чтобы не потерять.</p>
+   <div class="row"><button class="btn sm" data-act="export">⬇ Экспорт</button><button class="btn ghost sm" data-act="import">⬆ Импорт</button><button class="btn ghost sm" data-act="reset">Начать заново</button></div></div>`;
+}
+function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
+
+/* ---------- карта желаний ---------- */
+const boardH=()=>RATIOS[S.board.ratio]||16/9;
+const WTHEMES=[['travel','Путешествия','Страны и места мечты'],['home','Дом и квартира','Ключи, интерьер, дом'],['car','Машина','Авто мечты'],['wedding','Свадьба','Кольцо и предложение'],['family','Дети и семья','Малыш, мама, семья'],['love','Любовь','Нежность и отношения'],['money','Деньги','Достаток и украшения'],['health','Здоровье и спорт','Тело и энергия'],['beauty','Красота','Уход, спа, цветы'],['joy','Радость','Кофе, друзья, котики'],['growth','Развитие','Учёба и карьера']];
+let bmode='themes',btheme='travel',bgroup='Все',uploadCat=null,uploadCover=null;
+function photosOf(cat){const uc=S.userCats||{};return [...Object.keys(USER).filter(k=>uc[k]===cat).map(k=>({src:'u:'+k,s:USER[k],l:'Моё фото'})),...STOCKS.filter(p=>p.c===cat).map(p=>({src:'s:'+p.id,s:p.s,l:p.l,g:p.g}))]}
+const onBoard=src=>S.board.items.some(i=>i.kind==='photo'&&i.src===src);
+function catOfSrc(src){if(src.startsWith('s:')){const p=STOCKS.find(x=>x.id===src.slice(2));return p&&p.c}return (S.userCats||{})[src.slice(2)]}
+/* ---- аффирмации ---- */
+const AFF_T={travel:['Я путешествую и вижу море каждый год','В 2027 я побывала в Италии','Я легко нахожу деньги на поездки мечты'],
+ home:['Я живу в своей светлой квартире','Я держу в руках ключи от своей квартиры','Мой дом уютный и полностью мой'],
+ car:['Я за рулём своей новой машины','Я уверенно и спокойно вожу'],
+ wedding:['Я счастливо замужем за любимым','Мне сделали предложение моей мечты'],
+ family:['Я счастливая мама здорового малыша','Наша семья крепкая и любящая'],
+ love:['Меня любят и ценят такой, какая я есть','Рядом со мной надёжный любящий мужчина'],
+ money:['Мой доход — от 200 000 ₽ в месяц','Деньги приходят ко мне легко и с радостью','У меня есть подушка в 500 000 ₽'],
+ health:['Я вешу 60 кг и люблю своё тело','Я сбросила 20 кг легко и с удовольствием','Я полна энергии каждый день'],
+ beauty:['Я ухоженная и сияющая','Каждый день я нахожу время на себя'],
+ joy:['Каждый день я нахожу поводы для радости','Рядом со мной любимые люди'],
+ growth:['Я свободно говорю по-английски','Я зарабатываю любимым делом','Я с лёгкостью получила диплом']};
+const RULES=[['Как будто уже сбылось','«Я живу в своей квартире», а не «Хочу квартиру»'],['Без «не»','«Я стройная и лёгкая», а не «Я не толстая»'],['Конкретно','цифры и сроки: «Я вешу 60 кг», «доход 200 000 ₽»'],['Про себя','загадывай про свою жизнь, а не про других людей'],['С чувством','«Я с радостью…», «легко», «с удовольствием»'],['Или лучше','можно добавить в конце: «…или что-то ещё лучше» ✦']];
+function affTips(t){const s=' '+t.toLowerCase().replace(/[.,!?«»"]/g,' ')+' ',out=[];
+  if(/\s(хочу|хотела|хотелось|мечтаю|желаю|надеюсь)\s/.test(s))out.push('Пиши так, будто уже сбылось: «Я живу…», «У меня есть…», а не «Хочу…»');
+  if(/\s(не|нет|без)\s/.test(s))out.push('Убери «не» и «без»: пиши о том, что есть, а не о том, чего нет');
+  if(/\s(буду|будет|стану|станет|будут|смогу|получу|куплю)\s/.test(s))out.push('Лучше настоящее или прошедшее время: «Я купила», «У меня есть», а не «Я куплю»');
+  if(/(похуд|сброс|вес|доход|зарплат|деньг|накоп|заработ)/.test(s)&&!/\d/.test(s))out.push('Добавь конкретику: цифру, сумму или вес');
+  if(/похуд/.test(s))out.push('Например: «Я вешу 60 кг и люблю своё тело»');
+  return out}
+function affHelperHTML(theme){const cats=theme?[theme]:Object.keys(AFF_T);
+  return `<details class="tips"><summary style="font-weight:800;cursor:pointer">✨ Как правильно загадывать</summary><div style="margin-top:8px">${RULES.map(([a,b])=>`<div style="margin:5px 0"><b>${a}</b> — ${b}</div>`).join('')}</div></details>
+  <form class="affForm" style="margin-top:10px"><textarea class="field" name="t" rows="2" data-afftip placeholder="Например: В декабре 2027 я вешу 60 кг и живу в своей квартире"></textarea><div class="afftips"></div><button class="btn sm" style="margin-top:8px">＋ На карту желаний</button></form>
+  <div class="mut sm" style="font-weight:800;margin:14px 0 6px">Готовые — нажми и поправь под себя</div>
+  ${cats.map(c=>`${theme?'':`<div class="mut" style="font-size:12px;font-weight:800;margin:10px 0 6px">${CATS[c]||c}</div>`}<div class="row">${(AFF_T[c]||[]).map(a=>`<button class="pill" style="white-space:normal;text-align:left" data-addaff="${esc(a)}">${esc(a)}</button>`).join('')}</div>`).join('')}`}
+function addAff(t){t=t.trim();if(!t)return;S.board.items.push({id:uid(),kind:'aff',text:t,x:50,y:88,s:5,w:78,r:-2,z:maxZ()+1});S.board.dirty=true;if(bmode==='edit'){autoLayout();S.board.dirty=false}save();render();toast('Аффирмация на карте ✦')}
+function wrapLines(g,text,maxW){const words=text.split(/\s+/),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+
+/* ---- письмо себе ---- */
+const daysTo=k=>Math.round((fromKey(k)-fromKey(today()))/864e5);
+const longDate=k=>{const d=fromKey(k);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+function wishLabel(i){if(i.caption)return i.caption;if(i.src&&i.src.startsWith('s:')){const p=STOCKS.find(x=>x.id===i.src.slice(2));return p?p.l:'Мечта'}return 'Моя мечта'}
+function letterStatus(){const L=S.letter;if(!L)return 'Напиши себе сейчас — прочитаешь в конце 2027';if(L.opened)return 'Письмо открыто — перечитай ♡';const n=daysTo(L.open);return n>0?`Запечатано · откроется через ${n} ${plural(n,'день','дня','дней')}`:'Пора открыть письмо! ✨'}
+function vLetter(){const L=S.letter,back=`<button class="back" data-bmode="themes">‹ Карта желаний</button>`;
+  if(!L)return `${back}<div class="top" style="margin:6px 0 12px"><h2>Письмо себе ✉️</h2><p class="sub" style="font-size:17px">Напиши сейчас —<br>прочитаешь в конце 2027 ♡</p></div>
+   <div class="tips" style="margin-bottom:12px"><b>О чём написать:</b><br>· какая ты сейчас и что чувствуешь в конце 2026<br>· какой ты видишь себя через год: вес, дом, работа, любовь<br>· чего хочешь от 2027 и почему это важно<br>· что пожелаешь себе, если будет трудно<br>· чем ты уже гордишься</div>
+   <div class="paper"><div class="script" style="font-size:24px;margin-bottom:2px">Дорогая я из декабря 2027,</div><textarea id="letterText" placeholder="Пишу тебе ${longDate(today())}…"></textarea><div class="script" style="font-size:22px;text-align:right">С любовью, ${esc(S.hero.name)} ♡</div></div>
+   <div class="card" style="margin-top:12px"><div class="row" style="flex-wrap:nowrap"><span style="font-weight:800;flex:1">Когда открыть</span><input type="date" id="letterDate" class="field" style="width:auto" value="2027-12-31" min="${key(addDays(new Date(),1))}"></div><p class="mut sm" style="margin-top:8px">Вместе с письмом сохранятся твои цели и карта желаний — в конце года увидишь, что сбылось ✦</p></div>
+   <button class="btn wide" data-act="seal">💌 Запечатать письмо</button>`;
+  const left=daysTo(L.open);
+  if(!L.opened)return `${back}<div class="top" style="margin:6px 0 4px"><h2>Письмо себе ✉️</h2></div><div class="envelope"><div class="seal">♡</div></div>
+   <div style="text-align:center">${left>0?`<div class="mut sm" style="font-weight:800">Откроется ${longDate(L.open)}</div><div class="count" style="margin:10px 0 4px">${left}</div><div class="mut" style="font-weight:700">${plural(left,'день','дня','дней')} до встречи с собой</div><p class="mut sm" style="margin-top:14px">Написано ${longDate(L.written)}</p><button class="lite" style="margin-top:22px" data-act="openearly">Открыть раньше</button>`:
+   `<div class="script" style="font-size:38px;color:var(--acc)">Пора открыть! ✨</div><p class="mut" style="margin:6px 0 14px">Ты написала это ${longDate(L.written)}</p><button class="btn lime" data-act="openletter">💌 Открыть письмо</button>`}</div>`;
+  const sw=(L.snap&&L.snap.wishes)||[],sq=(L.snap&&L.snap.quests)||[];
+  return `${back}<div class="top" style="margin:6px 0 12px"><h2>Письмо от себя 💌</h2><p class="mut sm" style="font-weight:700;margin-top:4px">Написано ${longDate(L.written)}</p></div>
+   <div class="paper"><div class="script" style="font-size:24px">Дорогая я из декабря 2027,</div><div class="txt">${esc(L.text)}</div><div class="script" style="font-size:22px;text-align:right;margin-top:6px">С любовью, ${esc(S.hero.name)} ♡</div></div>
+   ${sw.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:8px">Тогда ты мечтала</h3>${sw.map(w=>{const now=S.board.items.find(i=>i.id===w.id);return `<div class="srow"><span>${now&&now.done?'⭐':'♡'}</span>${esc(w.l)}<b style="color:var(--acc)">${now&&now.done?'Сбылось!':''}</b></div>`}).join('')}</div>`:''}
+   ${sq.length?`<div class="card"><h3 style="margin-bottom:8px">Твои цели тогда</h3>${sq.map(x=>{const q=qById(x.id);const p=q?Math.round(qPct(q)*100):0;return `<div class="srow"><span>${q&&qDone(q)?'🏆':'◦'}</span>${esc(x.t)}<b>${q?p+'%':'—'}</b></div>`}).join('')}</div>`:''}`}
+
+function vBoard(){return bmode==='theme'?vTheme():bmode==='edit'?vBoardEdit():bmode==='letter'?vLetter():vThemes()}
+function vThemes(){const n=S.board.items.filter(i=>i.kind==='photo').length;
+  return `<div class="top"><h2>Карта желаний</h2><p class="sub">Мечтай. Визуализируй.<br>Сбывай ♡</p><p class="mut sm" style="margin-top:6px;font-weight:700">Заходи в темы и выбирай, о чём мечтаешь</p></div>
+  <div class="wtiles">${WTHEMES.map(([id,nm,s])=>{const ph=photosOf(id),c=S.board.items.filter(i=>i.kind==='photo'&&catOfSrc(i.src)===id).length,cover=ph.find(p=>p.src.startsWith('s:'))||ph[0];
+    return `<button class="wtile ${c?'has':''}" style="background-image:url(${cover?cover.s:''})" data-topen="${id}">${c?`<em>♥ ${c}</em>`:''}<span><b>${nm}</b><small>${s}</small></span></button>`}).join('')}</div>
+  <div class="card" style="margin-top:14px;display:flex;gap:14px;align-items:center">${n?`<div class="mini-board" style="aspect-ratio:1/${boardH()};background:${bgCss(S.board.bg)};position:relative;container-type:inline-size">${[...S.board.items].sort((a,b)=>a.z-b.z).map(i=>itemHTML(i,true)).join('')}</div>`:''}
+   <div style="flex:1"><h3>${n?`Выбрано ${n} ${plural(n,'мечта','мечты','мечт')}`:'Пока пусто'}</h3><p class="mut sm" style="margin:4px 0 12px">${n?'Собери из них коллаж и поставь на заставку телефона':'Открой тему и отметь ♡ то, что хочешь в 2027'}</p>${n?`<button class="btn sm" data-bmode="edit">✦ Собрать коллаж</button>`:''}</div></div>
+  <div class="card"><h3 style="margin-bottom:4px">✍️ Аффирмации на карту</h3><p class="mut sm" style="margin-bottom:10px">Напиши, какой будет твоя жизнь в конце 2027 — как будто это уже случилось</p>${affHelperHTML()}</div>
+  <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 40%,color-mix(in srgb,var(--acc) 40%,transparent)),url(${srcOf('s:1623697899811-f2403f50685e')})" data-bmode="letter"><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>`}
+function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf(t[0]),groups=[...new Set(ph.map(p=>p.g).filter(Boolean))],list=bgroup==='Все'?ph:ph.filter(p=>p.g===bgroup),c=ph.filter(p=>onBoard(p.src)).length;
+  return `<button class="back" data-bmode="themes">‹ Все темы</button><div class="top" style="margin:6px 0 12px"><h2>${t[1]}</h2><p class="mut sm" style="font-weight:700;margin-top:4px">${t[2]} · отметь ♡ то, что хочешь</p></div>
+  ${groups.length?`<div class="ptabs">${['Все',...groups].map(g=>`<button class="pill ${bgroup===g?'on':''}" data-bgroup="${g}">${g}</button>`).join('')}</div>`:''}
+  <div class="pgrid">${list.map(p=>`<button class="${onBoard(p.src)?'on':''}" style="background-image:url(${p.s})" data-wish="${p.src}"><i>${onBoard(p.src)?'♥':'♡'}</i><span>${esc(p.l)}</span></button>`).join('')}<button class="add" data-act="uploadTheme">＋ Своё фото</button></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">✍️ Аффирмация к теме</h3>${affHelperHTML(t[0])}</div>
+  <div style="position:sticky;bottom:96px;margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-bmode="themes">‹ Темы</button><button class="btn lime" style="flex:1" data-bmode="themes">Готово · выбрано ${c}</button></div>`}
+function vBoardEdit(){
+  const B=S.board,items=[...B.items].sort((a,b)=>a.z-b.z),it=B.items.find(i=>i.id===sel);
+  return `<div class="row" style="margin-bottom:10px"><button class="back" data-bmode="themes">‹ Темы</button><span class="sp"></span><h2>Мой коллаж</h2><span class="sp"></span><span style="width:64px"></span></div>
+  <div class="row" style="margin-bottom:12px">${Object.keys(RATIOS).map(r=>`<button class="pill ${B.ratio===r?'on':''}" data-ratio="${r}">${r}</button>`).join('')}<span class="sp"></span><span class="pill">★ ${B.items.filter(i=>i.done).length}</span><button class="pill" data-act="auto">🪄 Собрать</button></div>
+  <div class="boardwrap"><div class="board" id="board" style="aspect-ratio:1/${boardH()};background:${bgCss(B.bg)}">
+   ${items.map(itemHTML).join('')}
+   ${!B.items.length?`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#7d7199;font-weight:800">Добавь фото снизу ↓</div>`:''}</div></div>
+  ${it?`<div class="seltools">${it.kind==='photo'?`<button class="pill ${it.done?'on':''}" data-act="won">★ ${it.done?'Сбылось!':'Сбылось'}</button><button class="pill" data-act="caption">✎ Подпись</button>`:''}${it.kind==='aff'?`<button class="pill" data-act="edittext">✎ Текст</button>`:''}${it.kind==='text'?`<button class="pill" data-act="edittext">✎ Текст</button>${TXCOLORS.map(c=>`<button class="pill" style="background:${c};width:30px;padding:0;height:30px" data-txc="${c}"></button>`).join('')}<button class="pill" data-act="font">Aa</button>`:''}<button class="pill" data-act="up">⬆</button><button class="pill" data-act="down">⬇</button><button class="pill" data-act="del">🗑</button><button class="pill on" data-act="desel">Готово</button></div>`:
+   `<p class="mut sm" style="text-align:center;margin:10px 0;font-weight:700">Нажми на фото: двигай, меняй размер ↘ и поворачивай ⟳</p>`}
+  <div class="card"><div class="ptabs">${[['photos','📷 Фото'],['mine','🖼 Мои'],['text','✍️ Надписи'],['stk','★ Стикеры'],['bg','🎨 Фон']].map(([k,n])=>`<button class="pill ${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>
+   ${ptab==='photos'?(STOCKS.length?`<div class="ptabs">${Object.entries(CATS).map(([k,n])=>`<button class="pill ${pcat===k?'on':''}" data-pcat="${k}">${n}</button>`).join('')}</div><div class="thumbs">${STOCKS.filter(p=>p.c===pcat).map(p=>`<button style="background-image:url(${p.s})" data-addph="s:${p.id}"><span>${esc(p.l)}</span></button>`).join('')}</div><p class="mut" style="font-size:11px;margin-top:8px">Фото: Unsplash</p>`:'<div class="empty">Нет файла photos.js рядом с приложением</div>'):''}
+   ${ptab==='mine'?`<button class="btn wide" data-act="upload">＋ Загрузить свои фото</button>${Object.keys(USER).length?`<div class="thumbs" style="margin-top:12px">${Object.keys(USER).map(k=>`<button style="background-image:url(${USER[k]})" data-addph="u:${k}"></button>`).join('')}</div>`:''}`:''}
+   ${ptab==='text'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Заголовки</div><div class="row">${PHRASES.map(p=>`<button class="pill" data-addtx="${esc(p)}">${esc(p)}</button>`).join('')}</div><form id="txForm" class="row" style="margin:10px 0 16px;flex-wrap:nowrap"><input class="field" name="t" placeholder="Свой заголовок"><button class="btn sm">＋</button></form><div class="mut sm" style="font-weight:800;margin-bottom:6px">Аффирмации</div>${affHelperHTML()}`:''}
+   ${ptab==='stk'?`<div class="stk">${STICKERS.map(s=>`<button data-addst="${s}" style="${s==='★'?'color:#f2c14e':''}">${s}</button>`).join('')}</div>`:''}
+   ${ptab==='bg'?`<div class="bgs">${BGS.map(([n],i)=>`<button class="${B.bg===i?'on':''}" style="background:${bgCss(i)}" title="${n}" data-bg="${i}"></button>`).join('')}</div>`:''}</div>
+  <div class="row"><button class="btn" style="flex:1" data-act="png">📲 Сохранить как обои</button><button class="btn ghost" data-act="clearboard">Очистить</button></div>`;
+}
+function itemHTML(i,mini){
+  const base=`left:${i.x}%;top:${i.y}%;transform:translate(-50%,-50%) rotate(${i.r}deg);z-index:${i.z+1}`;
+  const hdl=i.id===sel&&!mini?`<span class="hdl rs" data-h="rs">↘</span><span class="hdl rt" data-h="rt">⟳</span>`:'';
+  if(i.kind==='photo')return `<div class="it ph ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};width:${i.w}cqw;height:${i.h}cqw"><div class="img" style="background-image:url(${srcOf(i.src)})"></div>${i.caption?`<span class="pc">${esc(i.caption)}</span>`:''}${i.done?'<span class="note">Сбылось!<br>♡</span>':''}${hdl}</div>`;
+  if(i.kind==='aff')return `<div class="it af ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;width:${i.w||78}cqw">${esc(i.text)}${hdl}</div>`;
+  if(i.kind==='text')return `<div class="it tx ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;color:${i.color};font-family:${i.font==='sans'?'var(--font)':'var(--script)'};font-weight:${i.font==='sans'?800:400};text-shadow:${i.color==='#ffffff'?'0 .4cqw 1.6cqw #0005':'none'}">${esc(i.text)}${hdl}</div>`;
+  return `<div class="it st ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;${i.text==='★'?'color:#f2c14e;text-shadow:0 .5cqw 1.5cqw #0003':''}">${i.text}${hdl}</div>`;
+}
+const maxZ=()=>Math.max(0,...S.board.items.map(i=>i.z));
+function addPhoto(src){const im=new Image();im.onload=()=>{const w=36,h=Math.min(62,(w-3.2)*im.naturalHeight/im.naturalWidth+8);const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w,h,r:[-5,4,-3,6,-1][n%5],z:maxZ()+1,caption:'',done:false});sel=S.board.items.at(-1).id;save();render()};im.onerror=()=>toast('Не удалось открыть фото');im.src=srcOf(src)}
+function autoLayout(){
+  const B=S.board,ph=B.items.filter(i=>i.kind==='photo'),affs=B.items.filter(i=>i.kind==='aff'),H=100*boardH(),gap=4,top=18;
+  // полоса снизу под аффирмации
+  const affH=a=>Math.ceil(a.text.length*a.s*.55/(a.w||78))*a.s*1.2+4.5;
+  let bh=affs.length?affs.reduce((t,a)=>t+affH(a)+2.5,4):0;bh=Math.min(bh,H*.45);
+  let ay=H-bh+3;affs.forEach((a,i)=>{const h=affH(a);a.x=50;a.y=(ay+h/2)/H*100;a.r=[-2,1.5,-1][i%3];a.z=200+i;ay+=h+2.5});
+  if(!ph.length){if(!B.items.some(i=>i.kind==='text'))B.items.push({id:uid(),kind:'text',text:'Мой 2027 ♡',x:50,y:(top/2+2)/H*100,s:13,color:B.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:99});return}
+  const n=ph.length;
+  let best=null;for(let c=1;c<=4;c++){const rw=Math.ceil(n/c),w=(100-gap*(c+1))/c,hh=Math.min(w*1.4,(H-top-bh-gap*(rw+1)-4)/rw);if(hh<w*.75)continue;const area=n*w*hh;if(!best||area>best.area)best={c,rw,w,hh,area}}
+  if(!best){const c=4,rw=Math.ceil(n/c);best={c,rw,w:(100-gap*5)/4,hh:Math.max(8,(H-top-bh-gap*(rw+1)-4)/rw)}}
+  const {c:cols,rw:rows,w:cw,hh:ch}=best,totalH=rows*ch+(rows-1)*gap,y0=top+(H-top-bh-totalH)/2;
+  ph.forEach((p,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols),x0=(100-(inRow*cw+(inRow-1)*gap))/2;
+    p.w=cw;p.h=ch;p.x=x0+c*(cw+gap)+cw/2;p.y=(y0+r*(ch+gap)+ch/2)/H*100;p.r=[-4,3,-2,5,-3,2][i%6];p.z=i});
+  const ty=(top/2+2)/H*100,title=B.items.find(i=>i.kind==='text');
+  if(title){title.x=50;title.y=ty;title.r=-3;title.z=99}else B.items.push({id:uid(),kind:'text',text:'Мой 2027 ♡',x:50,y:ty,s:13,color:B.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:99});
+}
+/* перетаскивание */
+let drag=null;
+function bindBoard(){const board=$('#board');if(!board)return;
+  board.onpointerdown=e=>{const h=e.target.closest('.hdl'),el=e.target.closest('.it');
+    if(!el){if(sel){sel=null;render()}return}
+    const it=S.board.items.find(i=>i.id===el.dataset.it);if(!it)return;
+    if(sel!==it.id){sel=it.id;render();return}
+    e.preventDefault();const r=board.getBoundingClientRect();
+    drag={it,el,mode:h?h.dataset.h:'mv',sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y,ow:it.w,oh:it.h,os:it.s,r,cx:r.left+it.x/100*r.width,cy:r.top+it.y/100*r.height};
+    drag.d0=Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy);board.setPointerCapture(e.pointerId)};
+  board.onpointermove=e=>{if(!drag)return;const {it,el,r}=drag;
+    if(drag.mode==='mv'){it.x=Math.max(0,Math.min(100,drag.ox+(e.clientX-drag.sx)/r.width*100));it.y=Math.max(0,Math.min(100,drag.oy+(e.clientY-drag.sy)/r.height*100))}
+    else if(drag.mode==='rs'){const k=Math.max(.25,Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)/Math.max(10,drag.d0));if(it.kind==='photo'){it.w=Math.min(95,drag.ow*k);it.h=drag.oh*(it.w/drag.ow)}else it.s=Math.max(3,Math.min(40,drag.os*k))}
+    else if(drag.mode==='rt')it.r=Math.round(Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)*180/Math.PI+90);
+    el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.transform=`translate(-50%,-50%) rotate(${it.r}deg)`;
+    if(it.kind==='photo'){el.style.width=it.w+'cqw';el.style.height=it.h+'cqw'}else el.style.fontSize=it.s+'cqw'};
+  const end=()=>{if(drag){drag=null;save()}};board.onpointerup=end;board.onpointercancel=end}
+/* экспорт PNG */
+async function exportPNG(){
+  const W=1080,H=Math.round(W*boardH()),u=W/100,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const cols=BGS[S.board.bg][1],gr=g.createLinearGradient(0,0,W*.4,H);cols.forEach((c,i)=>gr.addColorStop(i/(cols.length-1),c));g.fillStyle=gr;g.fillRect(0,0,W,H);
+  try{await document.fonts.load(`40px "Marck Script"`);await document.fonts.ready}catch(e){}
+  const load=s=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=s});
+  const script=px=>`${px}px "Marck Script", cursive`;
+  for(const it of [...S.board.items].sort((a,b)=>a.z-b.z)){
+    g.save();g.translate(it.x/100*W,it.y/100*H);g.rotate(it.r*Math.PI/180);
+    if(it.kind==='photo'){const im=await load(srcOf(it.src)),w=it.w*u,h=it.h*u,p=1.6*u,pb=6.5*u;
+      g.shadowColor='#2f255244';g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle='#fff';rr(g,-w/2,-h/2,w,h,.8*u);g.fill();g.shadowColor='transparent';
+      if(im){g.save();g.beginPath();g.rect(-w/2+p,-h/2+p,w-2*p,h-p-pb);g.clip();const s=Math.max((w-2*p)/im.width,(h-p-pb)/im.height);g.drawImage(im,-w/2+p+(w-2*p-im.width*s)/2,-h/2+p+(h-p-pb-im.height*s)/2,im.width*s,im.height*s);g.restore()}
+      g.save();g.translate(0,-h/2);g.rotate(-3*Math.PI/180);g.fillStyle='rgba(255,243,214,.85)';g.fillRect(-7*u,-2*u,14*u,4.2*u);g.restore();
+      if(it.caption){g.fillStyle='#2f2552';g.font=script(4*u);g.textAlign='center';g.textBaseline='middle';g.fillText(it.caption,0,h/2-pb/2+.4*u)}
+      if(it.done){g.save();g.translate(w/2+6*u-11*u,h/2+5*u-9*u);g.rotate(8*Math.PI/180);g.shadowColor='#0003';g.shadowBlur=14;g.fillStyle='#fff4c9';g.fillRect(-11*u,-9*u,22*u,18*u);g.shadowColor='transparent';
+        g.fillStyle='#2f2552';g.font=script(4.6*u);g.textAlign='center';g.textBaseline='middle';g.fillText('Сбылось!',0,-2*u);g.fillText('♡',0,3*u);g.fillStyle='#f2c14e';g.font=`${7*u}px sans-serif`;g.fillText('★',10*u,-9*u);g.restore()}}
+    else if(it.kind==='aff'){const px=it.s*u,w=(it.w||78)*u,pxh=1.6*u,pxw=3.2*u;g.font=script(px);const lines=wrapLines(g,it.text,w-2*pxw),lh=px*1.15,bh=lines.length*lh+2*pxh;
+      g.shadowColor='#2f255230';g.shadowBlur=24;g.shadowOffsetY=6;g.fillStyle='rgba(255,255,255,.9)';rr(g,-w/2,-bh/2,w,bh,2.4*u);g.fill();g.shadowColor='transparent';
+      g.fillStyle='#2f2552';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,j)=>g.fillText(l,0,-bh/2+pxh+lh*(j+.5)))}
+    else{const px=it.s*u;g.textAlign='center';g.textBaseline='middle';
+      if(it.kind==='text'){g.font=it.font==='sans'?`800 ${px}px Nunito, sans-serif`:script(px);g.fillStyle=it.color;if(it.color==='#ffffff'){g.shadowColor='#0006';g.shadowBlur=18}}
+      else{g.font=`${px}px sans-serif`;if(it.text==='★')g.fillStyle='#f2c14e'}
+      g.fillText(it.text,0,0)}
+    g.restore()}
+  cv.toBlob(b=>showWallpaper(b,'karta-zhelaniy-2027.png'),'image/png');
+}
+/* окно «Сохранить как обои» */
+function showWallpaper(blob,name){
+  const url=URL.createObjectURL(blob),f=new File([blob],name,{type:'image/png'});
+  const o=document.createElement('div');o.className='overlay glass';o.style.justifyContent='flex-start';o.style.overflow='auto';o.style.paddingTop='28px';
+  o.innerHTML=`<div class="script" style="font-size:36px">Твоя заставка ✦</div>
+   <img src="${url}" alt="Карта желаний" style="max-height:56vh;max-width:86vw;border-radius:22px;margin:14px 0;box-shadow:0 18px 40px #0006;-webkit-touch-callout:default">
+   <button class="btn" data-w="share" style="min-width:260px">📲 Сохранить в Фото</button>
+   <button class="btn ghost" data-w="dl" style="min-width:260px;margin-top:10px">⬇ Скачать файл</button>
+   <p style="font-size:13px;opacity:.85;max-width:320px;margin-top:16px;line-height:1.45;font-weight:600">Или нажми на картинку и удерживай → «Сохранить в Фото».<br>Потом в «Фото»: Поделиться → «Сделать обоями». На Android: «Установить как обои».</p>
+   <button data-w="close" style="color:#fff;opacity:.7;font-weight:800;margin-top:14px">Закрыть</button>`;
+  document.body.appendChild(o);
+  o.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.w==='close'){o.remove();URL.revokeObjectURL(url);return}
+    if(b.dataset.w==='share'&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Моя карта желаний'});return}catch(x){if(x.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Картинка сохранена ✨')};
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function resizeImage(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.82))};im.onerror=()=>r(null);im.src=fr.result};fr.readAsDataURL(file)})}
+
+/* ---------- итоги ---------- */
+const MEDALS=[
+ ['first','👣','Первый шаг','Сделай первый шаг',()=>Object.values(S.log).some(d=>Object.keys(d.steps).length)],
+ ['s7','🔥','Неделя','7 дней подряд',()=>bestStreak()>=7],
+ ['s30','🌋','Месяц','30 дней подряд',()=>bestStreak()>=30],
+ ['s100','💎','100 дней','100 дней подряд',()=>bestStreak()>=100],
+ ['light','🕯️','Бережно к себе','Лёгкий шаг в тяжёлый день',()=>Object.values(S.log).some(d=>Object.values(d.steps).some(s=>s.light))],
+ ['stage','⭐','Первая звезда','Пройди этап квеста',()=>S.quests.some(q=>qStages(q)>=1)],
+ ['quest','🏆','Квест пройден','Заверши квест',()=>S.quests.some(qDone)],
+ ['q3','👑','Королева квестов','Заверши 3 квеста',()=>S.quests.filter(qDone).length>=3],
+ ['board','🖼️','Карта мечты','5 фото на карте',()=>S.board.items.filter(i=>i.kind==='photo').length>=5],
+ ['wish','🌠','Сбылось!','Первое желание сбылось',()=>S.board.items.some(i=>i.done)],
+ ['wish5','🎆','Волшебница','5 желаний сбылось',()=>S.board.items.filter(i=>i.done).length>=5],
+ ['night10','🌙','Ночная читательница','10 вечеров с книгой',()=>Object.values(S.log).filter(d=>d.rit.read).length>=10],
+ ['pages','📚','1000 страниц','Прочитай 1000 страниц',()=>pagesTotal()>=1000],
+ ['morning','🌅','Утро в ритме','7 утренних ритуалов',()=>Object.values(S.log).filter(d=>d.rit.mXp).length>=7],
+ ['l5','🌟','Уровень 5','Достигни 5 уровня',()=>levelOf(xpTotal()).l>=5],
+ ['l10','💫','Уровень 10','Достигни 10 уровня',()=>levelOf(xpTotal()).l>=10],
+ ['l25','🪐','Уровень 25','Достигни 25 уровня',()=>levelOf(xpTotal()).l>=25],
+ ['allday','✨','Идеальный день','3 шага и оба ритуала',()=>Object.values(S.log).some(d=>d.rit.mXp&&d.rit.nXp&&Object.keys(d.steps).length>=3)],
+];
+function pagesTotal(){const bq=S.quests.find(q=>q.tpl==='books');return bq?qProgress(bq):Object.values(S.log).reduce((a,d)=>a+(d.rit.pages||0),0)}
+let medalQ=[];
+function checkMedals(){let got=false;for(const [id,e,t,,ok] of MEDALS){if(!S.medals[id]){let r=false;try{r=ok()}catch(x){}if(r){S.medals[id]=today();medalQ.push([e,t]);got=true}}}
+  if(got){try{localStorage.setItem(LS,JSON.stringify(S))}catch(x){}setTimeout(nextMedal,700)}}
+function nextMedal(){if($('.overlay'))return setTimeout(nextMedal,800);const m=medalQ.shift();if(m)celebrate(m[0],'Новая медаль!',m[1],nextMedal)}
+function vResults(){
+  const start=new Date(2026,11,1),end=new Date(2027,11,31),t=today();let cells='',d=new Date(start);
+  for(let i=0;i<(d.getDay()+6)%7;i++)cells+='<i style="visibility:hidden"></i>';
+  while(d<=end){const k=key(d),x=dget(k),n=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0);cells+=`<i class="${n?'l'+Math.min(4,n):''} ${k===t?'t':''}" title="${d.getDate()} ${MON[d.getMonth()]}: ${n}"></i>`;d=addDays(d,1)}
+  const all=Object.values(S.log),steps=all.reduce((a,x)=>a+Object.keys(x.steps).length,0),yoga=S.quests.find(q=>q.tpl==='yoga'),happy=Object.keys(S.log).filter(activeDay).length;
+  const bg=STOCKS.find(p=>p.c==='bg');
+  return `<div class="card photo-card" style="text-align:center;padding:22px 16px 26px;${bg?`background-image:linear-gradient(180deg,rgba(46,24,84,.35),rgba(70,36,120,.8)),url(${bg.s})`:'background:linear-gradient(140deg,var(--acc2),var(--acc))'}"><h2>🏆 Итоги</h2><div class="script" style="font-size:52px;margin-top:10px;line-height:1">Твой 2027</div><p style="font-size:19px;font-weight:700;margin-top:4px">в цифрах ♡</p></div>
+  <div class="tiles"><div class="tile"><div class="e">👟</div><b>${steps}</b><small>шагов<br>к цели</small></div><div class="tile"><div class="e">📖</div><b>${Math.floor(pagesTotal()/250)}</b><small>книг<br>(${fmt(pagesTotal())} стр.)</small></div>
+   <div class="tile"><div class="e">🪷</div><b>${yoga?qProgress(yoga):bestStreak()}</b><small>${yoga?'дней<br>йоги':'лучшая<br>серия'}</small></div><div class="tile"><div class="e">💗</div><b>${happy}</b><small>счастливых<br>дней</small></div></div>
+  <div class="card"><div class="row" style="margin-bottom:10px"><h3>Карта года</h3><span class="sp"></span><span class="mut sm" style="font-weight:800">365 дней твоих побед</span></div><div class="heat">${cells}</div><p class="mut" style="font-size:11px;margin-top:6px;font-weight:700">Декабрь 2026 — разминка ✦</p></div>
+  <div class="card"><div class="row" style="margin-bottom:12px"><h3>Медали</h3><span class="sp"></span><span class="mut sm" style="font-weight:800">${Object.keys(S.medals).length} из ${MEDALS.length}</span></div>
+   <div class="medals">${MEDALS.map(([id,e,n,c])=>`<div class="medal ${S.medals[id]?'':'off'}"><div class="e">${e}</div><b>${n}</b><small>${c}</small></div>`).join('')}</div></div>
+  <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 40%,color-mix(in srgb,var(--acc) 40%,transparent)),url(${srcOf('s:1623697899811-f2403f50685e')})" data-letter><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>
+  <button class="btn lime wide" data-act="share">Поделиться итогами ♡</button>`;
+}
+async function shareResults(){
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),cs=getComputedStyle(document.body);
+  const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,cs.getPropertyValue('--sky1').trim());gr.addColorStop(1,cs.getPropertyValue('--sky2').trim());g.fillStyle=gr;g.fillRect(0,0,W,H);
+  try{await document.fonts.load('80px "Marck Script"')}catch(e){}
+  g.fillStyle='#f2c14e';g.font='60px sans-serif';[[120,160],[930,240],[180,1500],[900,1700],[540,90]].forEach(([x,y])=>g.fillText('✦',x,y));
+  const ink=cs.getPropertyValue('--ink').trim();g.fillStyle=ink;g.textAlign='center';g.font='150px "Marck Script", cursive';g.fillText('Мой 2027',W/2,330);g.font='800 52px Nunito, sans-serif';g.fillText('в цифрах ♡',W/2,420);
+  const url='';g.font='300px sans-serif';g.fillStyle='#f2c14e';g.fillText('★',W/2,860);g.fillStyle=ink;
+  const all=Object.values(S.log),vals=[['👟',all.reduce((a,x)=>a+Object.keys(x.steps).length,0),'шагов к цели'],['📖',Math.floor(pagesTotal()/250),'книг'],['🏆',S.quests.filter(qDone).length,'квестов'],['💗',Object.keys(S.log).filter(activeDay).length,'счастливых дней']];
+  vals.forEach(([e,v,l],i)=>{const x=110+(i%2)*450,y=1080+Math.floor(i/2)*330;g.fillStyle='rgba(255,255,255,.85)';rr(g,x,y,410,290,40);g.fill();g.fillStyle=ink;g.font='80px sans-serif';g.fillText(e,x+205,y+100);g.font='900 84px Nunito, sans-serif';g.fillText(String(v),x+205,y+200);g.font='700 36px Nunito, sans-serif';g.fillText(l,x+205,y+255)});
+  g.font='800 40px Nunito, sans-serif';g.fillText(`${S.hero.name} · уровень ${levelOf(xpTotal()).l}`,W/2,1820);
+  cv.toBlob(b=>showWallpaper(b,'moy-2027.png'),'image/png');URL.revokeObjectURL(url);
+}
+
+/* ---------- шторка ---------- */
+function sheet(html){closeSheet();const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;const s=document.createElement('div');s.className='sheet';s.innerHTML=html;document.body.append(sh,s)}
+function closeSheet(){$$('.sheet,.shade').forEach(e=>e.remove())}
+
+/* ============ события ============ */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;location.hash=tab;sel=null;closeSheet();render();scrollTo(0,0);return}
+  if(d.oblook){ob.name=($('#obName')||{}).value??ob.name;ob.look=+d.oblook;return render()}
+  if(d.obcolor){ob.name=($('#obName')||{}).value??ob.name;ob.color=d.obcolor;return render()}
+  if(d.obpick){const i=ob.picked.indexOf(d.obpick);i<0?ob.picked.push(d.obpick):ob.picked.splice(i,1);const y=scrollY,xs=$$('.ptabs').map(r=>r.scrollLeft);render();$$('.ptabs').forEach((r,j)=>r.scrollLeft=xs[j]||0);scrollTo(0,y);return}
+  if(d.obq){const i=ob.quests.indexOf(d.obq);if(i<0){if(ob.quests.length>=5)return toast('Не больше 5 квестов — так их реально пройти');ob.quests.push(d.obq)}else ob.quests.splice(i,1);const y=scrollY;render();scrollTo(0,y);return}
+  if(d.obnext){if(ob.step===0)ob.name=$('#obName').value;if(d.skip)ob.picked=[];ob.step=+d.obnext;render();scrollTo(0,0);return}
+  if(d.obfinish)return finishOnboard();
+  if(d.do){const q=qById(d.do);return doStep(d.do,!!(dget(today()).lightMode&&q&&q.light),b)}
+  if(d.obtheme){ob.name=($('#obName')||{}).value??ob.name;S.color=d.obtheme;return render()}
+  if(d.light)return doStep(d.light,true,b);
+  if(d.undo){delete day(today()).steps[d.undo];save();toast('Отменено');return render()}
+  if(d.ritual)return readingRitual();
+  if(d.mr){const r=day(today()).rit;if(d.mr==='intent'&&!r.intent){const t=prompt('Твоё намерение на сегодня одной фразой:','Я спокойна и всё успеваю');if(t===null)return;r.intentText=t}r[d.mr]=!r[d.mr];
+    const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b)}else if(!all)r.mXp=0;save();return render()}
+  if(d.openq)return questSheet(d.openq);
+  if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
+  if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');S.quests.push(newQuest(TPL.find(t=>t.id===d.addtpl)));closeSheet();save();render();return toast('Цель добавлена ♡')}
+  if(d.hlook||d.hcolor){if(d.hlook)S.hero.look=+d.hlook;if(d.hcolor)S.hero.color=d.hcolor;S.hero.name=$('#heName').value.trim()||S.hero.name;save();editHeroSheet();render();return}
+  if(d.color){S.color=d.color;save();return render()}
+  if(d.addaff){const t=prompt('Поправь под себя — цифры, город, сумму:',d.addaff);if(t)addAff(t);return}
+  if(d.letter!==undefined){tab='board';location.hash='board';bmode='letter';render();scrollTo(0,0);return}
+  if(d.topen){btheme=d.topen;bgroup='Все';bmode='theme';render();scrollTo(0,0);return}
+  if(d.bmode){bmode=d.bmode;sel=null;if(bmode==='edit'&&(S.board.dirty||!S.board.laid)){autoLayout();S.board.dirty=false;S.board.laid=true;save()}render();scrollTo(0,0);return}
+  if(d.bgroup){bgroup=d.bgroup;return render()}
+  if(d.wish){const src=d.wish;if(onBoard(src))S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src===src));else{const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false})}
+    S.board.dirty=true;const y=scrollY;save();render();scrollTo(0,y);return}
+  if(d.ratio){S.board.ratio=d.ratio;S.board.dirty=true;autoLayout();save();return render()}
+  if(d.ptab){ptab=d.ptab;return render()}
+  if(d.pcat){pcat=d.pcat;return render()}
+  if(d.addph)return addPhoto(d.addph);
+  if(d.addtx){S.board.items.push({id:uid(),kind:'text',text:d.addtx,x:50,y:12,s:d.addtx.length>16?6:10,color:S.board.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:maxZ()+1});sel=S.board.items.at(-1).id;save();return render()}
+  if(d.addst){S.board.items.push({id:uid(),kind:'sticker',text:d.addst,x:30+Math.random()*40,y:30+Math.random()*40,s:d.addst==='★'?9:12,r:0,z:maxZ()+1});sel=S.board.items.at(-1).id;save();return render()}
+  if(d.bg){S.board.bg=+d.bg;save();return render()}
+  if(d.txc){const it=S.board.items.find(i=>i.id===sel);if(it){it.color=d.txc;save();render()}return}
+  const a=d.act;if(!a)return;const it=S.board.items.find(i=>i.id===sel);
+  if(a==='showall'){showAll=!showAll;return render()}
+  if(a==='seal'){const t=$('#letterText').value.trim(),dt=$('#letterDate').value;if(t.length<20)return toast('Напиши хотя бы пару предложений ♡');if(!dt||daysTo(dt)<1)return toast('Выбери дату в будущем');
+    if(!confirm(`Запечатать письмо? Прочитать его можно будет ${longDate(dt)}.`))return;
+    S.letter={text:t,written:today(),open:dt,opened:false,snap:{wishes:S.board.items.filter(i=>i.kind==='photo').map(i=>({id:i.id,l:wishLabel(i)})),quests:S.quests.map(q=>({id:q.id,t:q.title}))}};
+    save();render();scrollTo(0,0);return celebrate('💌','Письмо запечатано',`Встретимся ${longDate(dt)} ♡`)}
+  if(a==='openearly'){if(confirm('Точно открыть раньше срока? Магия ожидания пропадёт 🥺')){S.letter.opened=true;save();render()}return}
+  if(a==='openletter'){S.letter.opened=true;save();render();confetti();return}
+  if(a==='lightday'){const dd=day(today());dd.lightMode=!dd.lightMode;save();return render()}
+  if(a==='addq')return addQuestSheet();
+  if(a==='editHero')return editHeroSheet();
+  if(a==='closeSheet'){const n=$('#heName');if(n&&n.value.trim())S.hero.name=n.value.trim();save();closeSheet();return render()}
+  if(a==='auto'){autoLayout();S.board.laid=true;S.board.dirty=false;sel=null;save();return render()}
+  if(a==='cover'){uploadCover=d.q;return $('#upPhoto').click()}
+  if(a==='desel'){sel=null;return render()}
+  if(a==='won'&&it){it.done=!it.done;save();render();if(it.done)celebrate('🌠','Мечта сбылась!',`${it.caption||'Желание'} — исполнено. +200 опыта`);return}
+  if(a==='caption'&&it){const t=prompt('Подпись к желанию:',it.caption||'');if(t!==null){it.caption=t.trim();save();render()}return}
+  if(a==='edittext'&&it){const t=prompt('Текст надписи:',it.text);if(t){it.text=t;save();render()}return}
+  if(a==='font'&&it){it.font=it.font==='sans'?'script':'sans';save();return render()}
+  if(a==='up'&&it){it.z=maxZ()+1;save();return render()}
+  if(a==='down'&&it){S.board.items.forEach(i=>i.z++);it.z=0;save();return render()}
+  if(a==='del'&&it){S.board.items=S.board.items.filter(i=>i.id!==sel);sel=null;save();return render()}
+  if(a==='clearboard'){if(confirm('Убрать всё с карты?')){S.board.items=[];sel=null;save();render()}return}
+  if(a==='upload'){uploadCat=null;return $('#upPhoto').click()}
+  if(a==='uploadTheme'){uploadCat=btheme;return $('#upPhoto').click()}
+  if(a==='png'){sel=null;render();return exportPNG()}
+  if(a==='share')return shareResults();
+  if(a==='export'){const bl=new Blob([JSON.stringify(Object.assign({},S,{userPhotos:USER}))],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=`plan2027-${today()}.json`;l.click();return toast('Копия сохранена')}
+  if(a==='import')return $('#upJson').click();
+  if(a==='reset'){if(confirm('Стереть героиню, квесты и карту и начать заново?')){localStorage.removeItem(LS);Object.keys(USER).forEach(idbDel);const c=S.color;S=blank();S.color=c;ob.step=0;render()}return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='customQ'){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');
+    const E=f.elements,type=E.type.value,title=E.title.value.trim(),stages=E.stages.value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if(!title)return toast('Напиши название цели');
+    if(type==='check'&&stages.length<2)return toast('Напиши хотя бы 2 этапа, каждый с новой строки');
+    const step=E.step.value.trim()||title,unit=E.unit.value.trim()||'раз',target=Math.max(1,+E.target.value||10);
+    const q={id:uid(),tpl:'custom',icon:E.icon.value||'⭐',title,sub:E.sub.value.trim()||(type==='check'?`${stages.length} ${plural(stages.length,'этап','этапа','этапов')}`:`${fmt(target)} ${unit}`),stat:E.stat.value,type,unit:type==='check'?'этапов':unit,target,final:type==='check'?stages.at(-1):`${fmt(target)} ${unit}`,step,amount:1,light:'Хотя бы 5 минут',lightAmount:0,started:today()};
+    if(type==='check')q.stages=stages;if(type==='sum'){q.ask=unit;q.amount=Math.max(1,Math.round(target/50))}
+    S.quests.push(q);closeSheet();tab='quests';location.hash='quests';save();render();return toast('Цель добавлена ♡')}
+  if(f.classList.contains('affForm')){const t=f.elements.t.value.trim();if(!t)return toast('Напиши аффирмацию');const tips=affTips(t);if(tips.length&&!confirm('Есть подсказки, как сформулировать сильнее:\n\n• '+tips.join('\n• ')+'\n\nВсё равно добавить так?'))return;addAff(t);return}
+  if(f.id==='txForm'){const t=f.t.value.trim();if(!t)return;S.board.items.push({id:uid(),kind:'text',text:t,x:50,y:15,s:t.length>16?6:9,color:S.board.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:maxZ()+1});sel=S.board.items.at(-1).id;save();render()}
+});
+$('#upPhoto').addEventListener('change',async e=>{
+  for(const f of e.target.files){const d=await resizeImage(f);if(!d)continue;const k=uid();idbPut(k,d);
+    if(uploadCover){const q=qById(uploadCover);if(q)q.cover='u:'+k;continue}
+    if(uploadCat){S.userCats=S.userCats||{};S.userCats[k]=uploadCat;const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src:'u:'+k,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false});S.board.dirty=true}
+    else{ptab='mine';addPhoto('u:'+k)}}
+  const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;save();render();if(wasCover)questSheet(wasCover)});
+$('#upJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;if(confirm('Заменить текущие данные данными из файла?')){if(d.userPhotos)Object.entries(d.userPhotos).forEach(([k,v])=>idbPut(k,v));delete d.userPhotos;S=Object.assign(blank(),d);save();render();toast('Данные загружены')}}catch(x){toast('Это не файл копии')}e.target.value=''});
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&S.hero){tab=t;render()}});
+
+/* ============ старт ============ */
+(async()=>{
+  drawSky();await openDB();await idbAll();
+  S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
+  const tg=TG();if(tg){try{tg.ready();tg.expand();if(!S.hero&&tg.initDataUnsafe&&tg.initDataUnsafe.user)ob.name=tg.initDataUnsafe.user.first_name||''}catch(e){}}
+  render();
+})();
+</script>
+</body>
+</html>
