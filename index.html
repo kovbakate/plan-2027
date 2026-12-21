@@ -469,6 +469,36 @@ input,textarea,select{color-scheme:dark}
 .plist .chev svg{width:16px;height:16px}
 .sw{width:46px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--acc) 60%,#ffffff20);position:relative;box-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent)}
 .sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+/* меню с подписями */
+.wrap{padding-bottom:calc(122px + env(safe-area-inset-bottom))}
+.tabs{padding:7px 6px;gap:2px;border-radius:28px}
+.tabs button{font-size:10.5px;gap:4px;padding:8px 0 7px;border-radius:18px;line-height:1.12;text-align:center;border:1px solid transparent;justify-content:flex-start;min-height:62px}
+.tabs button span{display:block}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{background:linear-gradient(160deg,#ffffff24,#ffffff0a);border-color:#ffffff30;color:#fff;box-shadow:inset 0 1px 0 #ffffff26,0 0 20px color-mix(in srgb,var(--acc) 38%,transparent)}
+.tabs button.on::after{display:none}
+.fab{bottom:calc(112px + env(safe-area-inset-bottom))}
+.seltools{bottom:calc(106px + env(safe-area-inset-bottom))}
+/* заставка с фото */
+.splash2{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:#241c23;overflow:hidden}
+.sp-img{width:100%;max-width:520px;margin:0 auto;aspect-ratio:1086/1448;background:url(img/splash.jpg) center top/100% auto no-repeat;position:relative;flex:none}
+.sp-img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,#241c2300,#241c23cc 60%,#241c23)}
+.sp-bot{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 28px calc(26px + env(safe-area-inset-bottom));margin-top:-70px;position:relative;text-align:center}
+.sp-bot p{color:#e6dbeb;font-family:var(--serif);font-style:italic;font-size:20px}
+.sp-bot .btn{width:100%;max-width:330px;font-size:17px;padding:16px}
+/* письма */
+.lhead{display:flex;align-items:center;justify-content:space-between;margin:0 -6px 8px}
+.lhead .back{width:38px;height:38px;display:grid;place-items:center;color:var(--ink)}
+.lhead .lt{font-weight:500;font-size:16px}
+.envimg{margin:4px -16px 6px;position:relative}
+.envimg img{width:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%)}
+.lcard{border-radius:22px;padding:16px 16px 10px;margin-bottom:12px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff22}
+.lcard textarea{width:100%;min-height:260px;resize:vertical;font-size:15.5px;line-height:1.6;color:var(--ink);background:transparent}
+.lcard .cnt{text-align:right;color:var(--mut);font-size:12px}
+.drow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff22}
+.drow input{flex:1;font-size:15px;color:var(--ink);min-width:0}
+.drow .chev svg{width:16px;height:16px}
+.plist button small{display:block;font-size:12px;margin-top:2px}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -556,6 +586,11 @@ const ICP={
  edit:'<path d="m4.5 19.5 4-1 10.2-10.2-3-3L5.5 15.5zM13.8 7.2l3 3"/>',
  heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
  play:'<path d="M8.5 5.8v12.4l10-6.2z" fill="currentColor"/>',
+ cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16M9 15l2 2 4-4"/>',
+ bars:'<rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="8.5" width="4" height="11.5" rx="1"/><rect x="16" y="4.5" width="4" height="15.5" rx="1"/>',
+ dots:'<circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ mailopen:'<path d="M4 10.5 12 5l8 5.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="m4.5 11 7.5 5 7.5-5"/>',
  seal:'<rect x="3.5" y="6" width="17" height="12.5" rx="2.2"/><path d="m4.2 7.2 7.8 6 7.8-6"/><circle cx="12" cy="13.5" r="2.4"/>'};
 const ico=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICP[n]||''}</svg>`;
 const UI=id=>srcOf('s:'+id),UI_NIGHT='1600625352707-2c9d868fa51f',UI_VASE='1698429519167-3c6d7584b12d',UI_SPRIG='1752762862732-bb27725dde14',UI_SEAL='1613935159060-3385d9dbd22c',UI_DARK='1752679460217-c9d2932b4691';
@@ -645,9 +680,9 @@ const CITY=`<svg class="city" viewBox="0 0 400 150" preserveAspectRatio="xMidYMa
  <rect x="280" y="50" width="18" height="100" rx="3"/><path d="M289 22l5 28h-10z"/><rect x="302" y="90" width="32" height="60" rx="3"/><rect x="338" y="64" width="24" height="86" rx="3"/><rect x="366" y="100" width="34" height="50" rx="3"/></g></svg>`;
 
 /* ============ интерфейс ============ */
-let tab=location.hash.slice(1)||'home',qfilter='all',rtab='prog',letterWrite=false,uploadAva=false, ob={step:0,look:0,color:OUTFITS[0],name:'',picked:[],quests:['books','run10','yoga']};
+let lmode='land',curL=null,tab=location.hash.slice(1)||'home',qfilter='all',rtab='prog',letterWrite=false,uploadAva=false, ob={step:0,look:0,color:OUTFITS[0],name:'',picked:[],quests:['books','run10','yoga']};
 let sel=null, pcat='travel', ptab='photos', showAll=false;
-const TABS=[['home','Главная','home'],['quests','Цели','target'],['board','Карта желаний','image'],['letter','Письмо себе','mail'],['hero','Профиль','user']];
+const TABS=[['home','Главная','home'],['today','Сегодня','cal'],['quests','Цели','target'],['board','Карта<br>желаний','image'],['letter','Письмо<br>себе','mail'],['results','Итоги','bars']];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
 function xpFly(n,el){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2};const f=document.createElement('div');f.className='xpfly';f.textContent=`+${n} опыта`;f.style.left=Math.min(innerWidth-120,r.left-20)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
 function confetti(){const cs=['#b39cff','#f29bc0','#ffbf9e','#f2c14e','#9fdcc4','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%6];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
@@ -658,8 +693,8 @@ function render(){
   document.body.dataset.c=S.color;
   const fab=$('#fab');if(fab)fab.remove();
   if(!S.hero){$('#tabs').style.display='none';$('#app').innerHTML=vOnboard();return}
-  $('#tabs').style.display='';const act=tab==='today'||tab==='results'?'home':tab;
-  $('#tabs').innerHTML=TABS.map(([id,t,ic])=>`<button class="${act===id?'on':''}" data-tab="${id}" aria-label="${t}" title="${t}">${ico(ic)}</button>`).join('');
+  $('#tabs').style.display='';const act=tab==='hero'?'home':tab;
+  $('#tabs').innerHTML=TABS.map(([id,t,ic])=>`<button class="${act===id?'on':''}" data-tab="${id}" aria-label="${t.replace('<br>',' ')}">${ico(ic)}<span>${t}</span></button>`).join('');
   $('#app').innerHTML=({home:vHome,today:vToday,quests:vQuests,hero:vHero,board:vBoard,letter:vLetter,results:vResults}[tab]||vHome)();
   if(tab==='quests'){const f=document.createElement('button');f.id='fab';f.className='fab';f.dataset.act='addq';f.setAttribute('aria-label','Добавить цель');f.innerHTML=ico('plus');document.body.append(f)}
   if(tab==='board')bindBoard();
@@ -668,7 +703,7 @@ function render(){
 /* ---------- онбординг ---------- */
 function vOnboard(){
   const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${ob.step===i?'on':''}"></i>`).join('')}</div>`;
-  if(ob.step===0&&!ob.go)return `<div class="splash" style="background-image:linear-gradient(180deg,#1d1621f0 0%,#1d162166 32%,#1d162133 55%,#1d1621e6 88%),url(${UI(UI_NIGHT)})"><div class="brand"><div class="t1">Мой план на</div><div class="year">2027</div><p>Личный трекер<br>целей, привычек<br>и мечт</p></div><div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px"><button class="btn" data-obgo="1">Начать →</button><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div></div>`;
+  if(ob.step===0&&!ob.go)return `<div class="splash2"><div class="sp-img"></div><div class="sp-bot"><p>Личный трекер целей,<br>привычек и мечт</p><button class="btn" data-obgo="1">Начать →</button><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div></div>`;
   if(ob.step===0)return `<div class="ob">${dots}<div class="brand" style="text-align:center;margin:14px 0 18px"><div class="t1" style="font-size:30px">Мой план на</div><div class="year" style="font-size:72px">2027</div><p style="margin-top:10px">Маленькие шаги — к большой мечте</p></div>
    <h3 style="margin:10px 4px 8px">Как тебя зовут?</h3>
    <input class="field" id="obName" placeholder="Твоё имя" value="${esc(ob.name)}" style="background:var(--card);font-size:17px;padding:14px 16px">
@@ -720,7 +755,7 @@ function vToday(){
     return row(!!st,st?`data-undo="${q.id}" aria-label="Отменить"`:`data-do="${q.id}" aria-label="Отметить"`,esc(label),st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title),!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:'')};
   return `<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><div><h1 class="ttl">Сегодня</h1><div class="mut" style="margin-top:4px">${now.getDate()} ${MON[now.getMonth()]}</div></div><span class="sp"></span>${sk?`<span class="pill" style="margin-top:8px">${ico('flame')} ${sk}</span>`:''}</div>
   ${weekStrip()}
-  ${S.letter&&!S.letter.opened&&daysTo(S.letter.open)<=0?`<button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,#251c2bf2 38%,#251c2b33),url(${UI(UI_SEAL)})" data-letter><span style="color:var(--acc2)">${ico('mail')}</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm mut">Написано ${longDate(S.letter.written)}</span></span><span class="playb">${ico('chev')}</span></button>`:''}
+  ${dueLetter()?`<button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,#251c2bf2 38%,#251c2b33),url(img/letter-envelope.jpg)" data-letter="${dueLetter().id}"><span style="color:var(--acc2)">${ico('mail')}</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm mut">Написано ${longDate(dueLetter().written)}</span></span><span class="playb">${ico('chev')}</span></button>`:''}
   <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
   <div class="row" style="margin:0 4px 10px;flex-wrap:nowrap"><span class="sectt" style="margin:0">Мои действия на сегодня</span><span class="sp"></span><button class="pill ${light?'on':''}" data-act="lightday" title="Лёгкий день">🕯</button></div>
   ${light?`<p class="mut sm" style="margin:-4px 4px 10px">Лёгкий день: маленькие шаги тоже засчитываются ♡</p>`:''}
@@ -805,7 +840,7 @@ function addQuestSheet(){const used=S.quests.map(q=>q.tpl);
     <button class="btn">Добавить цель ＋</button></form>
    <h3 style="margin-bottom:8px">Или выбери готовую</h3>
    ${TPL.filter(t=>!used.includes(t.id)).map(t=>`<button class="tpl" data-addtpl="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="color:var(--acc);font-size:20px">＋</span></button>`).join('')}`)}
-document.addEventListener('input',e=>{if(e.target.dataset.afftip===undefined)return;const box=e.target.parentNode.querySelector('.afftips'),t=e.target.value.trim();if(!box)return;
+document.addEventListener('input',e=>{if(e.target.id==='letterText'){const c=$('#lcnt');if(c)c.textContent=e.target.value.length;return}if(e.target.dataset.afftip===undefined)return;const box=e.target.parentNode.querySelector('.afftips'),t=e.target.value.trim();if(!box)return;
   const tips=affTips(t);box.innerHTML=!t?'':tips.length?tips.map(x=>`<div class="w">💡 ${esc(x)}</div>`).join(''):(t.length>12?'<div class="ok">✦ Отлично сформулировано!</div>':'')});
 document.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.form&&e.target.form.id==='customQ'){const chk=e.target.value==='check';$$('.only-check',e.target.form).forEach(x=>x.style.display=chk?'block':'none');$$('.only-num',e.target.form).forEach(x=>x.style.display=chk?'none':'');const u=e.target.form.elements.unit;if(e.target.value==='sum'&&u.value==='занятий')u.value='км'}});
 
@@ -926,23 +961,30 @@ function wrapLines(g,text,maxW){const words=text.split(/\s+/),lines=[];let cur='
 const daysTo=k=>Math.round((fromKey(k)-fromKey(today()))/864e5);
 const longDate=k=>{const d=fromKey(k);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
 function wishLabel(i){if(i.caption)return i.caption;if(i.src&&i.src.startsWith('s:')){const p=STOCKS.find(x=>x.id===i.src.slice(2));return p?p.l:'Мечта'}return 'Моя мечта'}
-function letterStatus(){const L=S.letter;if(!L)return 'Напиши себе сейчас — прочитаешь в конце 2027';if(L.opened)return 'Письмо открыто — перечитай ♡';const n=daysTo(L.open);return n>0?`Запечатано · откроется через ${n} ${plural(n,'день','дня','дней')}`:'Пора открыть письмо! ✨'}
-function vLetter(){const L=S.letter,back=tab==='letter'?'':`<button class="back" data-bmode="themes">‹ Карта желаний</button>`;
-  if(!L&&!letterWrite)return `<div class="phead"><h1 class="ttl">Письмо себе</h1></div><div class="envhero" style="background-image:url(${UI(UI_SEAL)})"></div>
-   <div style="text-align:center"><div class="serif" style="font-style:italic;font-size:32px">Послание в будущее</div><p class="mut" style="margin:10px auto 22px;max-width:290px;line-height:1.5">Напиши себе письмо, которое откроется 31 декабря 2027 года</p><button class="btn" style="min-width:240px" data-act="writeletter">Написать письмо</button></div>`;
-  if(!L)return `${back}<div class="top" style="margin:6px 0 12px"><h2>Письмо себе ✉️</h2><p class="sub" style="font-size:17px">Напиши сейчас —<br>прочитаешь в конце 2027 ♡</p></div>
-   <div class="tips" style="margin-bottom:12px"><b>О чём написать:</b><br>· какая ты сейчас и что чувствуешь в конце 2026<br>· какой ты видишь себя через год: вес, дом, работа, любовь<br>· чего хочешь от 2027 и почему это важно<br>· что пожелаешь себе, если будет трудно<br>· чем ты уже гордишься</div>
-   <div class="paper"><div class="script" style="font-size:24px;margin-bottom:2px">Дорогая я из декабря 2027,</div><textarea id="letterText" placeholder="Пишу тебе ${longDate(today())}…"></textarea><div class="script" style="font-size:22px;text-align:right">С любовью, ${esc(S.hero.name)} ♡</div></div>
-   <div class="card" style="margin-top:12px"><div class="row" style="flex-wrap:nowrap"><span style="font-weight:800;flex:1">Когда открыть</span><input type="date" id="letterDate" class="field" style="width:auto" value="2027-12-31" min="${key(addDays(new Date(),1))}"></div><p class="mut sm" style="margin-top:8px">Вместе с письмом сохранятся твои цели и карта желаний — в конце года увидишь, что сбылось ✦</p></div>
-   <button class="btn wide" data-act="seal">💌 Запечатать письмо</button>`;
-  const left=daysTo(L.open);
-  if(!L.opened)return `${back}<div class="top" style="margin:6px 0 4px"><h2>Письмо себе ✉️</h2></div><div class="envelope"><div class="seal">♡</div></div>
-   <div style="text-align:center">${left>0?`<div class="mut sm" style="font-weight:800">Откроется ${longDate(L.open)}</div><div class="count" style="margin:10px 0 4px">${left}</div><div class="mut" style="font-weight:700">${plural(left,'день','дня','дней')} до встречи с собой</div><p class="mut sm" style="margin-top:14px">Написано ${longDate(L.written)}</p><button class="lite" style="margin-top:22px" data-act="openearly">Открыть раньше</button>`:
-   `<div class="script" style="font-size:38px;color:var(--acc)">Пора открыть! ✨</div><p class="mut" style="margin:6px 0 14px">Ты написала это ${longDate(L.written)}</p><button class="btn lime" data-act="openletter">💌 Открыть письмо</button>`}</div>`;
+const dueLetter=()=>(S.letters||[]).find(l=>!l.opened&&daysTo(l.open)<=0);
+function letterStatus(){const ls=S.letters||[];if(!ls.length)return 'Напиши себе сейчас — прочитаешь в конце 2027';if(dueLetter())return 'Пора открыть письмо! ✨';const sealed=ls.filter(l=>!l.opened).sort((a,b)=>a.open<b.open?-1:1)[0];if(sealed){const n=daysTo(sealed.open);return `Запечатано · откроется через ${n} ${plural(n,'день','дня','дней')}`}return `${ls.length} ${plural(ls.length,'письмо','письма','писем')} — перечитай ♡`}
+function vLetter(){const ls=S.letters||[],env=`<div class="envimg"><img src="img/letter-envelope.jpg" alt="Конверт с сургучной печатью и лавандой"></div>`;
+  const hdr=(t,back,more)=>`<div class="lhead"><button class="back" ${back} aria-label="Назад">${ico('back')}</button><span class="lt">${t}</span>${more?`<button class="back" ${more} aria-label="Мои письма">${ico('dots')}</button>`:'<span style="width:34px"></span>'}</div>`;
+  if(lmode==='write')return hdr('Новое письмо','data-lmode="land"')+`
+   <div class="lcard"><textarea id="letterText" maxlength="2000" placeholder="Хочу, чтобы ты помнила…">Дорогая ${esc(S.hero.name)}!\n\n</textarea><div class="cnt"><span id="lcnt">${('Дорогая '+S.hero.name+'!').length+2}</span> / 2000</div></div>
+   <details class="tips" style="margin-bottom:16px"><summary style="cursor:pointer">✨ О чём написать</summary><div style="margin-top:8px">· какая ты сейчас и что чувствуешь в конце 2026<br>· какой ты видишь себя через год: вес, дом, работа, любовь<br>· чего хочешь от 2027 и почему это важно<br>· что пожелаешь себе, если будет трудно<br>· чем ты уже гордишься</div></details>
+   <div class="sectt">Дата открытия</div>
+   <label class="drow">${ico('cal')}<input type="date" id="letterDate" value="2027-12-31" min="${key(addDays(new Date(),1))}"><span class="chev">${ico('chev')}</span></label>
+   <p class="mut sm" style="margin:10px 4px 18px">Вместе с письмом сохранятся твои цели и карта желаний — в день открытия увидишь, что сбылось ✦</p>
+   <button class="btn wide" data-act="seal">Сохранить</button>`;
+  if(lmode==='list')return hdr('Мои письма','data-lmode="land"')+(ls.length?`<div class="plist" style="margin-top:6px">${[...ls].sort((a,b)=>a.written<b.written?1:-1).map(l=>{const n=daysTo(l.open);return `<button data-lview="${l.id}">${ico(l.opened?'mailopen':'mail')}<span><b style="font-weight:500;display:block">${l.opened?'Письмо открыто':n>0?`Откроется ${longDate(l.open)}`:'Пора открыть! ✨'}</b><small class="mut">Написано ${longDate(l.written)}${!l.opened&&n>0?` · через ${n} ${plural(n,'день','дня','дней')}`:''}</small></span><span class="chev">${ico('chev')}</span></button>`}).join('')}</div>`:`<div class="empty" style="margin-top:10px">Писем пока нет</div>`)+`<button class="btn wide" style="margin-top:6px" data-act="writeletter">${ico('edit')} Написать ${ls.length?'ещё одно':'письмо'}</button>`;
+  const L=lmode==='view'&&ls.find(l=>l.id===curL);
+  if(!L)return `<div class="lhead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><span></span><button class="back" data-lmode="list" aria-label="Мои письма">${ico('dots')}</button></div>
+   <h1 class="ttl" style="text-align:center;font-size:44px;margin-top:-6px">Письмо себе</h1>${env}
+   <div style="text-align:center"><div class="serif" style="font-style:italic;font-size:34px">Послание в будущее</div><p style="margin:12px auto 22px;max-width:280px;line-height:1.5;color:#e9dfee">Напиши себе письмо,<br>которое откроется<br>31 декабря 2027 года</p>
+   <button class="btn" style="width:min(320px,100%);font-size:17px" data-act="writeletter">${ico('edit')} Написать письмо</button><br><button class="btn ghost" style="margin-top:12px;width:min(280px,90%)" data-lmode="list">${ico('clock')} Мои письма (${ls.length})</button></div>`;
+  const left=daysTo(L.open),back=hdr(L.opened?'Письмо от себя':'Письмо себе','data-lmode="list"');
+  if(!L.opened)return back+env+`<div style="text-align:center">${left>0?`<div class="mut sm">Откроется ${longDate(L.open)}</div><div class="serif" style="font-size:76px;line-height:1;margin:8px 0 2px">${left}</div><div class="mut">${plural(left,'день','дня','дней')} до встречи с собой</div><p class="mut sm" style="margin-top:14px">Написано ${longDate(L.written)}</p><button class="lite" style="margin-top:22px" data-act="openearly">Открыть раньше</button>`:
+   `<div class="serif" style="font-style:italic;font-size:38px">Пора открыть! ✨</div><p class="mut" style="margin:6px 0 16px">Ты написала это ${longDate(L.written)}</p><button class="btn" data-act="openletter">${ico('mailopen')} Открыть письмо</button>`}</div>`;
   const sw=(L.snap&&L.snap.wishes)||[],sq=(L.snap&&L.snap.quests)||[];
-  return `${back}<div class="top" style="margin:6px 0 12px"><h2>Письмо от себя 💌</h2><p class="mut sm" style="font-weight:700;margin-top:4px">Написано ${longDate(L.written)}</p></div>
-   <div class="paper"><div class="script" style="font-size:24px">Дорогая я из декабря 2027,</div><div class="txt">${esc(L.text)}</div><div class="script" style="font-size:22px;text-align:right;margin-top:6px">С любовью, ${esc(S.hero.name)} ♡</div></div>
-   ${sw.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:8px">Тогда ты мечтала</h3>${sw.map(w=>{const now=S.board.items.find(i=>i.id===w.id);return `<div class="srow"><span>${now&&now.done?'⭐':'♡'}</span>${esc(w.l)}<b style="color:var(--acc)">${now&&now.done?'Сбылось!':''}</b></div>`}).join('')}</div>`:''}
+  return back+`<p class="mut sm" style="margin:-4px 4px 12px;text-align:center">Написано ${longDate(L.written)}</p>
+   <div class="paper"><div class="txt">${esc(L.text)}</div><div class="script" style="font-size:22px;text-align:right;margin-top:6px">С любовью, ${esc(S.hero.name)} ♡</div></div>
+   ${sw.length?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:8px">Тогда ты мечтала</h3>${sw.map(w=>{const now=S.board.items.find(i=>i.id===w.id);return `<div class="srow"><span>${now&&now.done?'⭐':'♡'}</span>${esc(w.l)}<b style="color:var(--acc2)">${now&&now.done?'Сбылось!':''}</b></div>`}).join('')}</div>`:''}
    ${sq.length?`<div class="card"><h3 style="margin-bottom:8px">Твои цели тогда</h3>${sq.map(x=>{const q=qById(x.id);const p=q?Math.round(qPct(q)*100):0;return `<div class="srow"><span>${q&&qDone(q)?'🏆':'◦'}</span>${esc(x.t)}<b>${q?p+'%':'—'}</b></div>`}).join('')}</div>`:''}`}
 
 function vBoard(){return bmode==='theme'?vTheme():bmode==='edit'?vBoardEdit():bmode==='letter'?vLetter():vThemes()}
@@ -1261,7 +1303,7 @@ function closeSheet(){$$('.sheet,.shade').forEach(e=>e.remove())}
 /* ============ события ============ */
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tab){tab=d.tab;location.hash=tab;sel=null;closeSheet();render();scrollTo(0,0);return}
+  if(d.tab){tab=d.tab;if(tab==='letter')lmode='land';location.hash=tab;sel=null;closeSheet();render();scrollTo(0,0);return}
   if(d.oblook){ob.name=($('#obName')||{}).value??ob.name;ob.look=+d.oblook;return render()}
   if(d.obcolor){ob.name=($('#obName')||{}).value??ob.name;ob.color=d.obcolor;return render()}
   if(d.obpick){const i=ob.picked.indexOf(d.obpick);i<0?ob.picked.push(d.obpick):ob.picked.splice(i,1);const y=scrollY,xs=$$('.ptabs').map(r=>r.scrollLeft);render();$$('.ptabs').forEach((r,j)=>r.scrollLeft=xs[j]||0);scrollTo(0,y);return}
@@ -1285,9 +1327,11 @@ document.addEventListener('click',e=>{
   if(d.hlook||d.hcolor){if(d.hlook)S.hero.look=+d.hlook;if(d.hcolor)S.hero.color=d.hcolor;S.hero.name=$('#heName').value.trim()||S.hero.name;save();editHeroSheet();render();return}
   if(d.color){S.color=d.color;save();render();if($('.sheet'))sheetTheme();return}
   if(d.addaff){const t=prompt('Поправь под себя — цифры, город, сумму:',d.addaff);if(t)addAff(t);return}
-  if(d.letter!==undefined){tab='letter';location.hash='letter';render();scrollTo(0,0);return}
+  if(d.letter!==undefined){tab='letter';location.hash='letter';if(d.letter){lmode='view';curL=d.letter}else lmode='land';render();scrollTo(0,0);return}
+  if(d.lmode){lmode=d.lmode;render();return scrollTo(0,0)}
+  if(d.lview){lmode='view';curL=d.lview;render();return scrollTo(0,0)}
   if(d.topen){btheme=d.topen;bgroup='Все';bmode='theme';render();scrollTo(0,0);return}
-  if(d.bmode==='letter'){tab='letter';location.hash='letter';render();scrollTo(0,0);return}
+  if(d.bmode==='letter'){tab='letter';location.hash='letter';lmode='land';render();scrollTo(0,0);return}
   if(d.bmode){bmode=d.bmode;sel=null;if(bmode==='edit'&&(S.board.dirty||!S.board.laid)){autoLayout();S.board.dirty=false;S.board.laid=true;save()}render();scrollTo(0,0);return}
   if(d.bgroup){bgroup=d.bgroup;return render()}
   if(d.wish){const src=d.wish;if(onBoard(src))S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src===src));else{const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false})}
@@ -1314,10 +1358,9 @@ document.addEventListener('click',e=>{
   if(a==='showall'){showAll=!showAll;return render()}
   if(a==='seal'){const t=$('#letterText').value.trim(),dt=$('#letterDate').value;if(t.length<20)return toast('Напиши хотя бы пару предложений ♡');if(!dt||daysTo(dt)<1)return toast('Выбери дату в будущем');
     if(!confirm(`Запечатать письмо? Прочитать его можно будет ${longDate(dt)}.`))return;
-    S.letter={text:t,written:today(),open:dt,opened:false,snap:{wishes:S.board.items.filter(i=>i.kind==='photo').map(i=>({id:i.id,l:wishLabel(i)})),quests:S.quests.map(q=>({id:q.id,t:q.title}))}};
+    S.letters=S.letters||[];S.letters.push({id:uid(),text:t,written:today(),open:dt,opened:false,snap:{wishes:S.board.items.filter(i=>i.kind==='photo').map(i=>({id:i.id,l:wishLabel(i)})),quests:S.quests.map(q=>({id:q.id,t:q.title}))}});lmode='list';
     save();render();scrollTo(0,0);return celebrate('💌','Письмо запечатано',`Встретимся ${longDate(dt)} ♡`)}
-  if(a==='openearly'){if(confirm('Точно открыть раньше срока? Магия ожидания пропадёт 🥺')){S.letter.opened=true;save();render()}return}
-  if(a==='openletter'){S.letter.opened=true;save();render();confetti();return}
+  if(a==='openearly'||a==='openletter'){const L=(S.letters||[]).find(l=>l.id===curL);if(!L)return;if(a==='openearly'&&!confirm('Точно открыть раньше срока? Магия ожидания пропадёт 🥺'))return;L.opened=true;save();render();scrollTo(0,0);if(a==='openletter')confetti();return}
   if(a==='lightday'){const dd=day(today());dd.lightMode=!dd.lightMode;save();return render()}
   if(a==='addq')return addQuestSheet();
   if(a==='editHero')return editHeroSheet();
@@ -1327,7 +1370,7 @@ document.addEventListener('click',e=>{
   if(a==='pStats')return sheetStats();
   if(a==='pAbout')return sheetAbout();
   if(a==='ava'){uploadAva=true;return $('#upPhoto').click()}
-  if(a==='writeletter'){letterWrite=true;render();return scrollTo(0,0)}
+  if(a==='writeletter'){lmode='write';render();return scrollTo(0,0)}
   if(a==='closeSheet'){const n=$('#heName');if(n&&n.value.trim())S.hero.name=n.value.trim();save();closeSheet();return render()}
   if(a==='auto'){autoLayout();S.board.laid=true;S.board.dirty=false;sel=null;save();return render()}
   if(a==='cover'){uploadCover=d.q;return $('#upPhoto').click()}
@@ -1389,6 +1432,7 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&
 /* ============ старт ============ */
 (async()=>{
   drawSky();await openDB();await idbAll();
+  if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
   S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
   if(STOCKS.length)S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src.startsWith('s:')&&!STOCKS.some(p=>p.id===i.src.slice(2))));
   const tg=TG();if(tg){try{tg.ready();tg.expand();if(!S.hero&&tg.initDataUnsafe&&tg.initDataUnsafe.user)ob.name=tg.initDataUnsafe.user.first_name||''}catch(e){}}
