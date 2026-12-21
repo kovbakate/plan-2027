@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@800;900&family=Marck+Script&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js" async></script>
-<script src="photos.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--font:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--script:"Marck Script","Segoe Script","Brush Script MT",cursive;--r:24px;--gold:#f2c14e}
@@ -554,6 +553,9 @@ input,textarea,select{color-scheme:dark}
 .gico{width:34px;height:34px;border-radius:10px;overflow:hidden;display:grid;place-items:center;flex:none;background:#ffffff10;font-size:18px}
 .gico i{width:100%;height:100%;background-size:cover;background-position:center}
 .vis .vm{position:absolute;left:16px;top:calc(32px + env(safe-area-inset-top));height:40px;padding:0 14px;border-radius:99px;background:#ffffff26;color:#fff;font-size:13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff40}
+.boot{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.boot .t1{font-family:var(--serif);font-style:italic;font-size:34px;color:#efe4f4}
+.boot p{color:var(--mut);margin-top:18px;font-size:14px}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -566,13 +568,15 @@ input,textarea,select{color-scheme:dark}
 <linearGradient id="icr" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fff2ea"/><stop offset="1" stop-color="#eab9a5"/></linearGradient>
 </defs></svg>
 <div class="sky" id="sky"></div>
-<div class="wrap" id="app"></div>
+<div class="wrap" id="app"><div class="boot"><div class="t1">Мой план на</div><div class="year">2027</div><p>Загружаю…</p></div></div>
 <nav class="tabs" id="tabs"></nav>
 <div class="toast" id="toast"></div>
 <input type="file" id="upPhoto" accept="image/*" multiple hidden>
 <input type="file" id="upJson" accept=".json" hidden>
 <input type="file" id="upAudio" accept="audio/*" hidden>
+<script src="photos.js"></script>
 <script>
+window.addEventListener('error',e=>{const a=document.getElementById('app');if(a&&a.querySelector('.boot'))a.innerHTML=`<div class="boot"><div class="t1">Ой, не загрузилось</div><p>Закрой другие вкладки с приложением и обнови страницу.<br><small style="opacity:.6">${String(e.message||'').slice(0,120)}</small></p><button class="btn" style="margin-top:16px" onclick="location.reload()">Обновить</button></div>`});
 /* ============ утилиты ============ */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
@@ -674,7 +678,12 @@ const dget=k=>S.log[k]||{steps:{},rit:{}};
 const STOCKS=(window.STOCK||[]);
 const USER={};
 let idb=null;
-function openDB(){return new Promise(r=>{try{const q=indexedDB.open('plan2027',2);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos');if(!db.objectStoreNames.contains('audio'))db.createObjectStore('audio')};q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function openDB(){return new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};setTimeout(fin,2500);
+  try{const q=indexedDB.open('plan2027');q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos')};
+    q.onsuccess=()=>{idb=q.result;idb.onversionchange=()=>{try{idb.close()}catch(e){}};fin()};q.onerror=fin;q.onblocked=fin}catch(e){fin()}})}
+let adb=null;
+function openAudioDB(){return new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};setTimeout(fin,2500);
+  try{const q=indexedDB.open('plan2027-music',1);q.onupgradeneeded=()=>q.result.createObjectStore('audio');q.onsuccess=()=>{adb=q.result;fin()};q.onerror=fin;q.onblocked=fin}catch(e){fin()}})}
 function idbAll(){return new Promise(r=>{if(!idb)return r();const rq=idb.transaction('photos').objectStore('photos').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){USER[c.key]=c.value;c.continue()}else r()};rq.onerror=()=>r()})}
 function idbPut(k,v){USER[k]=v;if(idb)idb.transaction('photos','readwrite').objectStore('photos').put(v,k)}
 function idbDel(k){delete USER[k];if(idb)idb.transaction('photos','readwrite').objectStore('photos').delete(k)}
@@ -1534,15 +1543,16 @@ $('#upPhoto').addEventListener('change',async e=>{
     else{ptab='mine';addPhoto('u:'+k)}}
   const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;uploadAva=false;uploadReplace=null;save();render();if(wasCover)questSheet(wasCover)});
 $('#upAudio').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>40e6)return toast('Файл слишком большой — до 40 МБ');
-  try{await new Promise((ok,no)=>{const t=idb.transaction('audio','readwrite');t.objectStore('audio').put(f,'mine');t.oncomplete=ok;t.onerror=no})}catch(x){}
+  try{if(!adb)await openAudioDB();await new Promise((ok,no)=>{const t=adb.transaction('audio','readwrite');t.objectStore('audio').put(f,'mine');t.oncomplete=ok;t.onerror=no})}catch(x){}
   if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(f);S.music='mine';S.musicName=f.name.replace(/\.[^.]+$/,'').slice(0,40);save();toast('Музыка сохранена ♡');if($('.sheet'))musicSheet()});
 $('#upJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;if(confirm('Заменить текущие данные данными из файла?')){if(d.userPhotos)Object.entries(d.userPhotos).forEach(([k,v])=>idbPut(k,v));delete d.userPhotos;S=Object.assign(blank(),d);save();render();toast('Данные загружены')}}catch(x){toast('Это не файл копии')}e.target.value=''});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&S.hero){tab=t;render()}});
 
 /* ============ старт ============ */
 (async()=>{
-  drawSky();await openDB();await idbAll();
-  try{if(idb){const q=idb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}
+  try{drawSky()}catch(e){}
+  try{await openDB();await idbAll()}catch(e){}
+  openAudioDB().then(()=>{try{if(adb){const q=adb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}});
   if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
   S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
   if(STOCKS.length)S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src.startsWith('s:')&&!STOCKS.some(p=>p.id===i.src.slice(2))));
