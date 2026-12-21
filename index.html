@@ -144,7 +144,7 @@ body[data-c=night] .qc.done{background:#4a3a1e66}
 .stage.d{opacity:.5;text-decoration:line-through}
 /* карта желаний */
 .boardwrap{display:flex;justify-content:center}
-.board{position:relative;width:100%;max-width:400px;border-radius:24px;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px rgba(80,50,150,.22);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.board{position:relative;isolation:isolate;width:100%;max-width:400px;border-radius:24px;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px rgba(80,50,150,.22);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .it{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:grab}
 .it.ph{background:#fff;padding:1.6cqw 1.6cqw 6.5cqw;border-radius:.8cqw;box-shadow:0 1.2cqw 3.5cqw #2f255240}
 .it.ph .img{width:100%;height:100%;background-size:cover;background-position:center;border-radius:.4cqw}
@@ -207,9 +207,29 @@ body[data-c=night] .mini{border-color:var(--line)}
 .pgrid button.on i{background:var(--acc);color:#fff}
 .pgrid .add{background:var(--card);border:2px dashed var(--soft);display:grid;place-items:center;color:var(--acc);font-weight:900;font-size:14px;box-shadow:none}
 .back{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--acc);font-size:15px;padding:4px 0}
-.mini-board{width:120px;flex:none;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.mini-board{isolation:isolate;width:120px;flex:none;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .only-check{display:none}
 .it.af{white-space:normal;text-align:center;background:#ffffffe6;color:#2f2552;font-family:var(--script);padding:1.6cqw 3.2cqw;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw #2f255230;line-height:1.15}
+.it.ph.thin{padding:1.1cqw;border-radius:.6cqw;background:#fbf6ee;box-shadow:0 1cqw 3cqw #3a2a1a45}
+.it.ph.thin::before{display:none}
+.it.ph.thin .img{border-radius:.3cqw}
+.it.nt{filter:drop-shadow(0 .35em .5em #3a2a1a50)}
+.it.nt .pp{background:linear-gradient(170deg,#f8f1e4,#eee2cd);color:#4a3a30;font-family:var(--script);text-align:center;line-height:1.2;padding:1.15em .7em .9em;white-space:normal;overflow-wrap:break-word}
+.it.nt.hl .pp{padding-left:1.2em}
+.it.nt .pin{position:absolute;left:50%;top:.3em;width:.74em;height:.74em;margin-left:-.37em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0 0 12%,#e2b54e 42%,#a27420 92%);box-shadow:0 .1em .16em #0006}
+.it.nt .tp{position:absolute;left:50%;top:-.3em;width:2.8em;height:.8em;margin-left:-1.4em;transform:rotate(-4deg);background:#fffaf0c0;box-shadow:0 .05em .1em #0002}
+.it.nt .holes{position:absolute;left:.3em;top:.35em;bottom:.35em;width:.35em;background:radial-gradient(circle,#00000035 0 38%,transparent 44%) 0 0/.35em .7em repeat-y}
+.it.dc img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 .6cqw .8cqw #3a2a1a40)}
+.hello{text-align:center;margin:6px 0 16px}
+.hello h1{font-size:29px}
+.hello p{color:var(--mut);font-weight:600;margin-top:8px;font-size:15px}
+.tplrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 16px 8px;margin:0 -16px;scrollbar-width:none}
+.tplrow::-webkit-scrollbar{display:none}
+.tplcard{flex:0 0 72%;scroll-snap-align:center;position:relative;text-align:center}
+.tplcard .pv{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:9/16;border-radius:26px;overflow:hidden;container-type:inline-size;box-shadow:0 16px 34px #3a2a1a40}
+.tplcard .pv .it{pointer-events:none}
+.tplcard .nm{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;color:#2b211c;padding:8px 20px;border-radius:99px;font-weight:900;font-size:15px;white-space:nowrap;box-shadow:0 6px 16px #0002}
+.tplcard p{font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 8px}
 .tips{background:var(--tint);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.45;font-weight:600}
 .tips b{color:var(--acc)}
 .afftips .w{color:#c2456f;font-size:12.5px;font-weight:700;margin-top:6px;line-height:1.4}
@@ -309,7 +329,7 @@ const LOOKS=[
 const OUTFITS=['#b9a3f0','#f4a6c6','#ffbc9a','#9fdcc4','#9cc3f5','#f2c76b'];
 const THEMES=[['lavender','Лаванда','linear-gradient(140deg,#e6d8ff,#a487f0)'],['rose','Пудра','linear-gradient(140deg,#ffd9e8,#ee93b6)'],['peach','Персик','linear-gradient(140deg,#ffdcc8,#f2a582)'],['mint','Мята','linear-gradient(140deg,#cdeee2,#6cc3a9)'],['sky','Небо','linear-gradient(140deg,#d6e4ff,#89aaf0)'],['night','Ночь','linear-gradient(140deg,#3c2560,#a98cff)']];
 const CATS={travel:'✈️ Путешествия',home:'🔑 Дом и ключи',car:'🚗 Машина',wedding:'💍 Свадьба',family:'👶 Дети',love:'💞 Любовь',money:'💰 Деньги',health:'🧘‍♀️ Здоровье',beauty:'🌸 Красота',joy:'☕ Радость',growth:'🎓 Развитие'};
-const BGS=[['Лаванда',['#efe4ff','#ffe3ec']],['Закат',['#ffd6c2','#f6b3cf','#c7b1f5']],['Ночь',['#2b1d4d','#5b2d63']],['Роза',['#fff0f3','#ffc9d9']],['Мята',['#e6fbf2','#d4ecff']],['Шампань',['#fff8e7','#f6e0c3']],['Белый',['#ffffff','#fbf7ff']]];
+const BGS=[['Лаванда',['#efe4ff','#ffe3ec']],['Закат',['#ffd6c2','#f6b3cf','#c7b1f5']],['Ночь',['#2b1d4d','#5b2d63']],['Роза',['#fff0f3','#ffc9d9']],['Мята',['#e6fbf2','#d4ecff']],['Шампань',['#fff8e7','#f6e0c3']],['Белый',['#ffffff','#fbf7ff']],['Лён',['#f6efe5','#e8dccb']],['Пудра',['#faece7','#ead3cb']]];
 const bgCss=i=>`linear-gradient(160deg,${BGS[i][1].join(',')})`;
 const PHRASES=['Мой 2027','Мечтай. Визуализируй. Сбывай ♡','Мой лучший год','Я путешествую','Финансовая свобода','Я в гармонии','Любовь и семья','Я могу всё','Сбудется!'];
 const STICKERS=['★','✨','💖','🌸','🌙','🦋','🌴','✈️','🏡','💰','📚','🏃‍♀️','🧘‍♀️','💍','🐶','☕','🎄','🥂'];
@@ -566,7 +586,7 @@ function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class
 /* ---------- карта желаний ---------- */
 const boardH=()=>RATIOS[S.board.ratio]||16/9;
 const WTHEMES=[['travel','Путешествия','Страны и места мечты'],['home','Дом и квартира','Ключи, интерьер, дом'],['car','Машина','Авто мечты'],['wedding','Свадьба','Кольцо и предложение'],['family','Дети и семья','Малыш, мама, семья'],['love','Любовь','Нежность и отношения'],['money','Деньги','Достаток и украшения'],['health','Здоровье и спорт','Тело и энергия'],['beauty','Красота','Уход, спа, цветы'],['joy','Радость','Кофе, друзья, котики'],['growth','Развитие','Учёба и карьера']];
-let bmode='themes',btheme='travel',bgroup='Все',uploadCat=null,uploadCover=null;
+let bmode='themes',btheme='travel',bgroup='Все',uploadCat=null,uploadCover=null,uploadReplace=null;
 function photosOf(cat){const uc=S.userCats||{};return [...Object.keys(USER).filter(k=>uc[k]===cat).map(k=>({src:'u:'+k,s:USER[k],l:'Моё фото'})),...STOCKS.filter(p=>p.c===cat).map(p=>({src:'s:'+p.id,s:p.s,l:p.l,g:p.g}))]}
 const onBoard=src=>S.board.items.some(i=>i.kind==='photo'&&i.src===src);
 function catOfSrc(src){if(src.startsWith('s:')){const p=STOCKS.find(x=>x.id===src.slice(2));return p&&p.c}return (S.userCats||{})[src.slice(2)]}
@@ -595,7 +615,51 @@ function affHelperHTML(theme){const cats=theme?[theme]:Object.keys(AFF_T);
   <form class="affForm" style="margin-top:10px"><textarea class="field" name="t" rows="2" data-afftip placeholder="Например: В декабре 2027 я вешу 60 кг и живу в своей квартире"></textarea><div class="afftips"></div><button class="btn sm" style="margin-top:8px">＋ На карту желаний</button></form>
   <div class="mut sm" style="font-weight:800;margin:14px 0 6px">Готовые — нажми и поправь под себя</div>
   ${cats.map(c=>`${theme?'':`<div class="mut" style="font-size:12px;font-weight:800;margin:10px 0 6px">${CATS[c]||c}</div>`}<div class="row">${(AFF_T[c]||[]).map(a=>`<button class="pill" style="white-space:normal;text-align:left" data-addaff="${esc(a)}">${esc(a)}</button>`).join('')}</div>`).join('')}`}
-function addAff(t){t=t.trim();if(!t)return;S.board.items.push({id:uid(),kind:'aff',text:t,x:50,y:88,s:5,w:78,r:-2,z:maxZ()+1});S.board.dirty=true;if(bmode==='edit'){autoLayout();S.board.dirty=false}save();render();toast('Аффирмация на карте ✦')}
+function addAff(t){t=t.trim();if(!t)return;
+  if(S.board.style==='grid'){S.board.items.push({id:uid(),kind:'aff',text:t,x:50,y:88,s:5,w:78,r:-2,z:maxZ()+1});S.board.dirty=true;if(bmode==='edit'){autoLayout();S.board.dirty=false}}
+  else{const k=S.board.items.filter(i=>i.kind==='note').length;S.board.items.push({id:uid(),kind:'note',text:t,s:4.8,w:noteW(t),v:NOTEV[k%3],x:50,y:50,r:[-4,3,-2][k%3],z:maxZ()+1});if(bmode==='edit')sel=S.board.items.at(-1).id;else S.board.dirty=true}
+  save();render();toast(S.board.style==='grid'?'Аффирмация на карте ✦':'Записка на карте ✦ Двигай её пальцем')}
+/* ---- записки, сухоцветы, шаблоны ---- */
+const NOTEV=['pin','tape','holes'];
+const noteW=t=>Math.round(Math.max(28,Math.min(46,16+t.length*.55)));
+function seedRnd(seed){let h=7;for(const c of String(seed))h=(h*31+c.charCodeAt(0))|0;return()=>{h=(h*1103515245+12345)|0;return((h>>>16)&0x7fff)/0x7fff}}
+const tornCache={};
+function tornPts(seed){if(tornCache[seed])return tornCache[seed];const r=seedRnd(seed),P=[];
+  for(let i=0;i<=10;i++)P.push([i*10,r()*2.4]);
+  for(let i=1;i<=5;i++)P.push([100-r()*1.6,i*16]);
+  for(let i=24;i>=0;i--)P.push([i/24*100,100-(i%2?r()*6:r()*2)]);
+  for(let i=5;i>=1;i--)P.push([r()*1.6,i*16]);
+  return tornCache[seed]=P}
+const clipOf=id=>`polygon(${tornPts(id).map(([x,y])=>`${x.toFixed(1)}% ${y.toFixed(1)}%`).join(',')})`;
+const DECO={sprig:'Сухоцвет',pampas:'Пампас',lav:'Лаванда'};const decoCache={};
+function decoSrc(d){if(decoCache[d])return decoCache[d];const r=seedRnd(d);let g='';
+  if(d==='sprig'){g+='<path d="M31 200C33 150 25 90 30 14" stroke="#b49a72" stroke-width="1.5" fill="none"/>';
+    for(let y=168;y>26;y-=17){const sd=(y/17|0)%2?1:-1,ex=30+sd*(12+r()*9),ey=y-16-r()*6,sx=30+(200-y)*.0;g+=`<path d="M${sx} ${y}Q${(sx+ex)/2} ${y-4} ${ex} ${ey}" stroke="#b49a72" stroke-width=".9" fill="none"/>`;
+      for(let k=0;k<5;k++)g+=`<circle cx="${(ex+(r()-.5)*9).toFixed(1)}" cy="${(ey+(r()-.5)*8).toFixed(1)}" r="${(1.8+r()*1.6).toFixed(1)}" fill="${k%3?'#fbf6ea':'#efe0c4'}" stroke="#c9b08a" stroke-width=".5"/>`}
+    for(let k=0;k<6;k++)g+=`<circle cx="${(30+(r()-.5)*9).toFixed(1)}" cy="${(12+(r()-.5)*10).toFixed(1)}" r="${(1.8+r()*1.5).toFixed(1)}" fill="#fbf6ea" stroke="#c9b08a" stroke-width=".5"/>`}
+  else if(d==='pampas'){g+='<path d="M30 200Q34 130 30 78" stroke="#bfa57c" stroke-width="1.6" fill="none"/>';
+    for(let y=84;y>4;y-=2.2){const w=Math.sin((84-y)/84*Math.PI)*16+4;for(const sd of[-1,1])g+=`<path d="M30 ${y.toFixed(1)}q${(sd*w*.6).toFixed(1)} -4 ${(sd*w).toFixed(1)} -${(8+r()*5).toFixed(1)}" stroke="${r()>.5?'#eadcc2':'#dcc7a3'}" stroke-width="${(1+r()*.8).toFixed(1)}" fill="none" opacity=".9" stroke-linecap="round"/>`}}
+  else{g+='<path d="M30 200Q32 120 30 30" stroke="#8a9a6e" stroke-width="1.6" fill="none"/>';
+    for(let y=96;y>8;y-=5.5){const sd=(y/5.5|0)%2?1:-1;g+=`<ellipse cx="${30+sd*2.8}" cy="${y.toFixed(1)}" rx="3" ry="4.4" transform="rotate(${sd*22} ${30+sd*2.8} ${y.toFixed(1)})" fill="${r()>.5?'#a98bd3':'#8f70c0'}"/>`}}
+  return decoCache[d]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 200" width="60" height="200">${g}</svg>`)}
+const TEMPLATES=[
+ {id:'magic',n:'Как по волшебству',d:'Море, любовь и закаты',bg:7,ph:['1781946671340-258e04c3b037','1500835556837-99ac94a94552','1747239069226-55382c570116','1533104816931-20fa691ff6ca','1692455067486-d4637182a61c','1543668900-9124915a121f','1710897071793-db30046f5ed6','1514446750685-c27ac87a4403','1759348774541-001ca73c131d'],nt:['Я выбираю любовь, свободу и счастье ♡','Собираю моменты, а не вещи','Моё сердце полно, а душа свободна ♡'],dc:[['pampas',6,36,-8,20]]},
+ {id:'home',n:'Уютный дом',d:'Своя квартира, ключи, семья',bg:7,ph:['1761330439316-72229b71798f','1742318592061-15c5f19e1e47','1686003571789-d60e9d0de1ca','1604881990409-b9f246db39da','1772442364499-52f96e8fc4d4','1667517931557-0629c09ba575','1567016376408-0226e4d0c1ea','1511920170033-f8396924c348','1602343168117-bb8ffe3e2e9f'],nt:['Я дома ♡ Здесь всё моё','Ключи от моей квартиры у меня в руках','Наш дом полон любви и света'],dc:[['sprig',93,62,10,18]]},
+ {id:'glow',n:'Новая я',d:'Тело, энергия, уход',bg:8,ph:['1747237602396-20cb5331ee7b','1660911582546-2897e25c3b26','1543668900-9124915a121f','1717500252116-2614ff762334','1575178094668-132dc931ad35','1681579289908-194848111a9a','1747238415033-b74eec07eb59','1603077864615-538e955d1ad1','1506126613408-eca07ce68773'],nt:['Я люблю своё тело и забочусь о нём','Лёгкая, сильная, сияющая','Каждый день — немного для себя ♡'],dc:[['lav',7,58,-10,16]]},
+ {id:'rich',n:'Богатая жизнь',d:'Достаток, машина, красивые вещи',bg:7,ph:['1592842312573-dca0b185d2e0','1767041416774-3df4aac653e5','1658760046471-896cbc719c9d','1617038220319-276d3cfab638','1782392399192-0828e79a941b','1600586316434-29a13a4f9aa9','1616429368325-d5d7542b0ec3','1613977257365-aaae5a9817ff','1518684079-3c830dcef090'],nt:['Деньги приходят ко мне легко и с радостью','Я могу себе это позволить ♡','Мой доход растёт каждый месяц'],dc:[['sprig',7,40,-8,18]]},
+ {id:'love',n:'Любовь навсегда',d:'Предложение, свадьба, малыш',bg:8,ph:['1763129636465-f4016848a06f','1693567398107-9ce296e734cd','1591969851586-adbbd4accf81','1781268520671-6b59d4c6d83b','1781520422538-85e555b4d9aa','1767050292710-8e5da59ec5d8','1537633468298-d86f0c2d4173','1560256608-43f0b6f7588e','1778184423837-d5a47ffe23d5'],nt:['Меня любят такой, какая я есть','Я счастливая невеста ♡','Наша любовь — мой дом'],dc:[['pampas',93,70,8,18]]},
+ {id:'travel',n:'Весь мир мой',d:'Страны и море мечты',bg:7,ph:['1633321088768-b994237c8aa8','1609971757431-439cf7b4141b','1514282401047-d79a71a590e8','1500835556837-99ac94a94552','1613395877344-13d4a8e0d49e','1684863926585-a50c68aa6082','1537996194471-e657df975ab4','1724221074067-26778b916310','1544536871-6e891baa163f'],nt:['Я вижу море каждый сезон','Мир открыт для меня ♡','Чемодан собран — я лечу!'],dc:[['sprig',93,38,8,17]]}];
+function tplBoard(t,prev){const B={ratio:'9:16',bg:t.bg,style:'mosaic',items:[],laid:true,dirty:false};let z=0;
+  t.ph.filter(id=>STOCKS.some(p=>p.id===id)).forEach((id,i)=>B.items.push({id:prev?t.id+'p'+i:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:z++,caption:'',done:false}));
+  t.nt.forEach((x,i)=>B.items.push({id:prev?t.id+'n'+i:uid(),kind:'note',text:x,s:4.8,w:noteW(x),v:NOTEV[i%3],x:50,y:50,r:0,z:300+i}));
+  (t.dc||[]).forEach(([d,x,y,r,w],i)=>B.items.push({id:prev?t.id+'d'+i:uid(),kind:'deco',d,x,y,s:w,r,z:250+i}));
+  mosaicLayout(B,100*16/9);return B}
+const tplPrev={};const tplPreview=t=>tplPrev[t.id]||(tplPrev[t.id]=tplBoard(t,true));
+let rcat='travel';
+function replaceSheet(){const tabs=[['mine','🖼 Мои'],...Object.entries(CATS)];
+  sheet(`<h2>Заменить фото</h2><p class="mut sm" style="margin:4px 0 10px">Выбери снимок — он встанет на то же место</p><div class="ptabs">${tabs.map(([k,n])=>`<button class="pill ${rcat===k?'on':''}" data-rcat="${k}">${n}</button>`).join('')}</div>
+   ${rcat==='mine'?`<button class="btn wide" data-act="uploadReplace">＋ Загрузить своё фото</button>${Object.keys(USER).length?`<div class="thumbs" style="margin-top:12px">${Object.keys(USER).map(k=>`<button style="background-image:url(${USER[k]})" data-rph="u:${k}"></button>`).join('')}</div>`:''}`:
+   `<div class="thumbs">${STOCKS.filter(p=>p.c===rcat).map(p=>`<button style="background-image:url(${p.s})" data-rph="s:${p.id}"><span>${esc(p.l)}</span></button>`).join('')}</div>`}`)}
 function wrapLines(g,text,maxW){const words=text.split(/\s+/),lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
 
 /* ---- письмо себе ---- */
@@ -620,12 +684,18 @@ function vLetter(){const L=S.letter,back=`<button class="back" data-bmode="theme
    ${sq.length?`<div class="card"><h3 style="margin-bottom:8px">Твои цели тогда</h3>${sq.map(x=>{const q=qById(x.id);const p=q?Math.round(qPct(q)*100):0;return `<div class="srow"><span>${q&&qDone(q)?'🏆':'◦'}</span>${esc(x.t)}<b>${q?p+'%':'—'}</b></div>`}).join('')}</div>`:''}`}
 
 function vBoard(){return bmode==='theme'?vTheme():bmode==='edit'?vBoardEdit():bmode==='letter'?vLetter():vThemes()}
+function tplRowHTML(){return `<div class="tplrow">${TEMPLATES.map(t=>{const B=tplPreview(t);return `<div class="tplcard"><span class="nm">${t.n}</span><button class="pv" style="background:${bgCss(t.bg)}" data-tpl="${t.id}">${[...B.items].sort((a,b)=>a.z-b.z).map(i=>itemHTML(i,true)).join('')}</button><p>${t.d}</p><button class="btn lime sm" data-tpl="${t.id}">Выбрать этот шаблон</button></div>`}).join('')}</div>`}
 function vThemes(){const n=S.board.items.filter(i=>i.kind==='photo').length;
-  return `<div class="top"><h2>Карта желаний</h2><p class="sub">Мечтай. Визуализируй.<br>Сбывай ♡</p><p class="mut sm" style="margin-top:6px;font-weight:700">Заходи в темы и выбирай, о чём мечтаешь</p></div>
+  const mine=`<div class="card" style="display:flex;gap:14px;align-items:center">${n?`<div class="mini-board" style="aspect-ratio:1/${boardH()};background:${bgCss(S.board.bg)};position:relative;container-type:inline-size">${[...S.board.items].sort((a,b)=>a.z-b.z).map(i=>itemHTML(i,true)).join('')}</div>`:''}
+   <div style="flex:1"><h3>${n?`Моя карта · ${n} ${plural(n,'мечта','мечты','мечт')}`:'Пока пусто'}</h3><p class="mut sm" style="margin:4px 0 12px">${n?'Двигай фото, добавляй записки и ставь на заставку телефона':'Выбери шаблон выше или открой тему и отметь ♡ то, что хочешь в 2027'}</p>${n?`<button class="btn sm" data-bmode="edit">✦ Открыть коллаж</button>`:''}</div></div>`;
+  return `<div class="hello"><h1>Пора мечтать смело!</h1><p>Создай карту желаний и измени свою жизнь.</p></div>
+  ${n?mine:''}
+  <p class="mut" style="text-align:center;font-weight:700;margin-top:${n?18:0}px">Выбери шаблон, который лучше всего<br>выразит твою мечту:</p>
+  ${tplRowHTML()}
+  <h3 style="margin:22px 0 4px">Или собери сама по темам</h3><p class="mut sm" style="margin-bottom:12px;font-weight:700">Заходи в тему и отмечай ♡ то, о чём мечтаешь</p>
   <div class="wtiles">${WTHEMES.map(([id,nm,s])=>{const ph=photosOf(id),c=S.board.items.filter(i=>i.kind==='photo'&&catOfSrc(i.src)===id).length,cover=ph.find(p=>p.src.startsWith('s:'))||ph[0];
     return `<button class="wtile ${c?'has':''}" style="background-image:url(${cover?cover.s:''})" data-topen="${id}">${c?`<em>♥ ${c}</em>`:''}<span><b>${nm}</b><small>${s}</small></span></button>`}).join('')}</div>
-  <div class="card" style="margin-top:14px;display:flex;gap:14px;align-items:center">${n?`<div class="mini-board" style="aspect-ratio:1/${boardH()};background:${bgCss(S.board.bg)};position:relative;container-type:inline-size">${[...S.board.items].sort((a,b)=>a.z-b.z).map(i=>itemHTML(i,true)).join('')}</div>`:''}
-   <div style="flex:1"><h3>${n?`Выбрано ${n} ${plural(n,'мечта','мечты','мечт')}`:'Пока пусто'}</h3><p class="mut sm" style="margin:4px 0 12px">${n?'Собери из них коллаж и поставь на заставку телефона':'Открой тему и отметь ♡ то, что хочешь в 2027'}</p>${n?`<button class="btn sm" data-bmode="edit">✦ Собрать коллаж</button>`:''}</div></div>
+  ${n?'':`<div style="margin-top:14px">${mine}</div>`}
   <div class="card"><h3 style="margin-bottom:4px">✍️ Аффирмации на карту</h3><p class="mut sm" style="margin-bottom:10px">Напиши, какой будет твоя жизнь в конце 2027 — как будто это уже случилось</p>${affHelperHTML()}</div>
   <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 40%,color-mix(in srgb,var(--acc) 40%,transparent)),url(${srcOf('s:1586380951230-e6703d9f6833')})" data-bmode="letter"><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>`}
 function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf(t[0]),groups=[...new Set(ph.map(p=>p.g).filter(Boolean))],list=bgroup==='Все'?ph:ph.filter(p=>p.g===bgroup),c=ph.filter(p=>onBoard(p.src)).length;
@@ -637,32 +707,47 @@ function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf
 function vBoardEdit(){
   const B=S.board,items=[...B.items].sort((a,b)=>a.z-b.z),it=B.items.find(i=>i.id===sel);
   return `<div class="row" style="margin-bottom:10px"><button class="back" data-bmode="themes">‹ Темы</button><span class="sp"></span><h2>Мой коллаж</h2><span class="sp"></span><span style="width:64px"></span></div>
-  <div class="row" style="margin-bottom:12px">${Object.keys(RATIOS).map(r=>`<button class="pill ${B.ratio===r?'on':''}" data-ratio="${r}">${r}</button>`).join('')}<span class="sp"></span><span class="pill">★ ${B.items.filter(i=>i.done).length}</span><button class="pill" data-act="auto">🪄 Собрать</button></div>
+  <div class="row" style="margin-bottom:12px">${Object.keys(RATIOS).map(r=>`<button class="pill ${B.ratio===r?'on':''}" data-ratio="${r}">${r}</button>`).join('')}<span class="sp"></span><button class="pill" data-act="style">${B.style==='grid'?'▦ Полароиды':'▧ Мозаика'}</button><button class="pill" data-act="auto">🪄 Собрать</button></div>
   <div class="boardwrap"><div class="board" id="board" style="aspect-ratio:1/${boardH()};background:${bgCss(B.bg)}">
    ${items.map(itemHTML).join('')}
    ${!B.items.length?`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#7d7199;font-weight:800">Добавь фото снизу ↓</div>`:''}</div></div>
-  ${it?`<div class="seltools">${it.kind==='photo'?`<button class="pill ${it.done?'on':''}" data-act="won">★ ${it.done?'Сбылось!':'Сбылось'}</button><button class="pill" data-act="caption">✎ Подпись</button>`:''}${it.kind==='aff'?`<button class="pill" data-act="edittext">✎ Текст</button>`:''}${it.kind==='text'?`<button class="pill" data-act="edittext">✎ Текст</button>${TXCOLORS.map(c=>`<button class="pill" style="background:${c};width:30px;padding:0;height:30px" data-txc="${c}"></button>`).join('')}<button class="pill" data-act="font">Aa</button>`:''}<button class="pill" data-act="up">⬆</button><button class="pill" data-act="down">⬇</button><button class="pill" data-act="del">🗑</button><button class="pill on" data-act="desel">Готово</button></div>`:
+  ${it?`<div class="seltools">${it.kind==='photo'?`<button class="pill" data-act="replace">🔄 Заменить</button><button class="pill ${it.done?'on':''}" data-act="won">★ ${it.done?'Сбылось!':'Сбылось'}</button>${it.fr==='thin'?'':`<button class="pill" data-act="caption">✎ Подпись</button>`}`:''}${it.kind==='aff'?`<button class="pill" data-act="edittext">✎ Текст</button><button class="pill" data-act="tonote">📌 Записка</button>`:''}${it.kind==='note'?`<button class="pill" data-act="edittext">✎ Текст</button><button class="pill" data-act="notev">📌 Вид</button>`:''}${it.kind==='text'?`<button class="pill" data-act="edittext">✎ Текст</button>${TXCOLORS.map(c=>`<button class="pill" style="background:${c};width:30px;padding:0;height:30px" data-txc="${c}"></button>`).join('')}<button class="pill" data-act="font">Aa</button>`:''}<button class="pill" data-act="up">⬆</button><button class="pill" data-act="down">⬇</button><button class="pill" data-act="del">🗑</button><button class="pill on" data-act="desel">Готово</button></div>`:
    `<p class="mut sm" style="text-align:center;margin:10px 0;font-weight:700">Нажми на фото: двигай, меняй размер ↘ и поворачивай ⟳</p>`}
-  <div class="card"><div class="ptabs">${[['photos','📷 Фото'],['mine','🖼 Мои'],['text','✍️ Надписи'],['stk','★ Стикеры'],['bg','🎨 Фон']].map(([k,n])=>`<button class="pill ${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>
+  <div class="card"><div class="ptabs">${[['photos','📷 Фото'],['mine','🖼 Мои'],['text','✍️ Надписи'],['stk','🌾 Декор'],['bg','🎨 Фон']].map(([k,n])=>`<button class="pill ${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>
    ${ptab==='photos'?(STOCKS.length?`<div class="ptabs">${Object.entries(CATS).map(([k,n])=>`<button class="pill ${pcat===k?'on':''}" data-pcat="${k}">${n}</button>`).join('')}</div><div class="thumbs">${STOCKS.filter(p=>p.c===pcat).map(p=>`<button style="background-image:url(${p.s})" data-addph="s:${p.id}"><span>${esc(p.l)}</span></button>`).join('')}</div><p class="mut" style="font-size:11px;margin-top:8px">Фото: Unsplash</p>`:'<div class="empty">Нет файла photos.js рядом с приложением</div>'):''}
    ${ptab==='mine'?`<button class="btn wide" data-act="upload">＋ Загрузить свои фото</button>${Object.keys(USER).length?`<div class="thumbs" style="margin-top:12px">${Object.keys(USER).map(k=>`<button style="background-image:url(${USER[k]})" data-addph="u:${k}"></button>`).join('')}</div>`:''}`:''}
-   ${ptab==='text'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Заголовки</div><div class="row">${PHRASES.map(p=>`<button class="pill" data-addtx="${esc(p)}">${esc(p)}</button>`).join('')}</div><form id="txForm" class="row" style="margin:10px 0 16px;flex-wrap:nowrap"><input class="field" name="t" placeholder="Свой заголовок"><button class="btn sm">＋</button></form><div class="mut sm" style="font-weight:800;margin-bottom:6px">Аффирмации</div>${affHelperHTML()}`:''}
-   ${ptab==='stk'?`<div class="stk">${STICKERS.map(s=>`<button data-addst="${s}" style="${s==='★'?'color:#f2c14e':''}">${s}</button>`).join('')}</div>`:''}
+   ${ptab==='text'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Заголовки</div><div class="row">${PHRASES.map(p=>`<button class="pill" data-addtx="${esc(p)}">${esc(p)}</button>`).join('')}</div><form id="txForm" class="row" style="margin:10px 0 16px;flex-wrap:nowrap"><input class="field" name="t" placeholder="Свой заголовок"><button class="btn sm">＋</button></form><div class="mut sm" style="font-weight:800;margin-bottom:6px">Аффирмации ${S.board.style==='grid'?'':'— появятся записками на булавке 📌'}</div>${affHelperHTML()}`:''}
+   ${ptab==='stk'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Сухоцветы</div><div class="row" style="margin-bottom:12px">${Object.entries(DECO).map(([k,n])=>`<button class="pill" data-adddc="${k}"><img src="${decoSrc(k)}" style="height:30px"> ${n}</button>`).join('')}</div><div class="stk">${STICKERS.map(s=>`<button data-addst="${s}" style="${s==='★'?'color:#f2c14e':''}">${s}</button>`).join('')}</div>`:''}
    ${ptab==='bg'?`<div class="bgs">${BGS.map(([n],i)=>`<button class="${B.bg===i?'on':''}" style="background:${bgCss(i)}" title="${n}" data-bg="${i}"></button>`).join('')}</div>`:''}</div>
   <div class="row"><button class="btn" style="flex:1" data-act="png">📲 Сохранить как обои</button><button class="btn ghost" data-act="clearboard">Очистить</button></div>`;
 }
 function itemHTML(i,mini){
   const base=`left:${i.x}%;top:${i.y}%;transform:translate(-50%,-50%) rotate(${i.r}deg);z-index:${i.z+1}`;
   const hdl=i.id===sel&&!mini?`<span class="hdl rs" data-h="rs">↘</span><span class="hdl rt" data-h="rt">⟳</span>`:'';
-  if(i.kind==='photo')return `<div class="it ph ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};width:${i.w}cqw;height:${i.h}cqw"><div class="img" style="background-image:url(${srcOf(i.src)})"></div>${i.caption?`<span class="pc">${esc(i.caption)}</span>`:''}${i.done?'<span class="note">Сбылось!<br>♡</span>':''}${hdl}</div>`;
+  if(i.kind==='photo')return `<div class="it ph ${i.fr==='thin'?'thin':''} ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};width:${i.w}cqw;height:${i.h}cqw"><div class="img" style="background-image:url(${srcOf(i.src)})"></div>${i.caption?`<span class="pc">${esc(i.caption)}</span>`:''}${i.done?'<span class="note">Сбылось!<br>♡</span>':''}${hdl}</div>`;
+  if(i.kind==='note')return `<div class="it nt ${i.v==='holes'?'hl':''} ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;width:${i.w}cqw"><div class="pp" style="clip-path:${clipOf(i.id)}">${esc(i.text)}</div>${i.v==='holes'?'<i class="holes"></i>':i.v==='tape'?'<i class="tp"></i>':'<i class="pin"></i>'}${hdl}</div>`;
+  if(i.kind==='deco')return `<div class="it dc ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};width:${i.s}cqw"><img src="${decoSrc(i.d)}" alt="">${hdl}</div>`;
   if(i.kind==='aff')return `<div class="it af ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;width:${i.w||78}cqw">${esc(i.text)}${hdl}</div>`;
   if(i.kind==='text')return `<div class="it tx ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;color:${i.color};font-family:${i.font==='sans'?'var(--font)':'var(--script)'};font-weight:${i.font==='sans'?800:400};text-shadow:${i.color==='#ffffff'?'0 .4cqw 1.6cqw #0005':'none'}">${esc(i.text)}${hdl}</div>`;
   return `<div class="it st ${i.id===sel?'sel':''}" data-it="${i.id}" style="${base};font-size:${i.s}cqw;${i.text==='★'?'color:#f2c14e;text-shadow:0 .5cqw 1.5cqw #0003':''}">${i.text}${hdl}</div>`;
 }
 const maxZ=()=>Math.max(0,...S.board.items.map(i=>i.z));
 function addPhoto(src){const im=new Image();im.onload=()=>{const w=36,h=Math.min(62,(w-3.2)*im.naturalHeight/im.naturalWidth+8);const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w,h,r:[-5,4,-3,6,-1][n%5],z:maxZ()+1,caption:'',done:false});sel=S.board.items.at(-1).id;save();render()};im.onerror=()=>toast('Не удалось открыть фото');im.src=srcOf(src)}
-function autoLayout(){
-  const B=S.board,ph=B.items.filter(i=>i.kind==='photo'),affs=B.items.filter(i=>i.kind==='aff'),H=100*boardH(),gap=4,top=18;
+function mosaicLayout(B,H){
+  B.items.forEach((i,k)=>{if(i.kind==='aff'){i.kind='note';i.s=4.8;i.w=noteW(i.text);i.v=NOTEV[k%3]}});
+  const ph=B.items.filter(i=>i.kind==='photo'),nts=B.items.filter(i=>i.kind==='note'),n=ph.length,anchors=[];
+  if(n){const cols=n<=2?1:n<=6?2:3,cw=100/cols,col=[...Array(cols)].map(()=>[]),W=[1.14,.86,1.04,.94,1.1,.9],R=[-2.4,1.8,-1.2,2.6,-2,1.3];
+    ph.forEach((p,i)=>col[i%cols].push(p));
+    col.forEach((list,k)=>{const ws=list.map((_,j)=>W[(j+k*3)%W.length]),sum=ws.reduce((a,b)=>a+b,0);let y=-2;
+      list.forEach((p,j)=>{const h=(H+4)*ws[j]/sum;p.fr='thin';p.w=cw+4.5;p.h=h+4.5;p.x=(k+.5)*cw+(j%2?.9:-.9);p.y=(y+h/2)/H*100;p.r=R[(j+k*2)%R.length];p.z=(j*7+k*3)%(n+1);y+=h;
+        if(j<list.length-1)anchors.push({x:cols===1?50:k<cols-1?(k+1)*cw:k*cw,y})})})}
+  if(!anchors.length)anchors.push({x:50,y:H*.5});anchors.sort((a,b)=>a.y-b.y);
+  nts.forEach((t,i)=>{const ai=Math.min(anchors.length-1,Math.floor((i+.5)*anchors.length/nts.length)),a=anchors[ai],dup=nts.slice(0,i).filter((_,q)=>Math.min(anchors.length-1,Math.floor((q+.5)*anchors.length/nts.length))===ai).length;
+    t.w=t.w||noteW(t.text);t.x=Math.max(t.w/2+3,Math.min(100-t.w/2-3,a.x+(dup%2?-14:dup?14:0)));t.y=Math.max(7,Math.min(93,(a.y+dup*24)/H*100));t.r=[-5,4,-3,6][i%4];t.z=300+i;t.v=t.v||NOTEV[i%3]});
+  B.items.forEach(i=>{if(i.kind==='text')i.z=290;if(i.kind==='deco')i.z=Math.max(i.z,250)})}
+function autoLayout(B=S.board){
+  const H=100*(RATIOS[B.ratio]||16/9);if(B.style!=='grid')return mosaicLayout(B,H);
+  const ph=B.items.filter(i=>i.kind==='photo'),affs=B.items.filter(i=>i.kind==='aff'),gap=4,top=18;ph.forEach(p=>delete p.fr);
   // полоса снизу под аффирмации
   const affH=a=>Math.ceil(a.text.length*a.s*.55/(a.w||78))*a.s*1.2+4.5;
   let bh=affs.length?affs.reduce((t,a)=>t+affH(a)+2.5,4):0;bh=Math.min(bh,H*.45);
@@ -689,10 +774,10 @@ function bindBoard(){const board=$('#board');if(!board)return;
     drag.d0=Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy);board.setPointerCapture(e.pointerId)};
   board.onpointermove=e=>{if(!drag)return;const {it,el,r}=drag;
     if(drag.mode==='mv'){it.x=Math.max(0,Math.min(100,drag.ox+(e.clientX-drag.sx)/r.width*100));it.y=Math.max(0,Math.min(100,drag.oy+(e.clientY-drag.sy)/r.height*100))}
-    else if(drag.mode==='rs'){const k=Math.max(.25,Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)/Math.max(10,drag.d0));if(it.kind==='photo'){it.w=Math.min(95,drag.ow*k);it.h=drag.oh*(it.w/drag.ow)}else it.s=Math.max(3,Math.min(40,drag.os*k))}
+    else if(drag.mode==='rs'){const k=Math.max(.25,Math.hypot(e.clientX-drag.cx,e.clientY-drag.cy)/Math.max(10,drag.d0));if(it.kind==='photo'){it.w=Math.min(95,drag.ow*k);it.h=drag.oh*(it.w/drag.ow)}else{it.s=Math.max(2.5,Math.min(40,drag.os*k));if(it.kind==='note')it.w=Math.min(90,drag.ow*it.s/drag.os)}}
     else if(drag.mode==='rt')it.r=Math.round(Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)*180/Math.PI+90);
     el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.transform=`translate(-50%,-50%) rotate(${it.r}deg)`;
-    if(it.kind==='photo'){el.style.width=it.w+'cqw';el.style.height=it.h+'cqw'}else el.style.fontSize=it.s+'cqw'};
+    if(it.kind==='photo'){el.style.width=it.w+'cqw';el.style.height=it.h+'cqw'}else if(it.kind==='deco')el.style.width=it.s+'cqw';else{el.style.fontSize=it.s+'cqw';if(it.kind==='note')el.style.width=it.w+'cqw'}};
   const end=()=>{if(drag){drag=null;save()}};board.onpointerup=end;board.onpointercancel=end}
 /* экспорт PNG */
 async function exportPNG(){
@@ -703,13 +788,21 @@ async function exportPNG(){
   const script=px=>`${px}px "Marck Script", cursive`;
   for(const it of [...S.board.items].sort((a,b)=>a.z-b.z)){
     g.save();g.translate(it.x/100*W,it.y/100*H);g.rotate(it.r*Math.PI/180);
-    if(it.kind==='photo'){const im=await load(srcOf(it.src)),w=it.w*u,h=it.h*u,p=1.6*u,pb=6.5*u;
-      g.shadowColor='#2f255244';g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle='#fff';rr(g,-w/2,-h/2,w,h,.8*u);g.fill();g.shadowColor='transparent';
+    if(it.kind==='photo'){const thin=it.fr==='thin',im=await load(srcOf(it.src)),w=it.w*u,h=it.h*u,p=(thin?1.1:1.6)*u,pb=thin?p:6.5*u;
+      g.shadowColor=thin?'#3a2a1a55':'#2f255244';g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle=thin?'#fbf6ee':'#fff';rr(g,-w/2,-h/2,w,h,(thin?.6:.8)*u);g.fill();g.shadowColor='transparent';
       if(im){g.save();g.beginPath();g.rect(-w/2+p,-h/2+p,w-2*p,h-p-pb);g.clip();const s=Math.max((w-2*p)/im.width,(h-p-pb)/im.height);g.drawImage(im,-w/2+p+(w-2*p-im.width*s)/2,-h/2+p+(h-p-pb-im.height*s)/2,im.width*s,im.height*s);g.restore()}
-      g.save();g.translate(0,-h/2);g.rotate(-3*Math.PI/180);g.fillStyle='rgba(255,243,214,.85)';g.fillRect(-7*u,-2*u,14*u,4.2*u);g.restore();
-      if(it.caption){g.fillStyle='#2f2552';g.font=script(4*u);g.textAlign='center';g.textBaseline='middle';g.fillText(it.caption,0,h/2-pb/2+.4*u)}
+      if(!thin){g.save();g.translate(0,-h/2);g.rotate(-3*Math.PI/180);g.fillStyle='rgba(255,243,214,.85)';g.fillRect(-7*u,-2*u,14*u,4.2*u);g.restore()}
+      if(it.caption&&!thin){g.fillStyle='#2f2552';g.font=script(4*u);g.textAlign='center';g.textBaseline='middle';g.fillText(it.caption,0,h/2-pb/2+.4*u)}
       if(it.done){g.save();g.translate(w/2+6*u-11*u,h/2+5*u-9*u);g.rotate(8*Math.PI/180);g.shadowColor='#0003';g.shadowBlur=14;g.fillStyle='#fff4c9';g.fillRect(-11*u,-9*u,22*u,18*u);g.shadowColor='transparent';
         g.fillStyle='#2f2552';g.font=script(4.6*u);g.textAlign='center';g.textBaseline='middle';g.fillText('Сбылось!',0,-2*u);g.fillText('♡',0,3*u);g.fillStyle='#f2c14e';g.font=`${7*u}px sans-serif`;g.fillText('★',10*u,-9*u);g.restore()}}
+    else if(it.kind==='note'){const em=it.s*u,w=it.w*u,padT=1.15*em,padB=.9*em,padL=(it.v==='holes'?1.2:.7)*em,padR=.7*em;g.font=script(em);const lines=wrapLines(g,it.text,w-padL-padR),lh=em*1.2,h=lines.length*lh+padT+padB;
+      g.save();g.shadowColor='#3a2a1a55';g.shadowBlur=.7*em;g.shadowOffsetY=.35*em;g.beginPath();tornPts(it.id).forEach(([px,py],j)=>{const X=-w/2+px/100*w,Y=-h/2+py/100*h;j?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath();
+      const pg=g.createLinearGradient(-w/2,-h/2,w/2,h/2);pg.addColorStop(0,'#f8f1e4');pg.addColorStop(1,'#eee2cd');g.fillStyle=pg;g.fill();g.restore();
+      if(it.v==='holes'){g.fillStyle='rgba(0,0,0,.2)';for(let yy=-h/2+.7*em;yy<h/2-.35*em;yy+=.7*em){g.beginPath();g.arc(-w/2+.475*em,yy,.14*em,0,7);g.fill()}}
+      g.fillStyle='#4a3a30';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,j)=>g.fillText(l,(padL-padR)/2,-h/2+padT+lh*(j+.5)));
+      if(it.v==='tape'){g.save();g.translate(0,-h/2+.1*em);g.rotate(-4*Math.PI/180);g.fillStyle='rgba(255,250,240,.78)';g.shadowColor='#0002';g.shadowBlur=4;g.fillRect(-1.4*em,-.4*em,2.8*em,.8*em);g.restore()}
+      else if(it.v!=='holes'){const cy=-h/2+.67*em,rg=g.createRadialGradient(-.12*em,cy-.13*em,.02*em,0,cy,.37*em);rg.addColorStop(0,'#fff6d0');rg.addColorStop(.42,'#e2b54e');rg.addColorStop(1,'#a27420');g.shadowColor='#0006';g.shadowBlur=.16*em;g.shadowOffsetY=.1*em;g.fillStyle=rg;g.beginPath();g.arc(0,cy,.37*em,0,7);g.fill()}}
+    else if(it.kind==='deco'){const im=await load(decoSrc(it.d));if(im){const w=it.s*u,h=w*200/60;g.shadowColor='#3a2a1a40';g.shadowBlur=.8*u;g.shadowOffsetY=.6*u;g.drawImage(im,-w/2,-h/2,w,h)}}
     else if(it.kind==='aff'){const px=it.s*u,w=(it.w||78)*u,pxh=1.6*u,pxw=3.2*u;g.font=script(px);const lines=wrapLines(g,it.text,w-2*pxw),lh=px*1.15,bh=lines.length*lh+2*pxh;
       g.shadowColor='#2f255230';g.shadowBlur=24;g.shadowOffsetY=6;g.fillStyle='rgba(255,255,255,.9)';rr(g,-w/2,-bh/2,w,bh,2.4*u);g.fill();g.shadowColor='transparent';
       g.fillStyle='#2f2552';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,j)=>g.fillText(l,0,-bh/2+pxh+lh*(j+.5)))}
@@ -833,6 +926,11 @@ document.addEventListener('click',e=>{
   if(d.addtx){S.board.items.push({id:uid(),kind:'text',text:d.addtx,x:50,y:12,s:d.addtx.length>16?6:10,color:S.board.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:maxZ()+1});sel=S.board.items.at(-1).id;save();return render()}
   if(d.addst){S.board.items.push({id:uid(),kind:'sticker',text:d.addst,x:30+Math.random()*40,y:30+Math.random()*40,s:d.addst==='★'?9:12,r:0,z:maxZ()+1});sel=S.board.items.at(-1).id;save();return render()}
   if(d.bg){S.board.bg=+d.bg;save();return render()}
+  if(d.tpl){const t=TEMPLATES.find(x=>x.id===d.tpl);if(!t)return;if(S.board.items.some(i=>i.kind==='photo')&&!confirm(`Собрать карту по шаблону «${t.n}»? Фото и надписи с твоей карты заменятся.`))return;
+    Object.assign(S.board,tplBoard(t));bmode='edit';sel=null;ptab='photos';save();render();scrollTo(0,0);return toast('Нажми на фото → 🔄 Заменить, чтобы поставить своё ♡')}
+  if(d.rcat){rcat=d.rcat;const x=($('.sheet .ptabs')||{}).scrollLeft||0;replaceSheet();const p=$('.sheet .ptabs');if(p)p.scrollLeft=x;return}
+  if(d.rph){const it=S.board.items.find(i=>i.id===sel);if(it){it.src=d.rph;save()}closeSheet();return render()}
+  if(d.adddc){S.board.items.push({id:uid(),kind:'deco',d:d.adddc,x:12+Math.random()*10,y:40+Math.random()*20,s:18,r:-8,z:maxZ()+1});sel=S.board.items.at(-1).id;save();return render()}
   if(d.txc){const it=S.board.items.find(i=>i.id===sel);if(it){it.color=d.txc;save();render()}return}
   const a=d.act;if(!a)return;const it=S.board.items.find(i=>i.id===sel);
   if(a==='showall'){showAll=!showAll;return render()}
@@ -851,7 +949,12 @@ document.addEventListener('click',e=>{
   if(a==='desel'){sel=null;return render()}
   if(a==='won'&&it){it.done=!it.done;save();render();if(it.done)celebrate('🌠','Мечта сбылась!',`${it.caption||'Желание'} — исполнено. +200 опыта`);return}
   if(a==='caption'&&it){const t=prompt('Подпись к желанию:',it.caption||'');if(t!==null){it.caption=t.trim();save();render()}return}
-  if(a==='edittext'&&it){const t=prompt('Текст надписи:',it.text);if(t){it.text=t;save();render()}return}
+  if(a==='edittext'&&it){const t=prompt('Текст надписи:',it.text);if(t){it.text=t;if(it.kind==='note')it.w=noteW(t);save();render()}return}
+  if(a==='replace'&&it){rcat=catOfSrc(it.src)||(it.src.startsWith('u:')?'mine':'travel');replaceSheet();const on=$('.sheet .ptabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});return}
+  if(a==='uploadReplace'){uploadReplace=sel;closeSheet();return $('#upPhoto').click()}
+  if(a==='notev'&&it){it.v=NOTEV[(NOTEV.indexOf(it.v)+1)%3];save();return render()}
+  if(a==='tonote'&&it){it.kind='note';it.s=4.8;it.w=noteW(it.text);it.v='pin';save();return render()}
+  if(a==='style'){S.board.style=S.board.style==='grid'?'mosaic':'grid';if(S.board.style==='grid')S.board.items.forEach(i=>{if(i.kind==='note'){i.kind='aff';i.s=5;i.w=78}});autoLayout();S.board.laid=true;S.board.dirty=false;sel=null;save();return render()}
   if(a==='font'&&it){it.font=it.font==='sans'?'script':'sans';save();return render()}
   if(a==='up'&&it){it.z=maxZ()+1;save();return render()}
   if(a==='down'&&it){S.board.items.forEach(i=>i.z++);it.z=0;save();return render()}
@@ -880,9 +983,10 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 $('#upPhoto').addEventListener('change',async e=>{
   for(const f of e.target.files){const d=await resizeImage(f);if(!d)continue;const k=uid();idbPut(k,d);
     if(uploadCover){const q=qById(uploadCover);if(q)q.cover='u:'+k;continue}
+    if(uploadReplace){const it=S.board.items.find(i=>i.id===uploadReplace);if(it)it.src='u:'+k;continue}
     if(uploadCat){S.userCats=S.userCats||{};S.userCats[k]=uploadCat;const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src:'u:'+k,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false});S.board.dirty=true}
     else{ptab='mine';addPhoto('u:'+k)}}
-  const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;save();render();if(wasCover)questSheet(wasCover)});
+  const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;uploadReplace=null;save();render();if(wasCover)questSheet(wasCover)});
 $('#upJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;if(confirm('Заменить текущие данные данными из файла?')){if(d.userPhotos)Object.entries(d.userPhotos).forEach(([k,v])=>idbPut(k,v));delete d.userPhotos;S=Object.assign(blank(),d);save();render();toast('Данные загружены')}}catch(x){toast('Это не файл копии')}e.target.value=''});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&S.hero){tab=t;render()}});
 
