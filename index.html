@@ -553,6 +553,7 @@ input,textarea,select{color-scheme:dark}
 .grow small{color:var(--mut);font-size:12px}
 .gico{width:34px;height:34px;border-radius:10px;overflow:hidden;display:grid;place-items:center;flex:none;background:#ffffff10;font-size:18px}
 .gico i{width:100%;height:100%;background-size:cover;background-position:center}
+.vis .vm{position:absolute;left:16px;top:calc(32px + env(safe-area-inset-top));height:40px;padding:0 14px;border-radius:99px;background:#ffffff26;color:#fff;font-size:13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #ffffff40}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -570,6 +571,7 @@ input,textarea,select{color-scheme:dark}
 <div class="toast" id="toast"></div>
 <input type="file" id="upPhoto" accept="image/*" multiple hidden>
 <input type="file" id="upJson" accept=".json" hidden>
+<input type="file" id="upAudio" accept="audio/*" hidden>
 <script>
 /* ============ утилиты ============ */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -672,7 +674,7 @@ const dget=k=>S.log[k]||{steps:{},rit:{}};
 const STOCKS=(window.STOCK||[]);
 const USER={};
 let idb=null;
-function openDB(){return new Promise(r=>{try{const q=indexedDB.open('plan2027',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('plan2027',2);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos');if(!db.objectStoreNames.contains('audio'))db.createObjectStore('audio')};q.onsuccess=()=>{idb=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
 function idbAll(){return new Promise(r=>{if(!idb)return r();const rq=idb.transaction('photos').objectStore('photos').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){USER[c.key]=c.value;c.continue()}else r()};rq.onerror=()=>r()})}
 function idbPut(k,v){USER[k]=v;if(idb)idb.transaction('photos','readwrite').objectStore('photos').put(v,k)}
 function idbDel(k){delete USER[k];if(idb)idb.transaction('photos','readwrite').objectStore('photos').delete(k)}
@@ -918,6 +920,7 @@ function vHero(){
    ${R('editHero','user','Мои данные')}
    ${R('pTheme','palette','Оформление',`<span class="mut sm">${th[1]}</span><span class="sw"></span>`)}
    ${R('remind','bell','Напоминания')}
+   ${R('pMusic','sparkle','Музыка для визуализации',`<span class="mut sm">${trackName(S.music||'garden')}</span><span class="chev">${ico('chev')}</span>`)}
    ${R('pBackup','cloud','Резервное копирование')}
    ${R('pStats','star','Характеристики и титулы')}
    ${R('pAbout','info','О приложении')}
@@ -1082,14 +1085,48 @@ const hiRes=src=>src&&src.startsWith('s:')?`https://images.unsplash.com/photo-${
 function setVisImg(el,src){el.style.filter='';el.style.backgroundImage=`url(${srcOf(src)})`;const h=hiRes(src);if(!h)return;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${h})`;el.style.filter='saturate(.86) contrast(.92) brightness(1.04) sepia(.06)'};im.src=h}
 function visCardHTML(){const ph=S.board.items.find(i=>i.kind==='photo');if(!ph)return '';const done=dget(today()).rit.vXp;
   return `<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px;background-image:linear-gradient(100deg,#1d0f3ae6 35%,#1d0f3a33),url(${srcOf(ph.src)})" data-act="vis"><span style="color:var(--acc2)">${ico('eye')}</span><span style="flex:1"><h3>Минутка визуализации</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${done?'✓ Сегодня сделано ♡':'1 минута с картой желаний · +10 опыта'}</span></span><span class="playb">▶</span></button>`}
+/* ---- спокойная музыка для визуализации (генерируется в браузере) ---- */
+const TRACKS=[['garden','Тихий сад','мягкие аккорды и редкие колокольчики'],['sea','Море','шум волн и тёплый фон'],['stars','Звёзды','хрустальный звон и глубокая тишина'],['mine','Своя музыка','файл с твоего телефона'],['off','Без музыки','только тишина']];
+let AC=null,MUS=null,mineURL=null,silentEl=null;
+const trackName=k=>(TRACKS.find(t=>t[0]===k)||TRACKS[0])[1];
+function audioUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!silentEl){const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+    silentEl=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));silentEl.loop=true;silentEl.setAttribute('playsinline','')}
+  silentEl.play().catch(()=>{})}
+function actx(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function mkReverb(ac,sec){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const cv=ac.createConvolver();cv.buffer=b;return cv}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function stopMusic(fade=2.5){const m=MUS;MUS=null;if(!m)return;m.timers.forEach(clearInterval);const ac=AC;if(ac&&m.out){const t=ac.currentTime;m.out.gain.cancelScheduledValues(t);m.out.gain.setValueAtTime(m.out.gain.value,t);m.out.gain.linearRampToValueAtTime(0,t+fade)}setTimeout(()=>{try{m.out.disconnect()}catch(e){}if(m.el){m.el.pause();m.el.src=''}(m.nodes||[]).forEach(n=>{try{n.stop()}catch(e){}})},fade*1000+200)}
+function startMusic(kind){stopMusic(.6);kind=kind||'garden';if(kind==='off')return;audioUnlock();const ac=actx(),out=ac.createGain(),t0=ac.currentTime;
+  out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(kind==='mine'?.9:1,t0+4);out.connect(ac.destination);const m={out,timers:[],kind};MUS=m;
+  if(kind==='mine'){if(!mineURL){toast('Сначала выбери музыку в профиле ♡');return}const el=new Audio(mineURL);el.loop=true;el.setAttribute('playsinline','');m.el=el;try{ac.createMediaElementSource(el).connect(out)}catch(e){}el.play().catch(()=>toast('Не получилось включить файл'));return}
+  const rv=mkReverb(ac,kind==='stars'?6:4.5),wet=ac.createGain(),dry=ac.createGain(),bus=ac.createGain(),lp=ac.createBiquadFilter();
+  wet.gain.value=kind==='stars'?.85:.6;dry.gain.value=.45;rv.connect(wet);wet.connect(out);dry.connect(out);bus.connect(dry);bus.connect(rv);
+  lp.type='lowpass';lp.frequency.value=kind==='sea'?900:1300;lp.connect(bus);
+  const CH=kind==='stars'?[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,64],[45,52,57,61,64]]:[[48,55,60,64,71],[45,52,57,60,67],[41,48,53,57,64],[43,50,55,62,67]],dur=kind==='stars'?10:8;let ci=0;
+  const chord=()=>{const t=ac.currentTime;CH[ci++%CH.length].forEach((n,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=j<2?'sine':'triangle';o.frequency.value=mf(n);o.detune.value=(Math.random()-.5)*10;
+    const v=(j<2?.07:.035)*(kind==='sea'?.7:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+3.5);g.gain.setValueAtTime(v,t+dur-1);g.gain.linearRampToValueAtTime(0,t+dur+3.5);o.connect(g);g.connect(lp);o.start(t);o.stop(t+dur+3.7)})};
+  chord();m.timers.push(setInterval(chord,dur*1000));
+  const PENT=kind==='stars'?[74,76,78,81,83,86,88]:[72,74,76,79,81,84];
+  const bell=()=>{const t=ac.currentTime+Math.random()*.5,n=PENT[Math.floor(Math.random()*PENT.length)];[1,2.76].forEach((h,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=mf(n)*h;const v=(k?.008:.03)*(kind==='stars'?1.2:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(k?1.5:4));o.connect(g);g.connect(bus);o.start(t);o.stop(t+4.2)})};
+  if(kind!=='sea')m.timers.push(setInterval(()=>{if(Math.random()<(kind==='stars'?.75:.45))bell()},kind==='stars'?1800:2600));
+  if(kind==='sea'){const len=ac.sampleRate*4,nb=ac.createBuffer(1,len,ac.sampleRate),d=nb.getChannelData(0);let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.5}
+    const src=ac.createBufferSource();src.buffer=nb;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=ac.createGain();g.gain.value=.16;
+    const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.09;lg.gain.value=.13;lfo.connect(lg);lg.connect(g.gain);src.connect(f);f.connect(g);g.connect(out);src.start();lfo.start();
+    m.nodes=[src,lfo]}}
+function musicSheet(){const cur=S.music||'garden';sheet(`<h2>Музыка для визуализации</h2><p class="mut sm" style="margin:6px 0 14px">Спокойные мелодии создаются прямо в телефоне — без интернета. Нажми ▶, чтобы послушать.</p>
+  <div class="plist" style="margin:0 0 12px">${TRACKS.map(([k,n,d])=>`<button data-music="${k}"><i class="sq ${cur===k?'on':''}" style="border-radius:50%">${cur===k?ico('check'):''}</i><span><b style="font-weight:500;display:block">${n}${k==='mine'&&S.musicName?` · <span class="mut sm">${esc(S.musicName)}</span>`:''}</b><small class="mut">${d}</small></span>${k==='off'?'':`<span class="rplay" data-mprev="${k}" aria-label="Послушать">${MUS&&MUS.kind===k?'■':ico('play')}</span>`}</button>`).join('')}</div>
+  <button class="btn ghost wide" data-act="pickaudio">🎵 Выбрать музыку с телефона</button>
+  <p class="mut" style="font-size:11.5px;margin-top:10px;line-height:1.4">Подойдёт любой файл mp3 или m4a из памяти телефона. Музыка из Яндекс Музыки, ВК или Spotify сюда не добавляется — у них своя защита. На iPhone проверь, что звук не выключен.</p>`)}
 function visualize(){const ph=S.board.items.filter(i=>i.kind==='photo');if(!ph.length)return toast('Сначала добавь мечты на карту ♡');
   const own=S.board.items.filter(i=>i.kind==='note'||i.kind==='aff').map(i=>i.text),txt=own.length?own:['Мои мечты сбываются легко','Я достойна всего самого лучшего','Я благодарю за всё, что уже есть'];
-  const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
+  const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><button class="vm" aria-label="Звук">${(S.music||'garden')==='off'?'♪ выкл':'♪ '+trackName(S.music||'garden')}</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
   const T=60000,t0=Date.now(),imgs=o.querySelectorAll('.vimg'),tx=o.querySelector('.vtxt'),bar=o.querySelector('.vbar i');let i=0,raf;
   ph.forEach(p=>{const h=hiRes(p.src);if(h){const im=new Image();im.src=h}});
   const show=()=>{const k=i,el=imgs[k%2];setVisImg(el,ph[k%ph.length].src);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');imgs[(k+1)%2].classList.remove('on');tx.classList.remove('on');setTimeout(()=>{tx.textContent=txt[k%txt.length];tx.classList.add('on')},500);i++};
-  show();const iv=setInterval(show,6000);
-  const stop=()=>{clearInterval(iv);cancelAnimationFrame(raf);o.remove()};
+  show();const iv=setInterval(show,6000);startMusic(S.music||'garden');
+  const vm=o.querySelector('.vm');vm.onclick=()=>{if(MUS){stopMusic(1);vm.textContent='♪ выкл'}else{const k=(S.music&&S.music!=='off')?S.music:'garden';startMusic(k);vm.textContent='♪ '+trackName(k)}};
+  const stop=()=>{clearInterval(iv);cancelAnimationFrame(raf);stopMusic(2.5);o.remove()};
   const finish=()=>{stop();const r=day(today()).rit;if(!r.vXp){r.vXp=10;save();render();celebrate('🔮','Ты это видишь!','+10 опыта. Мечты стали ещё ближе ♡');checkMedals()}else celebrate('🔮','Красиво ♡','Опыт за визуализацию сегодня уже получен — приходи завтра')};
   const tick=()=>{const p=(Date.now()-t0)/T;bar.style.width=Math.min(100,p*100)+'%';if(p>=1)return finish();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
   o.querySelector('.vx').onclick=stop}
@@ -1360,8 +1397,8 @@ async function shareResults(){
 }
 
 /* ---------- шторка ---------- */
-function sheet(html){closeSheet();const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;const s=document.createElement('div');s.className='sheet';s.innerHTML=html;document.body.append(sh,s)}
-function closeSheet(){$$('.sheet,.shade').forEach(e=>e.remove())}
+function sheet(html){closeSheet(1);const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;const s=document.createElement('div');s.className='sheet';s.innerHTML=html;document.body.append(sh,s)}
+function closeSheet(keep){if(!keep&&$('.sheet')&&MUS&&!$('.vis'))stopMusic(1);$$('.sheet,.shade').forEach(e=>e.remove())}
 
 /* ============ события ============ */
 document.addEventListener('click',e=>{
@@ -1413,6 +1450,8 @@ document.addEventListener('click',e=>{
   if(d.tpl){const my=(S.myTpls||[]).find(x=>x.id===d.tpl),t=my||TEMPLATES.find(x=>x.id===d.tpl);if(!t)return;if(S.board.items.some(i=>i.kind==='photo')&&!confirm(`Собрать карту по шаблону «${t.n}»? Фото и надписи с твоей карты заменятся.`))return;
     Object.assign(S.board,my?{ratio:my.ratio,bg:my.bg,style:my.style,items:my.items.map(i=>Object.assign({},i,{id:uid(),done:false})),laid:true,dirty:false}:tplBoard(t));bmode='edit';sel=null;ptab='photos';save();render();scrollTo(0,0);return toast('Нажми на фото → 🔄 Заменить, чтобы поставить своё ♡')}
   if(d.rcat){rcat=d.rcat;const x=($('.sheet .ptabs')||{}).scrollLeft||0;replaceSheet();const p=$('.sheet .ptabs');if(p)p.scrollLeft=x;return}
+  {const mp=e.target.closest('[data-mprev]');if(mp){const k=mp.dataset.mprev;if(MUS&&MUS.kind===k)stopMusic(1);else startMusic(k);return musicSheet()}}
+  if(d.music){S.music=d.music;save();if(d.music==='mine'&&!mineURL){audioUnlock();$('#upAudio').click()}return musicSheet()}
   if(d.aistyle){aiStyle=d.aistyle;$$('.sheet [data-aistyle]').forEach(x=>x.classList.toggle('on',x.dataset.aistyle===aiStyle));return}
   if(d.aiidea){const ta=$('#aiText');if(ta){ta.value=d.aiidea;ta.focus()}return}
   if(d.rph){const it=S.board.items.find(i=>i.id===sel);if(it){it.src=d.rph;save()}closeSheet();return render()}
@@ -1447,6 +1486,8 @@ document.addEventListener('click',e=>{
   if(a==='uploadReplace'){uploadReplace=sel;closeSheet();return $('#upPhoto').click()}
   if(a==='notev'&&it){it.v=NOTEALL[(NOTEALL.indexOf(it.v)+1)%4];save();return render()}
   if(a==='vis')return visualize();
+  if(a==='pMusic')return musicSheet();
+  if(a==='pickaudio'){audioUnlock();return $('#upAudio').click()}
   if(a==='aigo')return aiGo();
   if(a==='aiuse')return aiUse();
   if(a==='aiAdd')return aiSheet({mode:bmode==='edit'&&tab==='board'?'edit':'add'});
@@ -1492,12 +1533,16 @@ $('#upPhoto').addEventListener('change',async e=>{
     if(uploadCat){S.userCats=S.userCats||{};S.userCats[k]=uploadCat;const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src:'u:'+k,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false});S.board.dirty=true}
     else{ptab='mine';addPhoto('u:'+k)}}
   const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;uploadAva=false;uploadReplace=null;save();render();if(wasCover)questSheet(wasCover)});
+$('#upAudio').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>40e6)return toast('Файл слишком большой — до 40 МБ');
+  try{await new Promise((ok,no)=>{const t=idb.transaction('audio','readwrite');t.objectStore('audio').put(f,'mine');t.oncomplete=ok;t.onerror=no})}catch(x){}
+  if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(f);S.music='mine';S.musicName=f.name.replace(/\.[^.]+$/,'').slice(0,40);save();toast('Музыка сохранена ♡');if($('.sheet'))musicSheet()});
 $('#upJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;if(confirm('Заменить текущие данные данными из файла?')){if(d.userPhotos)Object.entries(d.userPhotos).forEach(([k,v])=>idbPut(k,v));delete d.userPhotos;S=Object.assign(blank(),d);save();render();toast('Данные загружены')}}catch(x){toast('Это не файл копии')}e.target.value=''});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&S.hero){tab=t;render()}});
 
 /* ============ старт ============ */
 (async()=>{
   drawSky();await openDB();await idbAll();
+  try{if(idb){const q=idb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}
   if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
   S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
   if(STOCKS.length)S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src.startsWith('s:')&&!STOCKS.some(p=>p.id===i.src.slice(2))));
