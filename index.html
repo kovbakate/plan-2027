@@ -499,6 +499,60 @@ input,textarea,select{color-scheme:dark}
 .drow input{flex:1;font-size:15px;color:var(--ink);min-width:0}
 .drow .chev svg{width:16px;height:16px}
 .plist button small{display:block;font-size:12px;margin-top:2px}
+
+/* ---------- светящиеся иконки ---------- */
+.ic.g{stroke:url(#icg);filter:drop-shadow(0 0 3px #e3c2ffb0) drop-shadow(0 0 10px #b48fd877)}
+.gi{width:50px;height:50px;border-radius:15px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#ffffff20,#ffffff07);border:1px solid #ffffff2c;box-shadow:inset 0 1px 0 #ffffff2a,0 8px 18px #0005}
+.gi .ic{width:28px;height:28px}
+.gi.big{width:112px;height:112px;border-radius:34px;margin:0 auto}
+.gi.big .ic{width:62px;height:62px}
+.hgrid6 button .ic{width:40px;height:40px;stroke:url(#icg);color:inherit;filter:drop-shadow(0 0 3px #e3c2ffb0) drop-shadow(0 0 12px #b48fd880)}
+.statt .ic{stroke:url(#icg);filter:drop-shadow(0 0 3px #e3c2ffa0) drop-shadow(0 0 8px #b48fd866)}
+.plist .ic{stroke:url(#icr);opacity:1;filter:drop-shadow(0 0 4px #f3cdbb66)}
+.tabs button{color:#efdcd3}
+.tabs svg{stroke:url(#icr);filter:drop-shadow(0 0 3px #f3cdbb77)}
+.tabs button.on svg{stroke:url(#icg);filter:drop-shadow(0 0 4px #ecd3ffcc) drop-shadow(0 0 12px #b48fd8aa)}
+.tabs button.on{color:#fff}
+/* ---------- онбординг ---------- */
+.obhead{margin:4px 0 18px}
+.obsub{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--acc2);margin:4px 0 6px}
+.obtheme{margin-bottom:22px}
+.obtheme .row b{font-weight:500}
+.obrow{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.obrow::-webkit-scrollbar{display:none}
+.obph{flex:none;width:124px;aspect-ratio:3/4;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 10px 24px #0005}
+.obph span{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 7px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,#1d1621d9);text-align:left}
+.obph i{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1d16218c;border:1px solid #ffffff45;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.obph i svg{width:16px;height:16px}
+.obph.on{border:2px solid var(--acc2);box-shadow:0 0 22px color-mix(in srgb,var(--acc) 60%,transparent)}
+.obph.on i{background:color-mix(in srgb,var(--acc) 85%,#fff1);border-color:#ffffff70}
+.obph.on i svg{fill:#fff}
+.obbar{position:sticky;bottom:0;z-index:5;margin:12px -16px 0;padding:22px 16px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(180deg,#1d162100,#1d1621ee 38%,#1d1621)}
+.obbar .btn.ghost{background:#ffffff1c;border:1px solid #ffffff45;min-width:108px;color:#fff}
+.ob .tpl{color:var(--ink)}
+.ob .tpl b{font-weight:500}
+.ob .tpl small{color:var(--mut)}
+.ob .tpl.on{border-color:color-mix(in srgb,var(--acc2) 80%,transparent);box-shadow:inset 0 1px 0 #ffffff1a,0 0 20px color-mix(in srgb,var(--acc) 40%,transparent)}
+.feat{min-height:calc(100vh - 150px);display:flex;flex-direction:column;position:relative}
+.featt{font-style:italic;font-size:46px;line-height:1.05;margin:34px 0 34px 4px;position:relative;z-index:1}
+.flist{display:flex;flex-direction:column;gap:20px;position:relative;z-index:1}
+.frow{display:flex;align-items:center;gap:16px;font-size:16.5px}
+.frow small{color:var(--mut);font-size:14.5px}
+.fbot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:34px;position:relative;z-index:1}
+.fbot .btn{min-width:210px;font-size:16px}
+.flav{position:fixed;right:-20px;bottom:0;width:300px;height:250px;background:url(img/lavender.jpg) left center/cover no-repeat;transform:scaleX(-1);-webkit-mask-image:radial-gradient(ellipse 80% 75% at 25% 55%,#000 40%,transparent 75%);mask-image:radial-gradient(ellipse 80% 75% at 25% 55%,#000 40%,transparent 75%);opacity:.9;pointer-events:none;z-index:0}
+/* ---------- рукописное письмо ---------- */
+.lcard textarea{font-family:var(--script);font-size:22px;line-height:34px;min-height:330px;background:repeating-linear-gradient(transparent 0 33px,#ffffff1c 33px 34px);background-attachment:local;color:#f6eefa}
+.lcard textarea::placeholder{font-family:var(--script)}
+/* ---------- итоги: мои цели ---------- */
+.grow{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #ffffff14;color:var(--ink)}
+.grow:last-child{border-bottom:0}
+.grow b{font-weight:500;font-size:15px}
+.grow em{font-style:normal;font-size:13.5px}
+.grow .bar{margin:9px 0 6px}
+.grow small{color:var(--mut);font-size:12px}
+.gico{width:34px;height:34px;border-radius:10px;overflow:hidden;display:grid;place-items:center;flex:none;background:#ffffff10;font-size:18px}
+.gico i{width:100%;height:100%;background-size:cover;background-position:center}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -506,6 +560,10 @@ input,textarea,select{color-scheme:dark}
 </style>
 </head>
 <body data-c="lavender">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="icg" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fbeaff"/><stop offset=".5" stop-color="#d2a6f5"/><stop offset="1" stop-color="#f4b5d2"/></linearGradient>
+<linearGradient id="icr" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#fff2ea"/><stop offset="1" stop-color="#eab9a5"/></linearGradient>
+</defs></svg>
 <div class="sky" id="sky"></div>
 <div class="wrap" id="app"></div>
 <nav class="tabs" id="tabs"></nav>
@@ -704,25 +762,28 @@ function render(){
 function vOnboard(){
   const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${ob.step===i?'on':''}"></i>`).join('')}</div>`;
   if(ob.step===0&&!ob.go)return `<div class="splash2"><div class="sp-img"></div><div class="sp-bot"><p>Личный трекер целей,<br>привычек и мечт</p><button class="btn" data-obgo="1">Начать →</button><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div></div>`;
+  if(ob.step===0&&ob.go===1)return `<div class="feat"><h1 class="ttl featt">Собери свою<br>жизнь мечты</h1><div class="flist">${[['target','Ставь цели','на год'],['heart','Действуй','каждый день'],['image','Создай','карту желаний'],['mail','Напиши письмо','в будущее'],['chart','Отмечай прогресс','и достижения']].map(([ic,a,b])=>`<div class="frow"><span class="gi">${ico(ic,'ic g')}</span><span>${a}<br><small>${b}</small></span></div>`).join('')}</div><i class="flav"></i><div class="fbot"><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===1?'on':''}"></i>`).join('')}</div><button class="btn" data-obgo="2">Далее ›</button></div></div>`;
   if(ob.step===0)return `<div class="ob">${dots}<div class="brand" style="text-align:center;margin:14px 0 18px"><div class="t1" style="font-size:30px">Мой план на</div><div class="year" style="font-size:72px">2027</div><p style="margin-top:10px">Маленькие шаги — к большой мечте</p></div>
    <h3 style="margin:10px 4px 8px">Как тебя зовут?</h3>
    <input class="field" id="obName" placeholder="Твоё имя" value="${esc(ob.name)}" style="background:var(--card);font-size:17px;padding:14px 16px">
    <h3 style="margin:20px 4px 10px">Выбери цвет приложения</h3>
    <div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-obtheme="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div>
    <button class="btn wide" style="margin-top:22px" data-obnext="1">Дальше ✦</button></div>`;
-  if(ob.step===1)return `<div class="ob">${dots}<div class="top"><h2>Карта желаний</h2><p class="sub">Мечтай. Визуализируй.<br>Сбывай ♡</p><p class="mut sm" style="margin-top:6px">Пролистай темы и отметь ♡ то, о чём мечтаешь</p></div>
-   ${STOCKS.length?WTHEMES.map(([id,nm,s])=>`<h3 style="margin:14px 4px 8px">${nm} <span class="mut sm" style="font-weight:700">· ${s}</span></h3><div class="ptabs" style="gap:8px">${STOCKS.filter(p=>p.c===id).map(p=>`<button class="pgridb ${ob.picked.includes(p.id)?'on':''}" style="flex:none;width:116px;aspect-ratio:3/4;border-radius:16px;background:center/cover url(${p.s});position:relative;${ob.picked.includes(p.id)?'outline:4px solid var(--acc);outline-offset:-4px':''}" data-obpick="${p.id}"><span style="position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:${ob.picked.includes(p.id)?'var(--acc)':'#ffffffd0'};color:${ob.picked.includes(p.id)?'#fff':'var(--acc)'};display:grid;place-items:center;font-weight:900">${ob.picked.includes(p.id)?'♥':'♡'}</span></button>`).join('')}</div>`).join(''):'<div class="empty">Нет файла photos.js рядом с приложением. Карту можно собрать позже из своих фото.</div>'}
-   <div style="position:sticky;bottom:12px;margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-obnext="2" data-skip="1">Позже</button><button class="btn" style="flex:1" data-obnext="2">Выбрано ${ob.picked.length} · дальше</button></div></div>`;
-  if(ob.step===2)return `<div class="ob">${dots}<div class="top"><h2>Цели года</h2><p class="sub">Большие цели<br>для счастливой тебя ♡</p><p class="mut sm" style="margin-top:6px">Выбери до 5</p></div>
-   ${TPL.map(t=>`<button class="tpl ${ob.quests.includes(t.id)?'on':''}" data-obq="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="font-size:22px;color:var(--acc)">${ob.quests.includes(t.id)?'♥':'＋'}</span></button>`).join('')}
-   <div style="position:sticky;bottom:12px;margin-top:6px"><button class="btn wide" data-obnext="3" ${ob.quests.length?'':'disabled style="opacity:.5"'}>Выбрано ${ob.quests.length} из 5 · дальше</button></div></div>`;
-  return `<div class="ob" style="justify-content:center;text-align:center">${dots}<div class="float" style="font-size:96px;filter:drop-shadow(0 8px 20px #f2c14e88)">✨</div>
+  if(ob.step===1)return `<div class="ob">${dots}<div class="obhead"><h1 class="ttl">Карта желаний</h1><p class="obsub">Мечтай · Визуализируй · Сбывай</p><p class="mut sm">Пролистай темы и отметь ♡ то, о чём мечтаешь</p></div>
+   ${STOCKS.length?WTHEMES.map(([id,nm,s])=>`<div class="obtheme"><div class="row" style="margin:0 4px 10px;align-items:baseline"><b class="serif" style="font-size:24px">${nm}</b><span class="mut sm">${s}</span></div><div class="obrow">${STOCKS.filter(p=>p.c===id).map(p=>{const on=ob.picked.includes(p.id);return `<button class="obph ${on?'on':''}" style="background-image:url(${p.s})" data-obpick="${p.id}" aria-label="${esc(p.l)}">${'<i>'+ico('heart')+'</i>'}<span>${esc(p.l)}</span></button>`}).join('')}</div></div>`).join(''):'<div class="empty">Нет файла photos.js рядом с приложением. Карту можно собрать позже из своих фото.</div>'}
+   <div class="obbar"><button class="btn ghost" data-obnext="2" data-skip="1">Позже</button><button class="btn" style="flex:1" data-obnext="2">${ob.picked.length?`Выбрано ${ob.picked.length} · далее`:'Далее'} ›</button></div></div>`;
+  if(ob.step===2){const cu=ob.custom||[],n=ob.quests.length+cu.length;return `<div class="ob">${dots}<div class="obhead"><h1 class="ttl">Цели года</h1><p class="obsub">Большие цели для счастливой тебя</p><p class="mut sm">Выбери до 5 — готовые или свои</p></div>
+   <button class="aicard" data-act="obcustom" style="margin:0 0 14px"><span class="gi">${ico('plus','ic g')}</span><span style="flex:1"><b style="font-weight:500">Своя цель</b><br><span class="mut sm">Придумай под себя: «подушка 300 000 ₽», «выучить испанский», «переехать к морю»</span></span></button>
+   ${cu.map((q,i)=>`<div class="tpl on">${thumb(q)}<span style="flex:1"><b>${esc(q.title)}</b><small>${esc(q.sub)}</small></span><button class="rplay" data-obdelc="${i}" aria-label="Убрать">✕</button></div>`).join('')}
+   ${TPL.map(t=>{const on=ob.quests.includes(t.id);return `<button class="tpl ${on?'on':''}" data-obq="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span class="sq ${on?'on':''}">${on?ico('check'):''}</span></button>`}).join('')}
+   <div class="obbar"><button class="btn" style="flex:1;${n?'':'opacity:.5'}" data-obnext="3" ${n?'':'disabled'}>Выбрано ${n} из 5 · далее ›</button></div></div>`}
+  return `<div class="ob" style="justify-content:center;text-align:center">${dots}<div class="float gi big">${ico('sparkle','ic g')}</div>
    <div class="script" style="font-size:44px;color:var(--acc);margin-top:8px">${esc(ob.name||'Всё')}, всё готово!</div><p class="mut" style="margin:8px 0 22px">Маленькие шаги — к большой мечте. Первый шаг ждёт на экране «Сегодня».</p>
    <button class="btn wide" data-obfinish="1">✦ Начать мой 2027</button></div>`;
 }
 function finishOnboard(){
   S.hero={name:ob.name.trim()||'Красотка',created:today()};
-  S.quests=ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id)));
+  S.quests=[...ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id))),...(ob.custom||[])];
   if(ob.picked.length){S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout();S.board.laid=true}
   tab='home';location.hash='home';save();render();confetti();
 }
@@ -808,6 +869,7 @@ function readingRitual(){
 
 /* ---------- квесты ---------- */
 function forecast(q){const p=qProgress(q);if(!p||q.type==='best'||q.type==='check')return'';const days=Math.max(1,(Date.now()-fromKey(q.started))/864e5+1);const left=(qTarget(q)-p)/(p/days);if(!isFinite(left))return'';const d=addDays(new Date(),Math.ceil(left));return `финиш ≈ ${MONN[d.getMonth()]}`}
+function progFull(q){const u=q.type==='sum'&&q.unit==='стр.'?'книг':q.type==='check'?'этапов':(q.unit||'');return `${progText(q)} ${esc(u)}`}
 function progText(q){const p=qProgress(q),t=qTarget(q);if(q.type==='sum'&&q.unit==='стр.')return `${Math.floor(p/250)} / ${Math.round(t/250)}`;return `${fmt(Math.min(p,t))} / ${fmt(t)}`}
 const QF=[['all','Все'],['health','Здоровье',['str','harm']],['grow','Развитие',['wis','art']],['money','Финансы',['rich']],['soul','Душа',['soul']]];
 function vQuests(){const f=QF.find(x=>x[0]===qfilter)||QF[0],list=S.quests.filter(q=>!f[2]||f[2].includes(q.stat));
@@ -825,7 +887,7 @@ function questSheet(id){const q=qById(id);if(!q)return;const p=qProgress(q),t=qT
    ${q.type==='check'?q.stages.map((s,i)=>`<div class="stage ${i<p?'d':''}">${i<p?'✓':'○'} ${esc(s)}</div>`).join(''):`<p class="sm" style="font-weight:700">Каждый день: ${esc(q.step)}</p>`}
    <p class="mut sm" style="font-weight:700;margin-top:8px">${qDone(q)?'🏆 Квест пройден! +500 опыта':forecast(q)?'В таком темпе '+forecast(q):'Начато '+fromKey(q.started).toLocaleDateString('ru',{day:'numeric',month:'long'})}</p>
    <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button><span class="sp"></span><button class="pill" data-delq="${q.id}">Удалить</button></div>`)}
-function addQuestSheet(){const used=S.quests.map(q=>q.tpl);
+function addQuestSheet(only){const used=S.quests.map(q=>q.tpl);
   sheet(`<h2>Новая цель ♡</h2><p class="mut sm" style="margin-bottom:14px">Придумай свою или возьми готовую</p>
    <form id="customQ" class="card" style="display:grid;gap:8px;margin-bottom:16px">
     <h3>✨ Своя цель</h3>
@@ -838,8 +900,8 @@ function addQuestSheet(){const used=S.quests.map(q=>q.tpl);
     <select class="field" name="stat">${Object.entries(STATS).map(([k,[e,n]])=>`<option value="${k}">${e} ${n}</option>`).join('')}</select>
     <p class="mut sm">Обложку-фото можно добавить потом в карточке цели</p>
     <button class="btn">Добавить цель ＋</button></form>
-   <h3 style="margin-bottom:8px">Или выбери готовую</h3>
-   ${TPL.filter(t=>!used.includes(t.id)).map(t=>`<button class="tpl" data-addtpl="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="color:var(--acc);font-size:20px">＋</span></button>`).join('')}`)}
+   ${only?'':`<h3 style="margin-bottom:8px">Или выбери готовую</h3>
+   ${TPL.filter(t=>!used.includes(t.id)).map(t=>`<button class="tpl" data-addtpl="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="color:var(--acc2);font-size:20px">＋</span></button>`).join('')}`}`)}
 document.addEventListener('input',e=>{if(e.target.id==='letterText'){const c=$('#lcnt');if(c)c.textContent=e.target.value.length;return}if(e.target.dataset.afftip===undefined)return;const box=e.target.parentNode.querySelector('.afftips'),t=e.target.value.trim();if(!box)return;
   const tips=affTips(t);box.innerHTML=!t?'':tips.length?tips.map(x=>`<div class="w">💡 ${esc(x)}</div>`).join(''):(t.length>12?'<div class="ok">✦ Отлично сформулировано!</div>':'')});
 document.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.form&&e.target.form.id==='customQ'){const chk=e.target.value==='check';$$('.only-check',e.target.form).forEach(x=>x.style.display=chk?'block':'none');$$('.only-num',e.target.form).forEach(x=>x.style.display=chk?'none':'');const u=e.target.form.elements.unit;if(e.target.value==='sum'&&u.value==='занятий')u.value='км'}});
@@ -1271,15 +1333,16 @@ function vResults(){
   if(rtab==='ser'){let cells='',d=new Date(start);for(let i=0;i<(d.getDay()+6)%7;i++)cells+='<i style="visibility:hidden"></i>';
     while(d<=end){const k=key(d),x=dget(k),n=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0)+(x.rit.vXp?1:0);cells+=`<i class="${n?'l'+Math.min(4,n):''} ${k===t?'t':''}" title="${d.getDate()} ${MON[d.getMonth()]}: ${n}"></i>`;d=addDays(d,1)}
     const happy=Object.keys(S.log).filter(activeDay).length;
-    return ph+`<div class="stats3"><div class="statt">${ico('flame')}<b>${streak()}</b><small>дней подряд<br>сейчас</small></div><div class="statt">${ico('trophy')}<b>${bestStreak()}</b><small>лучшая<br>серия</small></div><div class="statt">${ico('heart')}<b>${happy}</b><small>счастливых<br>дней</small></div></div>
+    return ph+`<div class="stats3"><div class="statt">${ico('flame','ic g')}<b>${streak()}</b><small>дней подряд<br>сейчас</small></div><div class="statt">${ico('trophy')}<b>${bestStreak()}</b><small>лучшая<br>серия</small></div><div class="statt">${ico('heart')}<b>${happy}</b><small>счастливых<br>дней</small></div></div>
     <div class="card"><div class="row" style="margin-bottom:10px"><h3>Карта года</h3><span class="sp"></span><span class="mut sm">365 дней твоих побед</span></div><div class="heat">${cells}</div><p class="mut" style="font-size:11px;margin-top:6px">Декабрь 2026 — разминка ✦</p></div>`}
   const qs=S.quests,pct=qs.length?Math.round(qs.reduce((a,q)=>a+qPct(q),0)/qs.length*100):0,C=2*Math.PI*96;
   const months=[];for(let m=0;m<13;m++){const y=m===0?2026:2027,mm=m===0?11:m-1;let n=0;for(const k in S.log){const[yy,mo]=k.split('-').map(Number);if(yy===y&&mo-1===mm){const x=S.log[k];n+=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0)+(x.rit.vXp?1:0)}}months.push([m===0?'Д':'ЯФМАМИИАСОНД'[mm],n])}
   const mx=Math.max(1,...months.map(x=>x[1]));
   return ph+`<div class="ring"><svg viewBox="0 0 220 220"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc2)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient></defs><circle cx="110" cy="110" r="96" fill="none" stroke="#ffffff14" stroke-width="10"/><circle cx="110" cy="110" r="96" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" ${pct?'':'opacity="0"'} style="filter:drop-shadow(0 0 8px var(--acc))"/></svg><div class="in"><b>${pct}%</b><small>общий прогресс<br>к целям</small></div></div>
-  <div class="stats3"><div class="statt">${ico('flame')}<b>${streak()}</b><small>дней<br>подряд</small></div><div class="statt">${ico('target')}<b>${qs.filter(q=>!qDone(q)).length}</b><small>целей<br>в работе</small></div><div class="statt">${ico('trophy')}<b>${Object.keys(S.medals).length}</b><small>достиже-<br>ний</small></div></div>
+  <div class="stats3"><div class="statt">${ico('flame','ic g')}<b>${streak()}</b><small>дней<br>подряд</small></div><div class="statt">${ico('target')}<b>${qs.filter(q=>!qDone(q)).length}</b><small>целей<br>в работе</small></div><div class="statt">${ico('trophy')}<b>${Object.keys(S.medals).length}</b><small>достиже-<br>ний</small></div></div>
   <div class="card"><h3>Динамика по месяцам</h3><div class="mbars">${months.map(([l,n])=>`<div><i style="height:${Math.max(3,n/mx*100)}%"></i><small>${l}</small></div>`).join('')}</div></div>
-  <div class="tiles"><div class="tile"><div class="e">👟</div><b>${Object.values(S.log).reduce((a,x)=>a+Object.keys(x.steps).length,0)}</b><small>шагов<br>к цели</small></div><div class="tile"><div class="e">📖</div><b>${Math.floor(pagesTotal()/250)}</b><small>книг<br>(${fmt(pagesTotal())} стр.)</small></div></div>
+  <div class="card"><h3 style="margin-bottom:4px">Мои цели</h3>${qs.length?qs.map(q=>{const pc=Math.round(qPct(q)*100),im=imgOf(q);return `<button class="grow" data-openq="${q.id}"><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="gico">${im?`<i style="background-image:url(${im})"></i>`:q.icon}</span><b>${esc(q.title)}</b><span class="sp"></span><em>${qDone(q)?'🏆':pc+'%'}</em></div><div class="bar"><i style="width:${pc}%"></i></div><small>${progFull(q)}</small></button>`}).join(''):'<p class="mut sm" style="margin-top:6px">Добавь первую цель — и здесь появится её прогресс</p>'}</div>
+  <div class="statt" style="margin-bottom:12px;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px">${ico('check','ic g')}<span style="flex:1">Шагов к целям сделано</span><b style="margin:0">${Object.values(S.log).reduce((a,x)=>a+Object.keys(x.steps).length,0)}</b></div>
   <button class="btn wide" data-act="share">Поделиться итогами</button>`;
 }
 
@@ -1290,7 +1353,7 @@ async function shareResults(){
   g.fillStyle='#f2c14e';g.font='60px sans-serif';[[120,160],[930,240],[180,1500],[900,1700],[540,90]].forEach(([x,y])=>g.fillText('✦',x,y));
   const ink=cs.getPropertyValue('--ink').trim();g.fillStyle=ink;g.textAlign='center';g.font='500 170px "Cormorant Garamond", serif';g.fillText('Мой 2027',W/2,330);g.font='800 52px Nunito, sans-serif';g.fillText('в цифрах ♡',W/2,420);
   const url='';g.font='300px sans-serif';g.fillStyle='#f2c14e';g.fillText('★',W/2,860);g.fillStyle=ink;
-  const all=Object.values(S.log),vals=[['👟',all.reduce((a,x)=>a+Object.keys(x.steps).length,0),'шагов к цели'],['📖',Math.floor(pagesTotal()/250),'книг'],['🏆',S.quests.filter(qDone).length,'квестов'],['💗',Object.keys(S.log).filter(activeDay).length,'счастливых дней']];
+  const all=Object.values(S.log),vals=[['👟',all.reduce((a,x)=>a+Object.keys(x.steps).length,0),'шагов к цели'],['🔥',bestStreak(),'дней подряд'],['🏆',S.quests.filter(qDone).length,'целей достигнуто'],['💗',Object.keys(S.log).filter(activeDay).length,'счастливых дней']];
   vals.forEach(([e,v,l],i)=>{const x=110+(i%2)*450,y=1080+Math.floor(i/2)*330;g.fillStyle='rgba(255,255,255,.1)';rr(g,x,y,410,290,40);g.fill();g.fillStyle=ink;g.font='80px sans-serif';g.fillText(e,x+205,y+100);g.font='900 84px Nunito, sans-serif';g.fillText(String(v),x+205,y+200);g.font='700 36px Nunito, sans-serif';g.fillText(l,x+205,y+255)});
   g.font='800 40px Nunito, sans-serif';g.fillText(`${S.hero.name} · уровень ${levelOf(xpTotal()).l}`,W/2,1820);
   cv.toBlob(b=>showWallpaper(b,'moy-2027.png'),'image/png');URL.revokeObjectURL(url);
@@ -1307,10 +1370,11 @@ document.addEventListener('click',e=>{
   if(d.oblook){ob.name=($('#obName')||{}).value??ob.name;ob.look=+d.oblook;return render()}
   if(d.obcolor){ob.name=($('#obName')||{}).value??ob.name;ob.color=d.obcolor;return render()}
   if(d.obpick){const i=ob.picked.indexOf(d.obpick);i<0?ob.picked.push(d.obpick):ob.picked.splice(i,1);const y=scrollY,xs=$$('.ptabs').map(r=>r.scrollLeft);render();$$('.ptabs').forEach((r,j)=>r.scrollLeft=xs[j]||0);scrollTo(0,y);return}
-  if(d.obq){const i=ob.quests.indexOf(d.obq);if(i<0){if(ob.quests.length>=5)return toast('Не больше 5 квестов — так их реально пройти');ob.quests.push(d.obq)}else ob.quests.splice(i,1);const y=scrollY;render();scrollTo(0,y);return}
+  if(d.obq){const i=ob.quests.indexOf(d.obq);if(i<0){if(ob.quests.length+(ob.custom||[]).length>=5)return toast('Не больше 5 целей — так их реально пройти');ob.quests.push(d.obq)}else ob.quests.splice(i,1);const y=scrollY;render();scrollTo(0,y);return}
   if(d.obnext){if(ob.step===0)ob.name=$('#obName').value;if(d.skip)ob.picked=[];ob.step=+d.obnext;render();scrollTo(0,0);return}
   if(d.obfinish)return finishOnboard();
-  if(d.obgo){ob.go=1;return render()}
+  if(d.obdelc!==undefined){(ob.custom||[]).splice(+d.obdelc,1);return render()}
+  if(d.obgo){ob.go=+d.obgo;render();return scrollTo(0,0)}
   if(d.do){const q=qById(d.do);return doStep(d.do,!!(dget(today()).lightMode&&q&&q.light),b)}
   if(d.obtheme){ob.name=($('#obName')||{}).value??ob.name;S.color=d.obtheme;return render()}
   if(d.light)return doStep(d.light,true,b);
@@ -1363,6 +1427,7 @@ document.addEventListener('click',e=>{
   if(a==='openearly'||a==='openletter'){const L=(S.letters||[]).find(l=>l.id===curL);if(!L)return;if(a==='openearly'&&!confirm('Точно открыть раньше срока? Магия ожидания пропадёт 🥺'))return;L.opened=true;save();render();scrollTo(0,0);if(a==='openletter')confetti();return}
   if(a==='lightday'){const dd=day(today());dd.lightMode=!dd.lightMode;save();return render()}
   if(a==='addq')return addQuestSheet();
+  if(a==='obcustom')return addQuestSheet(true);
   if(a==='editHero')return editHeroSheet();
   if(a==='pTheme')return sheetTheme();
   if(a==='remind')return sheetRemind();
@@ -1414,6 +1479,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
     const step=E.step.value.trim()||title,unit=E.unit.value.trim()||'раз',target=Math.max(1,+E.target.value||10);
     const q={id:uid(),tpl:'custom',icon:E.icon.value||'⭐',title,sub:E.sub.value.trim()||(type==='check'?`${stages.length} ${plural(stages.length,'этап','этапа','этапов')}`:`${fmt(target)} ${unit}`),stat:E.stat.value,type,unit:type==='check'?'этапов':unit,target,final:type==='check'?stages.at(-1):`${fmt(target)} ${unit}`,step,amount:1,light:'Хотя бы 5 минут',lightAmount:0,started:today()};
     if(type==='check')q.stages=stages;if(type==='sum'){q.ask=unit;q.amount=Math.max(1,Math.round(target/50))}
+    if(!S.hero){ob.custom=ob.custom||[];if(ob.quests.length+ob.custom.length>=5)return toast('Не больше 5 целей');ob.custom.push(q);closeSheet();render();return toast('Своя цель добавлена ♡')}
     S.quests.push(q);closeSheet();tab='quests';location.hash='quests';save();render();return toast('Цель добавлена ♡')}
   if(f.classList.contains('affForm')){const t=f.elements.t.value.trim();if(!t)return toast('Напиши аффирмацию');const tips=affTips(t);if(tips.length&&!confirm('Есть подсказки, как сформулировать сильнее:\n\n• '+tips.join('\n• ')+'\n\nВсё равно добавить так?'))return;addAff(t);return}
   if(f.id==='txForm'){const t=f.t.value.trim();if(!t)return;S.board.items.push({id:uid(),kind:'text',text:t,x:50,y:15,s:t.length>16?6:9,color:S.board.bg===2?'#ffffff':'#2f2552',font:'script',r:-3,z:maxZ()+1});sel=S.board.items.at(-1).id;save();render()}
