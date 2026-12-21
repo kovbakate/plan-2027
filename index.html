@@ -6,27 +6,28 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="План 2027">
-<meta name="theme-color" content="#efe4ff">
+<meta name="theme-color" content="#2a2030">
 <title>Мой план на 2027 год</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9b6ff'/%3E%3Cstop offset='1' stop-color='%237b5bd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z' fill='%23ffd76a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Marck+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@800;900&family=Marck+Script&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js" async></script>
 <script src="photos.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--font:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;--script:"Marck Script","Segoe Script","Brush Script MT",cursive;--r:24px;--gold:#f2c14e}
+:root{--font:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--script:"Marck Script","Segoe Script","Brush Script MT",cursive;--r:24px;--gold:#f2c14e}
 /* ---------- цветовые темы ---------- */
-body[data-c=lavender]{--sky1:#e6d8ff;--sky2:#ffe1f0;--sky3:#f4ecff;--sky4:#fbf0fa;--acc:#7656d1;--acc2:#a487f0;--tint:#efe7ff;--ink:#2f2552;--mut:#7d7199;--soft:#c8b8f2}
-body[data-c=rose]{--sky1:#ffd9e8;--sky2:#ffe8dc;--sky3:#fff0f5;--sky4:#fff6f2;--acc:#cf5a88;--acc2:#ee93b6;--tint:#ffe7f0;--ink:#4a2236;--mut:#9a6f83;--soft:#f3bcd2}
-body[data-c=peach]{--sky1:#ffdcc8;--sky2:#ffe9d6;--sky3:#fff3ea;--sky4:#fff8f0;--acc:#d6764f;--acc2:#f2a582;--tint:#ffece2;--ink:#4b2a1f;--mut:#9a7566;--soft:#f6c7ae}
-body[data-c=mint]{--sky1:#cdeee2;--sky2:#e3f1ff;--sky3:#effaf5;--sky4:#f4fbff;--acc:#2f8f76;--acc2:#6cc3a9;--tint:#dff3ec;--ink:#1d3d35;--mut:#5f8378;--soft:#a9dcca}
-body[data-c=sky]{--sky1:#d6e4ff;--sky2:#ece0ff;--sky3:#f0f5ff;--sky4:#f7f2ff;--acc:#4a72cc;--acc2:#89aaf0;--tint:#e4ecff;--ink:#1f2d52;--mut:#67769a;--soft:#b5c9f4}
-body[data-c=night]{--sky1:#3c2560;--sky2:#552248;--sky3:#1f1531;--sky4:#160f22;--acc:#a98cff;--acc2:#e59ad0;--tint:#ffffff14;--ink:#f7f0ff;--mut:#cbbde0b8;--soft:#6b5596}
+body[data-c]{--sky1:#4a3854;--sky2:#33263a;--sky3:#2b2131;--sky4:#1c151f;--ink:#f4ecf6;--mut:#b6a6bf;--tint:#ffffff10;--soft:#86709a}
+body[data-c=lavender]{--acc:#b48fd8;--acc2:#dcc3f3}
+body[data-c=rose]{--acc:#d690b0;--acc2:#f2c7d9}
+body[data-c=peach]{--acc:#cfa87e;--acc2:#efd6b6}
+body[data-c=mint]{--acc:#86bfac;--acc2:#c5e5d9}
+body[data-c=sky]{--acc:#93aee0;--acc2:#cbd8f5}
+body[data-c=night]{--acc:#9d86f0;--acc2:#d2c6ff;--sky3:#1f1a2b;--sky4:#120f19}
 body{font-family:var(--font);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;transition:color .4s;
  background:radial-gradient(90% 55% at 10% 0%,var(--sky1) 0%,transparent 65%),radial-gradient(80% 50% at 100% 70%,var(--sky2) 0%,transparent 60%),linear-gradient(175deg,var(--sky3),var(--sky4));background-attachment:fixed;
  --card:#ffffffd9;--card2:#ffffff99;--line:#2f25521a;--chip:#2f25520c;--shadow:0 12px 30px rgba(110,80,190,.14)}
-body[data-c=night]{--card:#ffffff14;--card2:#ffffff0c;--line:#ffffff1f;--chip:#ffffff12;--shadow:0 14px 34px #0007}
+body{--card:#ffffff10;--card2:#ffffff0b;--line:#ffffff1c;--chip:#ffffff10;--shadow:0 14px 34px #0006}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 input,select,textarea{outline:0;border:0;background:none}
@@ -37,10 +38,10 @@ input,select,textarea{outline:0;border:0;background:none}
 .sky i:nth-child(2n){animation-delay:1.2s}.sky i:nth-child(3n){animation-delay:2.1s}
 @keyframes tw{50%{opacity:.35;transform:scale(.8)}}
 .sky b{position:absolute;border-radius:50%;background:#fff;filter:blur(28px);opacity:.55}
-body[data-c=night] .sky b{opacity:.06}
+body .sky b{opacity:.06}
 .wrap{position:relative;z-index:1;max-width:500px;margin:0 auto;min-height:100vh;padding:calc(16px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid #ffffff80;border-radius:var(--r);padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);margin-bottom:12px}
-body[data-c=night] .card{border-color:var(--line)}
+body .card{border-color:var(--line)}
 h1{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
 h2{font-size:20px;font-weight:800}
 h3{font-size:16px;font-weight:800}
@@ -69,14 +70,14 @@ button.pill:active{transform:scale(.96)}
 .chev{color:var(--mut);font-size:22px;font-weight:600}
 /* нижнее меню */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(480px,calc(100% - 20px));display:flex;background:var(--card);border:1px solid #ffffff90;border-radius:28px;padding:8px 4px 6px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(80,50,150,.18);z-index:30}
-body[data-c=night] .tabs{border-color:var(--line);background:#2a1d3ef0}
+body .tabs{border-color:var(--line);background:#2a1d3ef0}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;font-size:10.5px;font-weight:700;color:var(--mut);position:relative}
 .tabs svg{width:24px;height:24px}
 .tabs button.on{color:var(--acc)}
 .tabs button.on::after{content:"";position:absolute;bottom:-3px;width:22px;height:3px;border-radius:3px;background:var(--acc)}
 /* главная */
 .hero-top{position:relative;border-radius:30px;overflow:hidden;padding:22px 18px 18px;margin-bottom:12px;background:linear-gradient(170deg,#ffffff60,#ffffff10);border:1px solid #ffffff80;box-shadow:var(--shadow);min-height:330px}
-body[data-c=night] .hero-top{background:#ffffff0a;border-color:var(--line)}
+body .hero-top{background:#ffffff0a;border-color:var(--line)}
 .hero-top .title{font-family:var(--script);font-size:64px;line-height:.9;color:var(--ink);transform:rotate(-6deg);transform-origin:left;margin:6px 0 0 4px}
 .hero-top .tag{font-family:var(--script);font-size:21px;color:var(--ink);opacity:.85;transform:rotate(-6deg);margin:14px 0 0 30px;max-width:190px;line-height:1.15}
 .hero-top .girl{position:absolute;right:-6px;bottom:72px;width:200px;height:230px;z-index:1}
@@ -85,14 +86,14 @@ body[data-c=night] .hero-top{background:#ffffff0a;border-color:var(--line)}
 .hero-top .title,.hero-top .tag{position:relative;z-index:2}
 .hero-top .btn{position:relative;z-index:3}
 .lvlcard{position:relative;z-index:3;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);margin-top:26px;border:1px solid #ffffff90;text-align:left;width:100%}
-body[data-c=night] .lvlcard{border-color:var(--line)}
+body .lvlcard{border-color:var(--line)}
 .star{font-size:30px;filter:drop-shadow(0 2px 4px #f2c14e88)}
 .bubble{position:absolute;left:16px;top:258px;background:var(--card);border-radius:16px 16px 16px 4px;padding:9px 12px;font-weight:700;font-size:12.5px;line-height:1.3;max-width:140px;box-shadow:var(--shadow);z-index:3}
 .xpfly{position:fixed;z-index:80;font-weight:900;color:var(--acc);font-size:20px;pointer-events:none;animation:fly 1.1s ease-out forwards;text-shadow:0 2px 8px #fff}
 @keyframes fly{to{transform:translateY(-70px);opacity:0}}
 /* шаги */
 .step{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff90;border-radius:20px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
-body[data-c=night] .step{border-color:var(--line)}
+body .step{border-color:var(--line)}
 .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--soft);flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;transition:.2s;background:var(--card2)}
 .ck.on{background:#3fbf6a;border-color:#3fbf6a;box-shadow:0 4px 10px #3fbf6a55}
 .step .t{flex:1;min-width:0}
@@ -109,7 +110,7 @@ body[data-c=night] .step{border-color:var(--line)}
 .playb{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-size:18px;flex:none;box-shadow:0 6px 14px #0003}
 .mrow{display:flex;gap:8px}
 .mrow button{flex:1;padding:12px 4px;border-radius:18px;background:var(--card);border:1px solid #ffffff90;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px}
-body[data-c=night] .mrow button{border-color:var(--line)}
+body .mrow button{border-color:var(--line)}
 .mrow button span{font-size:24px}
 .mrow button.on{background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff}
 .sect{font-weight:800;font-size:15px;margin:18px 4px 10px;display:flex;align-items:center;gap:8px}
@@ -126,7 +127,7 @@ body[data-c=night] .mrow button{border-color:var(--line)}
 .shade{position:fixed;inset:0;background:#1a0f2666;z-index:55;animation:fade .2s}
 /* квесты */
 .qc{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #ffffff90;border-radius:22px;padding:10px 12px 10px 10px;margin-bottom:10px;box-shadow:var(--shadow);width:100%;text-align:left}
-body[data-c=night] .qc{border-color:var(--line)}
+body .qc{border-color:var(--line)}
 .qc .thumb{width:96px;height:84px;border-radius:16px}
 .qc .t{flex:1;min-width:0}
 .qc b{font-size:17px;font-weight:900;display:block;line-height:1.15}
@@ -134,7 +135,7 @@ body[data-c=night] .qc{border-color:var(--line)}
 .qc .pr{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--mut)}
 .qc .pr .bar{flex:1;height:6px}
 .qc.done{background:linear-gradient(135deg,#fff7dc,#ffe9f3)}
-body[data-c=night] .qc.done{background:#4a3a1e66}
+body .qc.done{background:#4a3a1e66}
 .tpl{display:flex;gap:12px;align-items:center;padding:10px;border-radius:20px;background:var(--card);border:2px solid transparent;margin-bottom:8px;text-align:left;width:100%;box-shadow:var(--shadow)}
 .tpl.on{border-color:var(--acc)}
 .tpl .thumb{width:58px;height:58px}
@@ -181,7 +182,7 @@ body:not(.ai-on) [data-act=aiAdd],body:not(.ai-on) [data-act=aiTheme],body:not(.
 .hgirl{position:relative;min-height:380px}
 .hgirl svg{width:100%;height:380px}
 .mini{background:var(--card);border:1px solid #ffffff90;border-radius:20px;padding:12px;box-shadow:var(--shadow);margin-bottom:10px}
-body[data-c=night] .mini{border-color:var(--line)}
+body .mini{border-color:var(--line)}
 .srow{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;font-weight:700;border-top:1px solid var(--line)}
 .srow:first-of-type{border-top:0}
 .srow b{margin-left:auto;font-weight:900}
@@ -282,7 +283,7 @@ body[data-c=night] .mini{border-color:var(--line)}
 /* итоги */
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .tile{background:var(--card);border:1px solid #ffffff90;border-radius:22px;padding:16px 10px;text-align:center;box-shadow:var(--shadow)}
-body[data-c=night] .tile{border-color:var(--line)}
+body .tile{border-color:var(--line)}
 .tile .e{font-size:34px;line-height:1}
 .tile b{display:block;font-size:26px;font-weight:900;margin-top:6px}
 .tile small{display:block;font-size:12.5px;color:var(--mut);font-weight:700;line-height:1.2}
@@ -312,6 +313,166 @@ body[data-c=night] .tile{border-color:var(--line)}
 .toast.show{opacity:1;transform:translateX(-50%)}
 .conf{position:fixed;top:-20px;width:9px;height:13px;border-radius:2px;z-index:95;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ===================== тёмный стеклянный стиль ===================== */
+h1,h2,.serif,.ttl,.year,.ring .in b,.statt b,.brand{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+body{font-family:var(--font);font-weight:400;color:var(--ink);
+ background:radial-gradient(70% 40% at 88% -6%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(60% 40% at -12% 62%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),linear-gradient(165deg,var(--sky1) 0%,var(--sky3) 42%,var(--sky4) 100%);background-attachment:fixed}
+.sky i,.sky b{display:none}
+.sky::before{content:"";position:absolute;inset:-30% -40%;background:repeating-linear-gradient(118deg,transparent 0 90px,#ffffff07 90px 150px,transparent 150px 260px);filter:blur(10px)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 30% at 70% 20%,#ffe9d612,transparent 70%)}
+h1,h2,.serif,.ttl{font-family:var(--serif);font-weight:500;letter-spacing:0}
+h2{font-size:28px;line-height:1.1}
+h3{font-family:var(--font);font-weight:600;font-size:15.5px}
+b,strong{font-weight:600}
+.script{font-family:var(--serif);font-style:italic;font-weight:400}
+.paper .script{font-family:var(--script);font-style:normal}
+.top{text-align:left}
+.top h2{font-size:34px}
+.top .sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;color:var(--mut)}
+.mut{color:var(--mut)}
+.card,.step,.qc,.tile,.lvlcard,.tpl,.mrow button,.mini,.alist,.gcard,.hgrid6 button,.plist,.quote,.statt,.aicard{background:linear-gradient(160deg,#ffffff17,#ffffff06);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1a,0 14px 34px #00000045;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card{border-radius:24px}
+.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 62%,#ffffff2a),color-mix(in srgb,var(--acc) 58%,#24182c));color:#fff;font-weight:500;letter-spacing:.01em;border:1px solid #ffffff38;box-shadow:inset 0 1px 0 #ffffff45,0 12px 28px #00000055}
+.btn.lime{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 62%,#ffffff2a),color-mix(in srgb,var(--acc) 58%,#24182c));color:#fff;box-shadow:inset 0 1px 0 #ffffff45,0 12px 28px #00000055}
+.btn.ghost{background:#ffffff0f;color:var(--ink);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff14}
+.pill{background:#ffffff0d;border:1px solid #ffffff1f;color:var(--ink);font-weight:500}
+.pill.on{background:color-mix(in srgb,var(--acc) 55%,#ffffff1a);color:#fff;border-color:#ffffff40}
+.field{background:#ffffff0b;border:1px solid #ffffff22;color:var(--ink)}
+input,textarea,select{color-scheme:dark}
+.bar{background:#ffffff14;height:6px}
+.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 80%,#fff2),var(--acc2));box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent)}
+.sheet{background:linear-gradient(170deg,#3b2c43,#231a28);border-top:1px solid #ffffff22;color:var(--ink)}
+.shade{background:#0d0911a6}
+.toast{background:#ffffff1c;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff2a;color:#fff;font-weight:500}
+.overlay.glass{background:#1a1320d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.xpfly{color:var(--acc2);text-shadow:0 0 12px #0008}
+.tips{background:#ffffff0c;border:1px solid #ffffff1a}
+.tips b{color:var(--acc2)}
+.afftips .w{color:#f2a9c4}.afftips .ok{color:#9fd8b8}
+.qc.done{background:linear-gradient(160deg,#e2c38a2a,#ffffff08)}
+.medal{background:#ffffff0b}
+.ritual{background:linear-gradient(135deg,#ffffff1a,#ffffff08);border:1px solid #ffffff24;box-shadow:0 14px 34px #00000045}
+.ritual::after{display:none}
+.playb{background:#ffffff1c;color:#fff;border:1px solid #ffffff40;box-shadow:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.aicard{color:var(--ink)}
+.hello h1{font-size:38px;font-weight:500}
+.back{color:var(--ink);font-weight:500}
+.seltools{background:#2b2131f0;border:1px solid #ffffff22}
+.wtile::before{background:linear-gradient(180deg,transparent 35%,#1d1621e6)}
+.wtile em{background:#ffffffe6;color:#3b2c43}
+.pgrid button i{background:#ffffffd8;color:#5b4466}
+.pgrid button.on i{background:var(--acc);color:#fff}
+.tplcard p{color:var(--mut)}
+.tplcard .nm{background:#2b2131eb;color:var(--ink);border:1px solid #ffffff30;font-weight:500;backdrop-filter:blur(10px)}
+.tplcard .del{background:#2b2131e6;color:var(--ink)}
+.medal .e{box-shadow:0 0 0 2px #e2c38a}
+/* иконки */
+.ic{width:22px;height:22px;display:inline-block;vertical-align:middle;flex:none}
+/* нижнее меню */
+.tabs{background:#2a2030d6;border:1px solid #ffffff22;border-radius:30px;padding:12px 6px;box-shadow:inset 0 1px 0 #ffffff14,0 14px 34px #0007}
+.tabs button{font-size:0;gap:0;color:#bfb0c8;padding:4px 0}
+.tabs svg{width:25px;height:25px}
+.tabs button.on{color:#fff}
+.tabs button.on svg{filter:drop-shadow(0 0 8px var(--acc))}
+.tabs button.on::after{bottom:-7px;width:4px;height:4px;border-radius:50%;background:var(--acc2);box-shadow:0 0 8px var(--acc2)}
+/* заставка */
+.splash{position:fixed;inset:0;z-index:5;background-size:cover;background-position:30% center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(70px + env(safe-area-inset-top)) 28px calc(34px + env(safe-area-inset-bottom));text-align:center}
+.brand .t1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;line-height:1;color:#efe4f4}
+.year{font-family:var(--serif);font-weight:500;font-size:110px;line-height:.92;letter-spacing:-.01em;background:linear-gradient(100deg,#f6ecfb 0%,#d6b4f0 40%,#9a76c2 75%,#c9a6e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px #0006)}
+.brand p{color:#e6dbeb;font-size:16px;line-height:1.45;margin-top:22px;font-weight:300}
+.brand .tags{color:var(--mut);font-size:13.5px;letter-spacing:.02em;margin-top:8px}
+.splash .btn{width:100%;max-width:330px;font-size:17px;padding:16px}
+/* главная */
+.hhead{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+.ava{width:46px;height:46px;border-radius:50%;flex:none;background:linear-gradient(140deg,var(--acc2),color-mix(in srgb,var(--acc) 60%,#2a1f30));background-size:cover;background-position:center;display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:#fff;border:1.5px solid #ffffff55;box-shadow:0 6px 16px #0005}
+.hhead small{display:block;color:var(--mut);font-size:13px}
+.hhead b{font-weight:500;font-size:15.5px}
+.icb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#ffffff10;border:1px solid #ffffff22;color:var(--ink)}
+.brand.home{margin:0 0 22px 4px}
+.brand.home .t1{font-size:34px}
+.brand.home .year{font-size:92px}
+.hgrid6{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.hgrid6 button{border-radius:24px;padding:20px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);position:relative}
+.hgrid6 button .ic{width:34px;height:34px;color:var(--acc2);margin-bottom:6px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 60%,transparent))}
+.hgrid6 button b{font-weight:500;font-size:16px}
+.hgrid6 button small{color:var(--mut);font-size:12.5px}
+.hgrid6 button em{position:absolute;top:10px;right:12px;font-style:normal;font-size:11px;color:var(--acc2)}
+/* страницы */
+.phead{display:flex;align-items:flex-start;gap:8px;margin:2px 0 6px}
+.phead .back{width:34px;height:34px;display:grid;place-items:center;margin-left:-8px;color:var(--ink)}
+.ttl{font-size:38px;line-height:1.05}
+.week{display:flex;justify-content:space-between;margin:16px 0 18px}
+.week div{width:42px;padding:8px 0 7px;border-radius:16px;text-align:center;color:var(--mut);border:1px solid transparent}
+.week small{display:block;font-size:12px}
+.week b{font-weight:500;font-size:16px;color:var(--ink);display:block;margin-top:2px}
+.week .on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#ffffff22),color-mix(in srgb,var(--acc) 40%,transparent));border-color:#ffffff40;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 45%,transparent)}
+.week .on small{color:#fff}
+.week .act b::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--acc2);margin:3px auto 0}
+.quote{position:relative;border-radius:24px;padding:22px 18px 22px 40%;min-height:132px;background-size:cover;background-position:left center;display:flex;align-items:center;margin-bottom:22px;overflow:hidden}
+.quote .qimg{position:absolute;left:0;top:0;bottom:0;width:46%;background-size:230% auto;background-position:68% 60%;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);filter:brightness(1.35) saturate(1.1)}
+.quote .qm{position:absolute;left:34%;top:6px;font-family:var(--serif);font-size:58px;color:var(--acc2);line-height:1}
+.quote p{font-size:15px;line-height:1.5;color:var(--ink);position:relative}
+.sectt{font-family:var(--font);font-weight:500;font-size:17px;margin:0 4px 10px}
+.alist{border-radius:24px;padding:4px 16px;margin-bottom:14px}
+.arow{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #ffffff14}
+.arow:last-child{border-bottom:0}
+.sq{width:22px;height:22px;border-radius:6px;border:1.5px solid #ffffff70;flex:none;display:grid;place-items:center;margin-top:1px;color:#fff;background:transparent}
+.sq.on{background:color-mix(in srgb,var(--acc) 72%,#ffffff1a);border-color:transparent;box-shadow:0 0 12px color-mix(in srgb,var(--acc) 55%,transparent)}
+.sq svg{width:15px;height:15px}
+.arow .t{flex:1;min-width:0}
+.arow .t>b{font-weight:500;font-size:15px;display:block;line-height:1.3}
+.arow.done .t>b{opacity:.55}
+.arow .t>small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.arow .chips{margin-top:8px}
+.rplay{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;display:grid;place-items:center;color:#fff;flex:none}
+.rplay svg{width:13px;height:13px}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff26;color:var(--ink);font-weight:500}
+.chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 16px;padding:0 16px}
+.chipsrow::-webkit-scrollbar{display:none}
+.chipsrow .pill{padding:8px 16px;font-size:13px}
+.gcard{display:flex;align-items:stretch;gap:12px;width:100%;border-radius:22px;padding:8px;margin-bottom:12px;text-align:left;color:var(--ink)}
+.gcard .gph{width:104px;min-height:84px;border-radius:16px;background-size:cover;background-position:center;flex:none;display:grid;place-items:center;font-size:34px;background-color:#ffffff10}
+.gcard .gt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 6px 4px 0;gap:6px}
+.gcard b{font-weight:500;font-size:16px;line-height:1.2}
+.gcard em{font-style:normal;font-size:13.5px;color:var(--ink)}
+.gcard small{color:var(--mut);font-size:12px}
+.gcard.done{border-color:#e2c38a66}
+.fab{position:fixed;right:max(18px,calc(50% - 232px));bottom:calc(98px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:25;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#ffffff2a),color-mix(in srgb,var(--acc) 55%,#24182c));border:1px solid #ffffff45;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 55%,transparent),0 10px 24px #0006}
+.fab svg{width:26px;height:26px}
+/* итоги */
+.ring{position:relative;width:220px;height:220px;margin:8px auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .in b{font-family:var(--serif);font-weight:500;font-size:52px;line-height:1}
+.ring .in small{color:var(--mut);font-size:12.5px;line-height:1.3;margin-top:4px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.statt{border-radius:20px;padding:14px 6px 12px;text-align:center}
+.statt .ic{width:26px;height:26px;color:var(--acc2)}
+.statt b{display:block;font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;margin-top:4px}
+.statt small{display:block;color:var(--mut);font-size:11px;line-height:1.25}
+.mbars{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:10px}
+.mbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.mbars i{width:100%;max-width:16px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--acc2),color-mix(in srgb,var(--acc) 50%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--acc) 40%,transparent);min-height:3px}
+.mbars small{font-size:9.5px;color:var(--mut)}
+/* профиль */
+.pava{width:118px;height:118px;border-radius:50%;margin:10px auto 12px;position:relative;font-size:52px;box-shadow:0 0 0 4px #ffffff18,0 0 40px color-mix(in srgb,var(--acc) 45%,transparent)}
+.pava .edit{position:absolute;right:2px;bottom:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 70%,#2a2030);border:1px solid #ffffff55;color:#fff}
+.pava .edit svg{width:15px;height:15px}
+.plist{border-radius:24px;padding:4px 16px;margin:16px 0 12px}
+.plist button{display:flex;align-items:center;gap:14px;width:100%;padding:15px 0;border-bottom:1px solid #ffffff14;color:var(--ink);text-align:left;font-size:15px}
+.plist button:last-child{border-bottom:0}
+.plist .ic{color:var(--ink);opacity:.9}
+.plist button>span:first-of-type{flex:1}
+.plist .chev,.plist .sw{flex:none}
+.plist .chev{color:var(--mut);font-size:15px}
+.plist .chev svg{width:16px;height:16px}
+.sw{width:46px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--acc) 60%,#ffffff20);position:relative;box-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent)}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+/* письмо */
+.envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
+.envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
+.envhero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,#1d162199)}
 </style>
 </head>
 <body data-c="lavender">
@@ -360,7 +521,7 @@ const LOOKS=[
  {name:'Соня',skin:'#f3cdb0',hair:'pony',hc:'#b5582e'},
  {name:'Вера',skin:'#dba57c',hair:'pixie',hc:'#4a2f5e'}];
 const OUTFITS=['#b9a3f0','#f4a6c6','#ffbc9a','#9fdcc4','#9cc3f5','#f2c76b'];
-const THEMES=[['lavender','Лаванда','linear-gradient(140deg,#e6d8ff,#a487f0)'],['rose','Пудра','linear-gradient(140deg,#ffd9e8,#ee93b6)'],['peach','Персик','linear-gradient(140deg,#ffdcc8,#f2a582)'],['mint','Мята','linear-gradient(140deg,#cdeee2,#6cc3a9)'],['sky','Небо','linear-gradient(140deg,#d6e4ff,#89aaf0)'],['night','Ночь','linear-gradient(140deg,#3c2560,#a98cff)']];
+const THEMES=[['lavender','Лаванда','linear-gradient(140deg,#3a2c44,#b48fd8)'],['rose','Роза','linear-gradient(140deg,#3d2a36,#d690b0)'],['peach','Шампань','linear-gradient(140deg,#3a2f2a,#cfa87e)'],['mint','Шалфей','linear-gradient(140deg,#28332f,#86bfac)'],['sky','Туман','linear-gradient(140deg,#272d3d,#93aee0)'],['night','Ночь','linear-gradient(140deg,#16121f,#9d86f0)']];
 const CATS={travel:'✈️ Путешествия',home:'🔑 Дом и ключи',car:'🚗 Машина',wedding:'💍 Свадьба',family:'👶 Дети',love:'💞 Любовь',money:'💰 Деньги',health:'🧘‍♀️ Здоровье',beauty:'🌸 Красота',joy:'☕ Радость',growth:'🎓 Развитие'};
 const BGS=[['Лаванда',['#efe4ff','#ffe3ec']],['Закат',['#ffd6c2','#f6b3cf','#c7b1f5']],['Ночь',['#2b1d4d','#5b2d63']],['Роза',['#fff0f3','#ffc9d9']],['Мята',['#e6fbf2','#d4ecff']],['Шампань',['#fff8e7','#f6e0c3']],['Белый',['#ffffff','#fbf7ff']],['Лён',['#f6efe5','#e8dccb']],['Пудра',['#faece7','#ead3cb']],['Шоколад',['#2b211c','#4b3a2e']],['Крафт',['#eddcc3','#d8bf9b']]];
 const bgCss=i=>`linear-gradient(160deg,${BGS[i][1].join(',')})`;
@@ -368,6 +529,36 @@ const PHRASES=['Мой 2027','Мечтай. Визуализируй. Сбыва
 const STICKERS=['★','✨','💖','🌸','🌙','🦋','🌴','✈️','🏡','💰','📚','🏃‍♀️','🧘‍♀️','💍','🐶','☕','🎄','🥂'];
 const TXCOLORS=['#2f2552','#ffffff','#e5b14a','#d9638f','#7656d1'];
 const RATIOS={'9:16':16/9,'1:1':1,'A4':1.414};
+const ICP={
+ home:'<path d="M4 11 12 4.5l8 6.5v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>',
+ target:'<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1"/><path d="M12.8 11.2 18.5 5.5M16.6 5.4h2v2"/>',
+ image:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17.5 5-5 4 4 2.5-2.5 4.5 4"/>',
+ mail:'<rect x="3.5" y="6" width="17" height="12.5" rx="2.2"/><path d="m4.2 7.2 7.8 6 7.8-6"/>',
+ user:'<circle cx="12" cy="8.3" r="3.6"/><path d="M5 20c.9-3.7 3.7-5.6 7-5.6s6.1 1.9 7 5.6"/>',
+ lotus:'<path d="M12 19.5c-2.2-1.8-3.3-4.3-3.3-7S9.9 7.3 12 5c2.1 2.3 3.3 4.8 3.3 7.5s-1.1 5.2-3.3 7z"/><path d="M12 19.5c-3.8 0-6.8-2.3-8-6.2 2.3-.3 4.4.4 5.9 1.7M12 19.5c3.8 0 6.8-2.3 8-6.2-2.3-.3-4.4.4-5.9 1.7"/><path d="M8.9 10.8C7.6 9.6 6.1 9 4.6 9c0 1.6.5 3 1.3 4.2M15.1 10.8c1.3-1.2 2.8-1.8 4.3-1.8 0 1.6-.5 3-1.3 4.2"/>',
+ chart:'<path d="M4 20h16M6.5 20v-5M11 20v-8.5M15.5 20v-6M20 20V6.5"/><path d="m5.5 11 4-3.5 3.5 2.5 5.5-5.5M16 4.5h2.5V7"/>',
+ bell:'<path d="M6.2 16.2v-5a5.8 5.8 0 0 1 11.6 0v5l1.6 2H4.6z"/><path d="M10 20.2a2 2 0 0 0 4 0"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ chev:'<path d="m9.5 6 6 6-6 6"/>',
+ back:'<path d="m15 5.5-6.5 6.5 6.5 6.5"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ flame:'<path d="M12 21c-3.8 0-6.5-2.6-6.5-6.2 0-3 2-5 3.5-6.4.2 2 1.2 3 2.2 3.4C11 8.8 12.2 6 14.2 3.6c.6 3 4.3 5.4 4.3 10.4 0 4.2-2.7 7-6.5 7z"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M16 5.5h3a3 3 0 0 1-3 4M8 5.5H5a3 3 0 0 0 3 4M12 13v3.5M8.5 20h7l-.8-3.5H9.3z"/>',
+ palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7h2.2a3.7 3.7 0 0 0 3.7-3.7C20.5 6.8 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="11" r="1"/><circle cx="10.2" cy="7.3" r="1"/><circle cx="14.6" cy="7.3" r="1"/>',
+ cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-8 5.6 5.6 0 0 0-10.8-1.3A4.4 4.4 0 0 0 7 18.5z"/><path d="M12 15.5v-5M9.8 12.6 12 10.4l2.2 2.2"/>',
+ info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8h.01"/>',
+ star:'<path d="m12 4 2.4 5 5.4.6-4 3.8 1 5.4L12 16.3l-4.8 2.5 1-5.4-4-3.8 5.4-.6z"/>',
+ sparkle:'<path d="M12 3.5c.6 4 2.6 6.1 6.6 6.7-4 .6-6 2.7-6.6 6.7-.6-4-2.6-6.1-6.6-6.7 4-.6 6-2.7 6.6-6.7zM18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/>',
+ book:'<path d="M4 5.5c2.6-1 5.4-1 8 .6 2.6-1.6 5.4-1.6 8-.6V19c-2.6-1-5.4-1-8 .6-2.6-1.6-5.4-1.6-8-.6zM12 6.1v13.5"/>',
+ moon:'<path d="M19 14.6A7.6 7.6 0 0 1 9.4 5a7.6 7.6 0 1 0 9.6 9.6z"/>',
+ sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+ eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+ edit:'<path d="m4.5 19.5 4-1 10.2-10.2-3-3L5.5 15.5zM13.8 7.2l3 3"/>',
+ heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+ play:'<path d="M8.5 5.8v12.4l10-6.2z" fill="currentColor"/>',
+ seal:'<rect x="3.5" y="6" width="17" height="12.5" rx="2.2"/><path d="m4.2 7.2 7.8 6 7.8-6"/><circle cx="12" cy="13.5" r="2.4"/>'};
+const ico=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICP[n]||''}</svg>`;
+const UI=id=>srcOf('s:'+id),UI_NIGHT='1600625352707-2c9d868fa51f',UI_VASE='1698429519167-3c6d7584b12d',UI_SPRIG='1752762862732-bb27725dde14',UI_SEAL='1613935159060-3385d9dbd22c',UI_DARK='1752679460217-c9d2932b4691';
 const ICON={
  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>',
  quests:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0zM16 5h3a3 3 0 0 1-3 4M8 5H5a3 3 0 0 0 3 4M12 12v4M8 21h8l-1-5H9z"/></svg>',
@@ -454,9 +645,9 @@ const CITY=`<svg class="city" viewBox="0 0 400 150" preserveAspectRatio="xMidYMa
  <rect x="280" y="50" width="18" height="100" rx="3"/><path d="M289 22l5 28h-10z"/><rect x="302" y="90" width="32" height="60" rx="3"/><rect x="338" y="64" width="24" height="86" rx="3"/><rect x="366" y="100" width="34" height="50" rx="3"/></g></svg>`;
 
 /* ============ интерфейс ============ */
-let tab=location.hash.slice(1)||'today', ob={step:0,look:0,color:OUTFITS[0],name:'',picked:[],quests:['books','run10','yoga']};
+let tab=location.hash.slice(1)||'home',qfilter='all',rtab='prog',letterWrite=false,uploadAva=false, ob={step:0,look:0,color:OUTFITS[0],name:'',picked:[],quests:['books','run10','yoga']};
 let sel=null, pcat='travel', ptab='photos', showAll=false;
-const TABS=[['today','Сегодня'],['quests','Цели'],['board','Карта желаний'],['results','Итоги'],['hero','Профиль']];
+const TABS=[['home','Главная','home'],['quests','Цели','target'],['board','Карта желаний','image'],['letter','Письмо себе','mail'],['hero','Профиль','user']];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
 function xpFly(n,el){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2};const f=document.createElement('div');f.className='xpfly';f.textContent=`+${n} опыта`;f.style.left=Math.min(innerWidth-120,r.left-20)+'px';f.style.top=(r.top-10)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
 function confetti(){const cs=['#b39cff','#f29bc0','#ffbf9e','#f2c14e','#9fdcc4','#fff'];for(let i=0;i<60;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=cs[i%6];c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}}
@@ -465,18 +656,20 @@ function drawSky(){const st=[[6,8,18],[88,6,22],[94,30,12],[4,40,14],[80,52,16],
 
 function render(){
   document.body.dataset.c=S.color;
-  $('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--sky3').trim()||'#efe4ff';
+  const fab=$('#fab');if(fab)fab.remove();
   if(!S.hero){$('#tabs').style.display='none';$('#app').innerHTML=vOnboard();return}
-  $('#tabs').style.display='';
-  $('#tabs').innerHTML=TABS.map(([id,t])=>`<button class="${tab===id?'on':''}" data-tab="${id}">${ICON[id]}${t}</button>`).join('');
-  $('#app').innerHTML=({today:vToday,quests:vQuests,hero:vHero,board:vBoard,results:vResults}[tab]||vToday)();
+  $('#tabs').style.display='';const act=tab==='today'||tab==='results'?'home':tab;
+  $('#tabs').innerHTML=TABS.map(([id,t,ic])=>`<button class="${act===id?'on':''}" data-tab="${id}" aria-label="${t}" title="${t}">${ico(ic)}</button>`).join('');
+  $('#app').innerHTML=({home:vHome,today:vToday,quests:vQuests,hero:vHero,board:vBoard,letter:vLetter,results:vResults}[tab]||vHome)();
+  if(tab==='quests'){const f=document.createElement('button');f.id='fab';f.className='fab';f.dataset.act='addq';f.setAttribute('aria-label','Добавить цель');f.innerHTML=ico('plus');document.body.append(f)}
   if(tab==='board')bindBoard();
 }
 
 /* ---------- онбординг ---------- */
 function vOnboard(){
   const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${ob.step===i?'on':''}"></i>`).join('')}</div>`;
-  if(ob.step===0)return `<div class="ob">${dots}<div class="top" style="margin-top:20px"><div class="script" style="font-size:64px;color:var(--acc);line-height:1">Мой 2027 ♡</div><p class="sub">Маленькие шаги —<br>к большой мечте</p></div>
+  if(ob.step===0&&!ob.go)return `<div class="splash" style="background-image:linear-gradient(180deg,#1d1621f0 0%,#1d162166 32%,#1d162133 55%,#1d1621e6 88%),url(${UI(UI_NIGHT)})"><div class="brand"><div class="t1">Мой план на</div><div class="year">2027</div><p>Личный трекер<br>целей, привычек<br>и мечт</p></div><div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:18px"><button class="btn" data-obgo="1">Начать →</button><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div></div>`;
+  if(ob.step===0)return `<div class="ob">${dots}<div class="brand" style="text-align:center;margin:14px 0 18px"><div class="t1" style="font-size:30px">Мой план на</div><div class="year" style="font-size:72px">2027</div><p style="margin-top:10px">Маленькие шаги — к большой мечте</p></div>
    <h3 style="margin:10px 4px 8px">Как тебя зовут?</h3>
    <input class="field" id="obName" placeholder="Твоё имя" value="${esc(ob.name)}" style="background:var(--card);font-size:17px;padding:14px 16px">
    <h3 style="margin:20px 4px 10px">Выбери цвет приложения</h3>
@@ -496,11 +689,22 @@ function finishOnboard(){
   S.hero={name:ob.name.trim()||'Красотка',created:today()};
   S.quests=ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id)));
   if(ob.picked.length){S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout();S.board.laid=true}
-  tab='today';location.hash='today';save();render();confetti();
+  tab='home';location.hash='home';save();render();confetti();
 }
 function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
 
 /* ---------- сегодня ---------- */
+function avaHTML(cls='ava',extra=''){const a=S.hero&&S.hero.ava?srcOf(S.hero.ava):'';return `<div class="${cls}" style="${a?`background-image:url(${a})`:''}">${a?'':esc((S.hero.name||'♡')[0].toUpperCase())}${extra}</div>`}
+function vHome(){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)&&!q.ritual),done=act.filter(q=>d.steps[q.id]).length,xp=xpTotal(),L=levelOf(xp),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
+  const T=(t,ic,a,b,badge)=>`<button data-tab="${t}">${badge?`<em>${badge}</em>`:''}${ico(ic)}<b>${a}</b><small>${b}</small></button>`;
+  return `<div class="hhead"><button data-act="ava" aria-label="Фото профиля">${avaHTML()}</button><div><small>${greet()},</small><b>${esc(S.hero.name)} ✨</b></div><span class="sp"></span><button class="icb" data-act="remind" aria-label="Напоминания">${ico('bell')}</button></div>
+  <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div></div>
+  <div class="hgrid6">${T('today','lotus','Сегодня','Мои действия',act.length?`${done}/${Math.min(3,act.length)}`:'')}${T('quests','target','Цели','Мои результаты')}${T('board','image','Карта','желаний')}${T('letter','mail','Письмо себе','В будущее')}${T('results','chart','Итоги','Мой рост')}${T('hero','user','Профиль','Настройки')}</div>
+  <div class="card" style="display:flex;align-items:center;gap:14px"><span style="color:var(--acc2)">${ico('star')}</span><div style="flex:1"><div class="row" style="flex-wrap:nowrap"><b style="font-weight:500">Уровень ${L.l}</b><span class="sp"></span><span class="mut sm">${fmt(xp)} опыта</span></div><div class="bar" style="margin-top:8px"><i style="width:${L.cur/L.need*100}%"></i></div></div></div>
+  <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
+  ${visCardHTML()}`}
+function weekStrip(){const t=new Date(),dow=(t.getDay()+6)%7,mon=addDays(t,-dow),N=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  return `<div class="week">${N.map((n,i)=>{const dd=addDays(mon,i),k=key(dd);return `<div class="${k===today()?'on':''} ${activeDay(k)?'act':''}"><small>${n}</small><b>${dd.getDate()}</b></div>`}).join('')}</div>`}
 function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
 function speech(m){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)),goal=Math.min(3,act.length),done=act.filter(q=>d.steps[q.id]).length;
   if(m==='miss')return'Я скучала! Давай сделаем один маленький шаг 🥺';
@@ -509,27 +713,28 @@ function speech(m){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)),goal=
   return[`${greet()}, ${S.hero.name}! Пара шагов к мечте?`,'Ты делаешь свой 2027 особенным ♡','Я готова! С чего начнём?'][new Date().getDate()%3]}
 const AFFIRM=['Я притягиваю свои мечты','Каждый день я ближе к цели','Я заслуживаю самого лучшего','Маленькие шаги — большие перемены','Мой 2027 — мой лучший год','Я верю в себя и свои силы','Я выбираю себя и свою мечту'];
 function vToday(){
-  const k=today(),d=dget(k),xp=xpTotal(),L=levelOf(xp),light=!!d.lightMode,bg=STOCKS.find(p=>p.c==='bg');
-  const act=S.quests.filter(q=>!qDone(q)&&!q.ritual),list=showAll?act:act.slice(0,3),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
-  const stepRow=q=>{const st=d.steps[q.id],base=q.type==='check'?q.stages[Math.min(qProgress(q),q.stages.length-1)]:q.step,label=light&&q.light&&!st?q.light:base;
-    return `<div class="step ${st?'done':''}">${st?`<button class="ck on" data-undo="${q.id}" title="Отменить">✓</button>`:`<button class="ck" data-do="${q.id}" aria-label="Отметить"></button>`}
-     <div class="t"><b>${esc(label)}</b><small>${st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title)}</small>${!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:''}</div>${thumb(q)}</div>`};
-  const r=d.rit,mo=r.water&&r.move&&r.intent;
-  return `<div class="hero-top ${bg?'photo-card':''}" style="${bg?`background-image:linear-gradient(180deg,rgba(46,24,84,.25),rgba(70,36,120,.55) 55%,rgba(60,30,110,.85)),url(${bg.s})`:''}">${bg?'':CITY}
-   <div class="title">Мой<br>&nbsp;&nbsp;2027 ♡</div><div class="tag">Маленькие шаги — к большой мечте ♡</div>
-   <div class="aff">✦ ${esc(aff)} ✦</div>
-   <button class="lvlcard" data-tab="hero"><span class="star">⭐</span><span style="flex:1"><span class="sm" style="font-weight:700">Твой уровень</span><br><b>${L.l} · ${fmt(xp)} опыта</b><div class="bar" style="margin-top:6px;height:5px"><i style="width:${L.cur/L.need*100}%"></i></div></span><span class="chev">›</span></button>
-   <button class="btn lime wide" style="margin-top:10px" data-tab="quests">Мой план на год ♡</button></div>
-  ${S.letter&&!S.letter.opened&&daysTo(S.letter.open)<=0?`<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px" data-letter><span class="moon">💌</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm" style="opacity:.9;font-weight:700">Написано ${longDate(S.letter.written)}</span></span><span class="playb">›</span></button>`:''}
-  <div class="top" style="margin:18px 0 10px"><h2>Сегодня</h2><p class="sub" style="font-size:17px">${greet()}, ${esc(S.hero.name)} ♡</p></div>
-  <div class="row" style="margin:0 2px 10px"><span class="mut sm" style="font-weight:800">Шаги к целям · ${list.filter(q=>d.steps[q.id]).length} из ${list.length}</span><span class="sp"></span>${streak()?`<span class="pill">🔥 ${streak()}</span>`:''}<button class="pill ${light?'on':''}" data-act="lightday">🕯 Лёгкий день</button></div>
-  ${light?`<p class="mut sm" style="margin:-4px 4px 10px;font-weight:700">Сегодня можно меньше — лёгкие шаги тоже засчитываются ♡</p>`:''}
-  ${act.length?list.map(stepRow).join(''):`<div class="empty" style="margin-bottom:10px">Нет активных целей. <button class="lite" data-tab="quests">Выбрать цель</button></div>`}
-  ${act.length>3?`<button class="lite" style="margin:0 4px 12px" data-act="showall">${showAll?'Свернуть':`Ещё ${act.length-3} ${plural(act.length-3,'цель','цели','целей')}`}</button>`:''}
-  <div class="step ${mo?'done':''}"><span class="ck ${mo?'on':''}">${mo?'✓':''}</span><div class="t"><b>Утренний ритуал</b><div class="chips">${[['water','💧','Вода'],['move','🤸‍♀️','Зарядка'],['intent','✨','Намерение']].map(([x,e,n])=>`<button class="pill ${r[x]?'on':''}" data-mr="${x}">${e} ${n}</button>`).join('')}</div>${r.intent&&r.intentText?`<p class="script" style="font-size:19px;color:var(--acc);margin-top:6px">${esc(r.intentText)}</p>`:''}</div><div class="thumb">☀️</div></div>
-  <div class="ritual photo-card" style="background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 35%,color-mix(in srgb,var(--acc) 35%,transparent)),url(${srcOf('s:1775241186452-c3d99b09f223')})"><span class="moon">🌙</span><div style="flex:1"><h3>Вечерний ритуал</h3><p class="sm" style="opacity:.9;margin-top:3px;font-weight:700">${r.read?`✓ ${r.read} мин${r.pages?` · ${r.pages} стр.`:''}`:'📖 Почитать перед сном'}</p></div><button class="playb" data-ritual="night">▶</button></div>
-  ${visCardHTML()}`;
+  const k=today(),d=dget(k),light=!!d.lightMode,now=new Date();
+  const act=S.quests.filter(q=>!qDone(q)&&!q.ritual),list=showAll?act:act.slice(0,3),aff=AFFIRM[now.getDate()%AFFIRM.length],r=d.rit,mo=r.water&&r.move&&r.intent,sk=streak();
+  const row=(on,attr,title,sub,extra='',right='')=>`<div class="arow ${on?'done':''}"><button class="sq ${on?'on':''}" ${attr}>${on?ico('check'):''}</button><div class="t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra}</div>${right}</div>`;
+  const qrow=q=>{const st=d.steps[q.id],base=q.type==='check'?q.stages[Math.min(qProgress(q),q.stages.length-1)]:q.step,label=light&&q.light&&!st?q.light:base;
+    return row(!!st,st?`data-undo="${q.id}" aria-label="Отменить"`:`data-do="${q.id}" aria-label="Отметить"`,esc(label),st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title),!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:'')};
+  return `<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><div><h1 class="ttl">Сегодня</h1><div class="mut" style="margin-top:4px">${now.getDate()} ${MON[now.getMonth()]}</div></div><span class="sp"></span>${sk?`<span class="pill" style="margin-top:8px">${ico('flame')} ${sk}</span>`:''}</div>
+  ${weekStrip()}
+  ${S.letter&&!S.letter.opened&&daysTo(S.letter.open)<=0?`<button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,#251c2bf2 38%,#251c2b33),url(${UI(UI_SEAL)})" data-letter><span style="color:var(--acc2)">${ico('mail')}</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm mut">Написано ${longDate(S.letter.written)}</span></span><span class="playb">${ico('chev')}</span></button>`:''}
+  <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
+  <div class="row" style="margin:0 4px 10px;flex-wrap:nowrap"><span class="sectt" style="margin:0">Мои действия на сегодня</span><span class="sp"></span><button class="pill ${light?'on':''}" data-act="lightday" title="Лёгкий день">🕯</button></div>
+  ${light?`<p class="mut sm" style="margin:-4px 4px 10px">Лёгкий день: маленькие шаги тоже засчитываются ♡</p>`:''}
+  <div class="alist">
+   ${list.map(qrow).join('')}
+   ${row(mo,'data-mrall="1"','Утренняя практика','Вода · зарядка · намерение',`<div class="chips">${[['water','💧','Вода'],['move','🤸‍♀️','Зарядка'],['intent','✨','Намерение']].map(([x,e,n])=>`<button class="pill ${r[x]?'on':''}" data-mr="${x}">${e} ${n}</button>`).join('')}</div>${r.intent&&r.intentText?`<p class="serif" style="font-style:italic;font-size:18px;color:var(--acc2);margin-top:6px">${esc(r.intentText)}</p>`:''}`)}
+   ${row(!!r.read,'data-ritual="night"','Чтение перед сном',r.read?`✓ ${r.read} мин${r.pages?` · ${r.pages} стр.`:''}`:'Вечерний ритуал · +15 опыта','',`<button class="rplay" data-ritual="night" aria-label="Начать">${ico('play')}</button>`)}
+   ${S.board.items.some(i=>i.kind==='photo')?row(!!r.vXp,'data-act="vis"','Минутка визуализации',r.vXp?'✓ Сделано · +10 опыта':'1 минута с картой желаний','',`<button class="rplay" data-act="vis" aria-label="Смотреть">${ico('play')}</button>`):''}
+  </div>
+  ${act.length>3?`<button class="lite" style="margin:-4px 6px 12px" data-act="showall">${showAll?'Свернуть':`Ещё ${act.length-3} ${plural(act.length-3,'цель','цели','целей')}`}</button>`:''}
+  ${act.length?'':`<p class="mut sm" style="margin:0 6px 12px">Нет активных целей — добавь первую ♡</p>`}
+  <button class="addbtn" data-act="addq">${ico('plus')} Добавить цель</button>`;
 }
+
 function doStep(id,light,el){
   const q=qById(id);if(!q)return;const before=levelOf(xpTotal()).l,stB=qStages(q),doneB=qDone(q);
   let amount=light?q.lightAmount:q.amount;
@@ -569,11 +774,14 @@ function readingRitual(){
 /* ---------- квесты ---------- */
 function forecast(q){const p=qProgress(q);if(!p||q.type==='best'||q.type==='check')return'';const days=Math.max(1,(Date.now()-fromKey(q.started))/864e5+1);const left=(qTarget(q)-p)/(p/days);if(!isFinite(left))return'';const d=addDays(new Date(),Math.ceil(left));return `финиш ≈ ${MONN[d.getMonth()]}`}
 function progText(q){const p=qProgress(q),t=qTarget(q);if(q.type==='sum'&&q.unit==='стр.')return `${Math.floor(p/250)} / ${Math.round(t/250)}`;return `${fmt(Math.min(p,t))} / ${fmt(t)}`}
-function vQuests(){
-  return `<div class="top"><h2>Цели года</h2><p class="sub">Большие цели<br>для счастливой тебя ♡</p><span class="act">🎯</span></div>
-  ${S.quests.map(q=>{const done=qDone(q);return `<button class="qc ${done?'done':''}" data-openq="${q.id}">${thumb(q)}<span class="t"><b>${esc(q.title)}</b><small>${esc(q.sub||q.step)}</small><span class="pr"><span class="bar"><i style="width:${qPct(q)*100}%"></i></span>${done?'🏆':progText(q)}</span></span><span class="chev">›</span></button>`}).join('')||'<div class="empty">Пока нет квестов</div>'}
-  <button class="btn ghost wide" style="margin-top:4px" data-act="addq">Добавить цель ＋</button>`;
+const QF=[['all','Все'],['health','Здоровье',['str','harm']],['grow','Развитие',['wis','art']],['money','Финансы',['rich']],['soul','Душа',['soul']]];
+function vQuests(){const f=QF.find(x=>x[0]===qfilter)||QF[0],list=S.quests.filter(q=>!f[2]||f[2].includes(q.stat));
+  return `<div class="phead"><h1 class="ttl">Цели 2027</h1></div>
+  <div class="chipsrow">${QF.map(([k,n])=>`<button class="pill ${qfilter===k?'on':''}" data-qf="${k}">${n}</button>`).join('')}</div>
+  ${list.map(q=>{const done=qDone(q),pc=Math.round(qPct(q)*100),im=imgOf(q);return `<button class="gcard ${done?'done':''}" data-openq="${q.id}"><span class="gph" style="${im?`background-image:url(${im})`:''}">${im?'':q.icon}</span><span class="gt"><span class="row" style="flex-wrap:nowrap;gap:8px"><b>${esc(q.title)}</b><span class="sp"></span><em>${done?'🏆':pc+'%'}</em></span><span class="bar"><i style="width:${pc}%"></i></span><small>${progText(q)}${forecast(q)?' · '+forecast(q):''}</small></span></button>`}).join('')||`<div class="empty">В этой категории пока нет целей</div>`}
+  <div style="height:40px"></div>`;
 }
+
 function questSheet(id){const q=qById(id);if(!q)return;const p=qProgress(q),t=qTarget(q),pct=qPct(q);
   sheet(`<div class="row" style="flex-wrap:nowrap;gap:12px">${thumb(q).replace('class="thumb"','class="thumb" style="width:84px;height:84px"')}<div style="flex:1"><h2>${esc(q.title)}</h2><p class="mut sm" style="font-weight:700">${STATS[q.stat][0]} ${STATS[q.stat][1]} · финал: ${esc(q.final||'')}</p></div></div>
    <div style="display:flex;justify-content:space-between;margin:18px 0 6px;font-weight:800"><span>${q.type==='check'?`${Math.min(p,t)} из ${t} этапов`:q.type==='best'?`Рекорд: ${fmt(p)} из ${fmt(t)} ${q.unit}`:`${fmt(p)} из ${fmt(t)} ${q.unit}`}</span><span>${Math.round(pct*100)}%</span></div>
@@ -603,22 +811,32 @@ document.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.form&
 
 /* ---------- героиня ---------- */
 function vHero(){
-  const xp=xpTotal(),L=levelOf(xp),T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));
-  return `<div class="top"><h2>Мой профиль ♡</h2><button class="act" data-act="editHero" title="Изменить имя">⚙</button></div>
-  <div class="card photo-card" style="text-align:center;padding:24px 16px;background:linear-gradient(140deg,var(--acc2),var(--acc))">
-   <div class="script" style="font-size:46px;line-height:1">${esc(S.hero.name)}</div><div style="font-weight:800;opacity:.9;margin-top:6px">👑 ${esc(T.at(-1)||levelTitle(L.l))} ♡</div>
-   <div class="row" style="justify-content:center;margin-top:16px;flex-wrap:nowrap"><span class="star" style="font-size:38px">⭐</span><div style="text-align:left"><div class="sm" style="font-weight:700;opacity:.85">Уровень</div><b style="font-size:30px;font-weight:900;line-height:1">${L.l}</b></div></div>
-   <div class="bar" style="margin:14px auto 6px;max-width:260px;background:#ffffff40"><i style="width:${L.cur/L.need*100}%;background:#fff"></i></div><div class="sm" style="font-weight:800;opacity:.9">${L.cur} / ${L.need} опыта</div></div>
-  <div class="card"><h3 style="margin-bottom:6px">Характеристики</h3>${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1;height:6px"><i style="width:${v/max*100}%"></i></div><b style="width:36px;text-align:right">${v}</b></div>`}).join('')}</div>
-  <div class="card"><h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}</div>
-  <div class="card"><h3 style="margin-bottom:12px">Цвет приложения</h3><div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-color="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div></div>
-  <div class="card"><h3>🔔 Напоминания</h3><p class="mut sm" style="margin:8px 0 12px">Добавь в календарь телефона: утром он напомнит про аффирмацию и шаг к цели, вечером — про чтение и минутку визуализации. Каждый день до конца 2027.</p>
-   <div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><span style="flex:1;font-weight:800">☀️ Утро</span><input type="time" id="remM" class="field" style="width:auto" value="${(S.remind||{}).m||'09:00'}"></div>
-   <div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><span style="flex:1;font-weight:800">🌙 Вечер</span><input type="time" id="remE" class="field" style="width:auto" value="${(S.remind||{}).e||'21:30'}"></div>
-   <button class="btn sm" data-act="ics">📅 Добавить в календарь</button><p class="mut" style="font-size:11.5px;margin-top:8px">Если в Telegram файл не открылся — открой сайт в Safari или Chrome и нажми ещё раз.</p></div>
-  <div class="card"><h3>Данные</h3><p class="mut sm" style="margin:8px 0 12px">Все записи хранятся только на этом устройстве. Сохраняй копию, чтобы не потерять.</p>
-   <div class="row"><button class="btn sm" data-act="export">⬇ Экспорт</button><button class="btn ghost sm" data-act="import">⬆ Импорт</button><button class="btn ghost sm" data-act="reset">Начать заново</button></div></div>`;
+  const xp=xpTotal(),L=levelOf(xp),th=THEMES.find(t=>t[0]===S.color)||THEMES[0];
+  const R=(act,ic,t,right)=>`<button data-act="${act}">${ico(ic)}<span>${t}</span>${right||`<span class="chev">${ico('chev')}</span>`}</button>`;
+  return `<div class="phead"><h1 class="ttl">Профиль</h1></div>
+  <div style="text-align:center">${avaHTML('ava pava',`<button class="edit" data-act="ava" aria-label="Сменить фото">${ico('edit')}</button>`)}
+   <h2 style="font-size:32px">${esc(S.hero.name)}</h2><p class="mut" style="margin-top:4px">Мой путь к жизни мечты ✨</p>
+   <p class="mut sm" style="margin-top:8px">Уровень ${L.l} · ${esc(levelTitle(L.l))}</p></div>
+  <div class="plist">
+   ${R('editHero','user','Мои данные')}
+   ${R('pTheme','palette','Оформление',`<span class="mut sm">${th[1]}</span><span class="sw"></span>`)}
+   ${R('remind','bell','Напоминания')}
+   ${R('pBackup','cloud','Резервное копирование')}
+   ${R('pStats','star','Характеристики и титулы')}
+   ${R('pAbout','info','О приложении')}
+  </div>`;
 }
+function sheetTheme(){sheet(`<h2>Оформление</h2><p class="mut sm" style="margin:6px 0 14px">Выбери оттенок приложения</p><div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-color="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div><button class="btn wide" style="margin-top:16px" data-act="closeSheet">Готово</button>`)}
+function sheetRemind(){sheet(`<h2>Напоминания</h2><p class="mut sm" style="margin:8px 0 14px">Добавь в календарь телефона: утром он напомнит про аффирмацию и шаг к цели, вечером — про чтение и минутку визуализации. Каждый день до конца 2027.</p>
+   <div class="row" style="flex-wrap:nowrap;margin-bottom:8px"><span style="flex:1">${ico('sun')} Утро</span><input type="time" id="remM" class="field" style="width:auto" value="${(S.remind||{}).m||'09:00'}"></div>
+   <div class="row" style="flex-wrap:nowrap;margin-bottom:14px"><span style="flex:1">${ico('moon')} Вечер</span><input type="time" id="remE" class="field" style="width:auto" value="${(S.remind||{}).e||'21:30'}"></div>
+   <button class="btn wide" data-act="ics">Добавить в календарь</button><p class="mut" style="font-size:11.5px;margin-top:10px">Если в Telegram файл не открылся — открой сайт в Safari или Chrome и нажми ещё раз.</p>`)}
+function sheetBackup(){sheet(`<h2>Резервное копирование</h2><p class="mut sm" style="margin:8px 0 14px">Все записи хранятся только на этом устройстве. Сохраняй копию в файл, чтобы не потерять — и чтобы перенести на другой телефон.</p>
+   <button class="btn wide" data-act="export">Сохранить копию</button><button class="btn ghost wide" style="margin-top:10px" data-act="import">Загрузить из файла</button>`)}
+function sheetStats(){const T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));sheet(`<h2>Характеристики</h2><div style="margin:10px 0 16px">${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1"><i style="width:${v/max*100}%"></i></div><b style="width:40px;text-align:right">${v}</b></div>`}).join('')}</div>
+   <h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}`)}
+function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия). Данные хранятся только в твоём браузере.</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
+
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
 
 /* ---------- карта желаний ---------- */
@@ -709,7 +927,9 @@ const daysTo=k=>Math.round((fromKey(k)-fromKey(today()))/864e5);
 const longDate=k=>{const d=fromKey(k);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
 function wishLabel(i){if(i.caption)return i.caption;if(i.src&&i.src.startsWith('s:')){const p=STOCKS.find(x=>x.id===i.src.slice(2));return p?p.l:'Мечта'}return 'Моя мечта'}
 function letterStatus(){const L=S.letter;if(!L)return 'Напиши себе сейчас — прочитаешь в конце 2027';if(L.opened)return 'Письмо открыто — перечитай ♡';const n=daysTo(L.open);return n>0?`Запечатано · откроется через ${n} ${plural(n,'день','дня','дней')}`:'Пора открыть письмо! ✨'}
-function vLetter(){const L=S.letter,back=`<button class="back" data-bmode="themes">‹ Карта желаний</button>`;
+function vLetter(){const L=S.letter,back=tab==='letter'?'':`<button class="back" data-bmode="themes">‹ Карта желаний</button>`;
+  if(!L&&!letterWrite)return `<div class="phead"><h1 class="ttl">Письмо себе</h1></div><div class="envhero" style="background-image:url(${UI(UI_SEAL)})"></div>
+   <div style="text-align:center"><div class="serif" style="font-style:italic;font-size:32px">Послание в будущее</div><p class="mut" style="margin:10px auto 22px;max-width:290px;line-height:1.5">Напиши себе письмо, которое откроется 31 декабря 2027 года</p><button class="btn" style="min-width:240px" data-act="writeletter">Написать письмо</button></div>`;
   if(!L)return `${back}<div class="top" style="margin:6px 0 12px"><h2>Письмо себе ✉️</h2><p class="sub" style="font-size:17px">Напиши сейчас —<br>прочитаешь в конце 2027 ♡</p></div>
    <div class="tips" style="margin-bottom:12px"><b>О чём написать:</b><br>· какая ты сейчас и что чувствуешь в конце 2026<br>· какой ты видишь себя через год: вес, дом, работа, любовь<br>· чего хочешь от 2027 и почему это важно<br>· что пожелаешь себе, если будет трудно<br>· чем ты уже гордишься</div>
    <div class="paper"><div class="script" style="font-size:24px;margin-bottom:2px">Дорогая я из декабря 2027,</div><textarea id="letterText" placeholder="Пишу тебе ${longDate(today())}…"></textarea><div class="script" style="font-size:22px;text-align:right">С любовью, ${esc(S.hero.name)} ♡</div></div>
@@ -757,7 +977,7 @@ function aiUse(){if(!aiPending)return;const k=uid(),src='u:'+k;idbPut(k,aiPendin
 const hiRes=src=>src&&src.startsWith('s:')?`https://images.unsplash.com/photo-${src.slice(2)}?w=1200&q=80&auto=format&fit=crop`:null;
 function setVisImg(el,src){el.style.filter='';el.style.backgroundImage=`url(${srcOf(src)})`;const h=hiRes(src);if(!h)return;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${h})`;el.style.filter='saturate(.86) contrast(.92) brightness(1.04) sepia(.06)'};im.src=h}
 function visCardHTML(){const ph=S.board.items.find(i=>i.kind==='photo');if(!ph)return '';const done=dget(today()).rit.vXp;
-  return `<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px;background-image:linear-gradient(100deg,#1d0f3ae6 35%,#1d0f3a33),url(${srcOf(ph.src)})" data-act="vis"><span class="moon">🔮</span><span style="flex:1"><h3>Минутка визуализации</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${done?'✓ Сегодня сделано ♡':'1 минута с картой желаний · +10 опыта'}</span></span><span class="playb">▶</span></button>`}
+  return `<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px;background-image:linear-gradient(100deg,#1d0f3ae6 35%,#1d0f3a33),url(${srcOf(ph.src)})" data-act="vis"><span style="color:var(--acc2)">${ico('eye')}</span><span style="flex:1"><h3>Минутка визуализации</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${done?'✓ Сегодня сделано ♡':'1 минута с картой желаний · +10 опыта'}</span></span><span class="playb">▶</span></button>`}
 function visualize(){const ph=S.board.items.filter(i=>i.kind==='photo');if(!ph.length)return toast('Сначала добавь мечты на карту ♡');
   const own=S.board.items.filter(i=>i.kind==='note'||i.kind==='aff').map(i=>i.text),txt=own.length?own:['Мои мечты сбываются легко','Я достойна всего самого лучшего','Я благодарю за всё, что уже есть'];
   const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
@@ -783,7 +1003,7 @@ function vThemes(){const n=S.board.items.filter(i=>i.kind==='photo').length;
     return `<button class="wtile ${c?'has':''}" style="background-image:url(${cover?cover.s:''})" data-topen="${id}">${c?`<em>♥ ${c}</em>`:''}<span><b>${nm}</b><small>${s}</small></span></button>`}).join('')}</div>
   ${n?'':`<div style="margin-top:14px">${mine}</div>`}
   <div class="card"><h3 style="margin-bottom:4px">✍️ Аффирмации на карту</h3><p class="mut sm" style="margin-bottom:10px">Напиши, какой будет твоя жизнь в конце 2027 — как будто это уже случилось</p>${affHelperHTML()}</div>
-  <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 40%,color-mix(in srgb,var(--acc) 40%,transparent)),url(${srcOf('s:1586380951230-e6703d9f6833')})" data-bmode="letter"><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>`}
+  <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,#251c2bf2 38%,#251c2b33),url(${srcOf('s:1586380951230-e6703d9f6833')})" data-bmode="letter"><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>`}
 function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf(t[0]),groups=[...new Set(ph.map(p=>p.g).filter(Boolean))],list=bgroup==='Все'?ph:ph.filter(p=>p.g===bgroup),c=ph.filter(p=>onBoard(p.src)).length;
   return `<button class="back" data-bmode="themes">‹ Все темы</button><div class="top" style="margin:6px 0 12px"><h2>${t[1]}</h2><p class="mut sm" style="font-weight:700;margin-top:4px">${t[2]} · отметь ♡ то, что хочешь</p></div>
   ${groups.length?`<div class="ptabs">${['Все',...groups].map(g=>`<button class="pill ${bgroup===g?'on':''}" data-bgroup="${g}">${g}</button>`).join('')}</div>`:''}
@@ -1000,30 +1220,36 @@ function checkMedals(){let got=false;for(const [id,e,t,,ok] of MEDALS){if(!S.med
   if(got){try{localStorage.setItem(LS,JSON.stringify(S))}catch(x){}setTimeout(nextMedal,700)}}
 function nextMedal(){if($('.overlay'))return setTimeout(nextMedal,800);const m=medalQ.shift();if(m)celebrate(m[0],'Новая медаль!',m[1],nextMedal)}
 function vResults(){
-  const start=new Date(2026,11,1),end=new Date(2027,11,31),t=today();let cells='',d=new Date(start);
-  for(let i=0;i<(d.getDay()+6)%7;i++)cells+='<i style="visibility:hidden"></i>';
-  while(d<=end){const k=key(d),x=dget(k),n=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0);cells+=`<i class="${n?'l'+Math.min(4,n):''} ${k===t?'t':''}" title="${d.getDate()} ${MON[d.getMonth()]}: ${n}"></i>`;d=addDays(d,1)}
-  const all=Object.values(S.log),steps=all.reduce((a,x)=>a+Object.keys(x.steps).length,0),yoga=S.quests.find(q=>q.tpl==='yoga'),happy=Object.keys(S.log).filter(activeDay).length;
-  const bg=STOCKS.find(p=>p.c==='bg');
-  return `<div class="card photo-card" style="text-align:center;padding:22px 16px 26px;${bg?`background-image:linear-gradient(180deg,rgba(46,24,84,.35),rgba(70,36,120,.8)),url(${bg.s})`:'background:linear-gradient(140deg,var(--acc2),var(--acc))'}"><h2>🏆 Итоги</h2><div class="script" style="font-size:52px;margin-top:10px;line-height:1">Твой 2027</div><p style="font-size:19px;font-weight:700;margin-top:4px">в цифрах ♡</p></div>
-  <div class="tiles"><div class="tile"><div class="e">👟</div><b>${steps}</b><small>шагов<br>к цели</small></div><div class="tile"><div class="e">📖</div><b>${Math.floor(pagesTotal()/250)}</b><small>книг<br>(${fmt(pagesTotal())} стр.)</small></div>
-   <div class="tile"><div class="e">🪷</div><b>${yoga?qProgress(yoga):bestStreak()}</b><small>${yoga?'дней<br>йоги':'лучшая<br>серия'}</small></div><div class="tile"><div class="e">💗</div><b>${happy}</b><small>счастливых<br>дней</small></div></div>
-  <div class="card"><div class="row" style="margin-bottom:10px"><h3>Карта года</h3><span class="sp"></span><span class="mut sm" style="font-weight:800">365 дней твоих побед</span></div><div class="heat">${cells}</div><p class="mut" style="font-size:11px;margin-top:6px;font-weight:700">Декабрь 2026 — разминка ✦</p></div>
-  ${(()=>{const dn=S.board.items.filter(i=>i.kind==='photo'&&i.done);return `<div class="card"><div class="row" style="margin-bottom:10px"><h3>🌠 Сбылось</h3><span class="sp"></span><span class="mut sm" style="font-weight:800">${dn.length} ${plural(dn.length,'мечта','мечты','мечт')}</span></div>${dn.length?`<div class="dgal">${dn.map(i=>`<div style="background-image:url(${srcOf(i.src)})"><span>${esc(wishLabel(i))}</span></div>`).join('')}</div>`:`<p class="mut sm">Когда мечта сбудется, открой карту, нажми на фото → «★ Сбылось». На коллаже появится штамп, а здесь — твоя галерея чудес ✨</p>`}</div>`})()}
-  <div class="card"><div class="row" style="margin-bottom:12px"><h3>Медали</h3><span class="sp"></span><span class="mut sm" style="font-weight:800">${Object.keys(S.medals).length} из ${MEDALS.length}</span></div>
-   <div class="medals">${MEDALS.map(([id,e,n,c])=>`<div class="medal ${S.medals[id]?'':'off'}"><div class="e">${e}</div><b>${n}</b><small>${c}</small></div>`).join('')}</div></div>
-  <button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,color-mix(in srgb,var(--acc) 92%,#1d0f3a) 40%,color-mix(in srgb,var(--acc) 40%,transparent)),url(${srcOf('s:1586380951230-e6703d9f6833')})" data-letter><span class="moon">💌</span><span style="flex:1"><h3>Письмо себе в 2027</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${letterStatus()}</span></span><span class="playb">›</span></button>
-  <button class="btn lime wide" data-act="share">Поделиться итогами ♡</button>`;
+  const start=new Date(2026,11,1),end=new Date(2027,11,31),t=today();
+  const ph=`<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><h1 class="ttl">Итоги</h1></div>
+  <div class="chipsrow">${[['prog','Прогресс'],['ach','Достижения'],['ser','Серии']].map(([k,n])=>`<button class="pill ${rtab===k?'on':''}" data-rtab="${k}">${n}</button>`).join('')}</div>`;
+  if(rtab==='ach'){const dn=S.board.items.filter(i=>i.kind==='photo'&&i.done);
+    return ph+`<div class="card"><div class="row" style="margin-bottom:10px"><h3>🌠 Сбылось</h3><span class="sp"></span><span class="mut sm">${dn.length} ${plural(dn.length,'мечта','мечты','мечт')}</span></div>${dn.length?`<div class="dgal">${dn.map(i=>`<div style="background-image:url(${srcOf(i.src)})"><span>${esc(wishLabel(i))}</span></div>`).join('')}</div>`:`<p class="mut sm">Когда мечта сбудется, открой карту, нажми на фото → «★ Сбылось». На коллаже появится штамп, а здесь — твоя галерея чудес ✨</p>`}</div>
+    <div class="card"><div class="row" style="margin-bottom:12px"><h3>Медали</h3><span class="sp"></span><span class="mut sm">${Object.keys(S.medals).length} из ${MEDALS.length}</span></div><div class="medals">${MEDALS.map(([id,e,n,c])=>`<div class="medal ${S.medals[id]?'':'off'}"><div class="e">${e}</div><b>${n}</b><small>${c}</small></div>`).join('')}</div></div>`}
+  if(rtab==='ser'){let cells='',d=new Date(start);for(let i=0;i<(d.getDay()+6)%7;i++)cells+='<i style="visibility:hidden"></i>';
+    while(d<=end){const k=key(d),x=dget(k),n=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0)+(x.rit.vXp?1:0);cells+=`<i class="${n?'l'+Math.min(4,n):''} ${k===t?'t':''}" title="${d.getDate()} ${MON[d.getMonth()]}: ${n}"></i>`;d=addDays(d,1)}
+    const happy=Object.keys(S.log).filter(activeDay).length;
+    return ph+`<div class="stats3"><div class="statt">${ico('flame')}<b>${streak()}</b><small>дней подряд<br>сейчас</small></div><div class="statt">${ico('trophy')}<b>${bestStreak()}</b><small>лучшая<br>серия</small></div><div class="statt">${ico('heart')}<b>${happy}</b><small>счастливых<br>дней</small></div></div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><h3>Карта года</h3><span class="sp"></span><span class="mut sm">365 дней твоих побед</span></div><div class="heat">${cells}</div><p class="mut" style="font-size:11px;margin-top:6px">Декабрь 2026 — разминка ✦</p></div>`}
+  const qs=S.quests,pct=qs.length?Math.round(qs.reduce((a,q)=>a+qPct(q),0)/qs.length*100):0,C=2*Math.PI*96;
+  const months=[];for(let m=0;m<13;m++){const y=m===0?2026:2027,mm=m===0?11:m-1;let n=0;for(const k in S.log){const[yy,mo]=k.split('-').map(Number);if(yy===y&&mo-1===mm){const x=S.log[k];n+=Object.keys(x.steps).length+(x.rit.mXp?1:0)+(x.rit.nXp?1:0)+(x.rit.vXp?1:0)}}months.push([m===0?'Д':'ЯФМАМИИАСОНД'[mm],n])}
+  const mx=Math.max(1,...months.map(x=>x[1]));
+  return ph+`<div class="ring"><svg viewBox="0 0 220 220"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc2)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient></defs><circle cx="110" cy="110" r="96" fill="none" stroke="#ffffff14" stroke-width="10"/><circle cx="110" cy="110" r="96" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" ${pct?'':'opacity="0"'} style="filter:drop-shadow(0 0 8px var(--acc))"/></svg><div class="in"><b>${pct}%</b><small>общий прогресс<br>к целям</small></div></div>
+  <div class="stats3"><div class="statt">${ico('flame')}<b>${streak()}</b><small>дней<br>подряд</small></div><div class="statt">${ico('target')}<b>${qs.filter(q=>!qDone(q)).length}</b><small>целей<br>в работе</small></div><div class="statt">${ico('trophy')}<b>${Object.keys(S.medals).length}</b><small>достиже-<br>ний</small></div></div>
+  <div class="card"><h3>Динамика по месяцам</h3><div class="mbars">${months.map(([l,n])=>`<div><i style="height:${Math.max(3,n/mx*100)}%"></i><small>${l}</small></div>`).join('')}</div></div>
+  <div class="tiles"><div class="tile"><div class="e">👟</div><b>${Object.values(S.log).reduce((a,x)=>a+Object.keys(x.steps).length,0)}</b><small>шагов<br>к цели</small></div><div class="tile"><div class="e">📖</div><b>${Math.floor(pagesTotal()/250)}</b><small>книг<br>(${fmt(pagesTotal())} стр.)</small></div></div>
+  <button class="btn wide" data-act="share">Поделиться итогами</button>`;
 }
+
 async function shareResults(){
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),cs=getComputedStyle(document.body);
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,cs.getPropertyValue('--sky1').trim());gr.addColorStop(1,cs.getPropertyValue('--sky2').trim());g.fillStyle=gr;g.fillRect(0,0,W,H);
-  try{await document.fonts.load('80px "Marck Script"')}catch(e){}
+  try{await document.fonts.load('500 80px "Cormorant Garamond"')}catch(e){}
   g.fillStyle='#f2c14e';g.font='60px sans-serif';[[120,160],[930,240],[180,1500],[900,1700],[540,90]].forEach(([x,y])=>g.fillText('✦',x,y));
-  const ink=cs.getPropertyValue('--ink').trim();g.fillStyle=ink;g.textAlign='center';g.font='150px "Marck Script", cursive';g.fillText('Мой 2027',W/2,330);g.font='800 52px Nunito, sans-serif';g.fillText('в цифрах ♡',W/2,420);
+  const ink=cs.getPropertyValue('--ink').trim();g.fillStyle=ink;g.textAlign='center';g.font='500 170px "Cormorant Garamond", serif';g.fillText('Мой 2027',W/2,330);g.font='800 52px Nunito, sans-serif';g.fillText('в цифрах ♡',W/2,420);
   const url='';g.font='300px sans-serif';g.fillStyle='#f2c14e';g.fillText('★',W/2,860);g.fillStyle=ink;
   const all=Object.values(S.log),vals=[['👟',all.reduce((a,x)=>a+Object.keys(x.steps).length,0),'шагов к цели'],['📖',Math.floor(pagesTotal()/250),'книг'],['🏆',S.quests.filter(qDone).length,'квестов'],['💗',Object.keys(S.log).filter(activeDay).length,'счастливых дней']];
-  vals.forEach(([e,v,l],i)=>{const x=110+(i%2)*450,y=1080+Math.floor(i/2)*330;g.fillStyle='rgba(255,255,255,.85)';rr(g,x,y,410,290,40);g.fill();g.fillStyle=ink;g.font='80px sans-serif';g.fillText(e,x+205,y+100);g.font='900 84px Nunito, sans-serif';g.fillText(String(v),x+205,y+200);g.font='700 36px Nunito, sans-serif';g.fillText(l,x+205,y+255)});
+  vals.forEach(([e,v,l],i)=>{const x=110+(i%2)*450,y=1080+Math.floor(i/2)*330;g.fillStyle='rgba(255,255,255,.1)';rr(g,x,y,410,290,40);g.fill();g.fillStyle=ink;g.font='80px sans-serif';g.fillText(e,x+205,y+100);g.font='900 84px Nunito, sans-serif';g.fillText(String(v),x+205,y+200);g.font='700 36px Nunito, sans-serif';g.fillText(l,x+205,y+255)});
   g.font='800 40px Nunito, sans-serif';g.fillText(`${S.hero.name} · уровень ${levelOf(xpTotal()).l}`,W/2,1820);
   cv.toBlob(b=>showWallpaper(b,'moy-2027.png'),'image/png');URL.revokeObjectURL(url);
 }
@@ -1042,21 +1268,26 @@ document.addEventListener('click',e=>{
   if(d.obq){const i=ob.quests.indexOf(d.obq);if(i<0){if(ob.quests.length>=5)return toast('Не больше 5 квестов — так их реально пройти');ob.quests.push(d.obq)}else ob.quests.splice(i,1);const y=scrollY;render();scrollTo(0,y);return}
   if(d.obnext){if(ob.step===0)ob.name=$('#obName').value;if(d.skip)ob.picked=[];ob.step=+d.obnext;render();scrollTo(0,0);return}
   if(d.obfinish)return finishOnboard();
+  if(d.obgo){ob.go=1;return render()}
   if(d.do){const q=qById(d.do);return doStep(d.do,!!(dget(today()).lightMode&&q&&q.light),b)}
   if(d.obtheme){ob.name=($('#obName')||{}).value??ob.name;S.color=d.obtheme;return render()}
   if(d.light)return doStep(d.light,true,b);
   if(d.undo){delete day(today()).steps[d.undo];save();toast('Отменено');return render()}
   if(d.ritual)return readingRitual();
+  if(d.qf){qfilter=d.qf;return render()}
+  if(d.rtab){rtab=d.rtab;return render()}
+  if(d.mrall){const r=day(today()).rit,v=!(r.water&&r.move&&r.intent);r.water=r.move=r.intent=v;if(v&&!r.mXp){r.mXp=15;xpFly(15,b)}else if(!v)r.mXp=0;save();return render()}
   if(d.mr){const r=day(today()).rit;if(d.mr==='intent'&&!r.intent){const t=prompt('Твоё намерение на сегодня одной фразой:','Я спокойна и всё успеваю');if(t===null)return;r.intentText=t}r[d.mr]=!r[d.mr];
     const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b)}else if(!all)r.mXp=0;save();return render()}
   if(d.openq)return questSheet(d.openq);
   if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
   if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');S.quests.push(newQuest(TPL.find(t=>t.id===d.addtpl)));closeSheet();save();render();return toast('Цель добавлена ♡')}
   if(d.hlook||d.hcolor){if(d.hlook)S.hero.look=+d.hlook;if(d.hcolor)S.hero.color=d.hcolor;S.hero.name=$('#heName').value.trim()||S.hero.name;save();editHeroSheet();render();return}
-  if(d.color){S.color=d.color;save();return render()}
+  if(d.color){S.color=d.color;save();render();if($('.sheet'))sheetTheme();return}
   if(d.addaff){const t=prompt('Поправь под себя — цифры, город, сумму:',d.addaff);if(t)addAff(t);return}
-  if(d.letter!==undefined){tab='board';location.hash='board';bmode='letter';render();scrollTo(0,0);return}
+  if(d.letter!==undefined){tab='letter';location.hash='letter';render();scrollTo(0,0);return}
   if(d.topen){btheme=d.topen;bgroup='Все';bmode='theme';render();scrollTo(0,0);return}
+  if(d.bmode==='letter'){tab='letter';location.hash='letter';render();scrollTo(0,0);return}
   if(d.bmode){bmode=d.bmode;sel=null;if(bmode==='edit'&&(S.board.dirty||!S.board.laid)){autoLayout();S.board.dirty=false;S.board.laid=true;save()}render();scrollTo(0,0);return}
   if(d.bgroup){bgroup=d.bgroup;return render()}
   if(d.wish){const src=d.wish;if(onBoard(src))S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src===src));else{const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false})}
@@ -1090,6 +1321,13 @@ document.addEventListener('click',e=>{
   if(a==='lightday'){const dd=day(today());dd.lightMode=!dd.lightMode;save();return render()}
   if(a==='addq')return addQuestSheet();
   if(a==='editHero')return editHeroSheet();
+  if(a==='pTheme')return sheetTheme();
+  if(a==='remind')return sheetRemind();
+  if(a==='pBackup')return sheetBackup();
+  if(a==='pStats')return sheetStats();
+  if(a==='pAbout')return sheetAbout();
+  if(a==='ava'){uploadAva=true;return $('#upPhoto').click()}
+  if(a==='writeletter'){letterWrite=true;render();return scrollTo(0,0)}
   if(a==='closeSheet'){const n=$('#heName');if(n&&n.value.trim())S.hero.name=n.value.trim();save();closeSheet();return render()}
   if(a==='auto'){autoLayout();S.board.laid=true;S.board.dirty=false;sel=null;save();return render()}
   if(a==='cover'){uploadCover=d.q;return $('#upPhoto').click()}
@@ -1139,11 +1377,12 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 });
 $('#upPhoto').addEventListener('change',async e=>{
   for(const f of e.target.files){const d=await resizeImage(f);if(!d)continue;const k=uid();idbPut(k,d);
+    if(uploadAva){S.hero.ava='u:'+k;continue}
     if(uploadCover){const q=qById(uploadCover);if(q)q.cover='u:'+k;continue}
     if(uploadReplace){const it=S.board.items.find(i=>i.id===uploadReplace);if(it)it.src='u:'+k;continue}
     if(uploadCat){S.userCats=S.userCats||{};S.userCats[k]=uploadCat;const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src:'u:'+k,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false});S.board.dirty=true}
     else{ptab='mine';addPhoto('u:'+k)}}
-  const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;uploadReplace=null;save();render();if(wasCover)questSheet(wasCover)});
+  const wasCover=uploadCover;e.target.value='';uploadCat=null;uploadCover=null;uploadAva=false;uploadReplace=null;save();render();if(wasCover)questSheet(wasCover)});
 $('#upJson').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.v)throw 0;if(confirm('Заменить текущие данные данными из файла?')){if(d.userPhotos)Object.entries(d.userPhotos).forEach(([k,v])=>idbPut(k,v));delete d.userPhotos;S=Object.assign(blank(),d);save();render();toast('Данные загружены')}}catch(x){toast('Это не файл копии')}e.target.value=''});
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&&S.hero){tab=t;render()}});
 
