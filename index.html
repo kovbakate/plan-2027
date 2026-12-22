@@ -1113,10 +1113,8 @@ function vHero(){
    ${R('pMusic','sparkle','Музыка для визуализации',`<span class="mut sm">${trackName(musicKind())}</span><span class="chev">${ico('chev')}</span>`)}
    ${R('pBackup','cloud','Резервное копирование')}
    ${R('pStats','star','Характеристики и титулы')}
-   ${R('feedback','mail','Написать автору · ошибка или идея')}
    ${R('pAbout','info','О приложении')}
-  </div>
-  <p class="fbk"><button data-act="feedback">Оставить отзыв или сообщить об ошибке</button></p>`;
+  </div>`;
 }
 function sheetTheme(){sheet(`<h2>Оформление</h2><p class="mut sm" style="margin:6px 0 14px">Выбери оттенок приложения</p><div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-color="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div><button class="btn wide" style="margin-top:16px" data-act="closeSheet">Готово</button>`)}
 function sheetRemind(){sheet(`<h2>Напоминания</h2><p class="mut sm" style="margin:8px 0 14px">Добавь в календарь телефона: утром он напомнит про аффирмацию и шаг к цели, вечером — про чтение и минутку визуализации. Каждый день до конца 2027.</p>
@@ -1142,7 +1140,7 @@ function sendFeedback(){const te=$('#fbText'),ce=$('#fbContact'),t=te?te.value.t
   const tg=TG(),u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;let did=localStorage.getItem('plan2027-did');if(!did){did='w'+uid()+uid();localStorage.setItem('plan2027-did',did)}
   const p={event:'feedback',type:fbType,text:t.slice(0,2000),contact:c.slice(0,120),id:u?'tg'+u.id:did,name:u?[u.first_name,u.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u&&u.username||'',source:u?'telegram':'web',initData:tg&&tg.initData||'',page:tab,ua:navigator.userAgent.slice(0,180)};
   fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true}).catch(()=>{});closeSheet();haptic('success');toast('Открываю Telegram — нажми «Отправить» ♡')}
-function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="feedback">💌 Написать автору</button><button class="btn ghost wide" style="margin-top:10px" data-act="reset">Начать заново</button>`)}
+function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
 
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
 
