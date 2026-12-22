@@ -591,6 +591,20 @@ input,textarea,select{color-scheme:dark}
 .qadd{margin:12px 0 4px;padding:12px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff1c}
 .qadd .field{flex:1;min-width:0}
 .thumb.tbig{width:84px;height:84px;border-radius:18px}
+.brand.home{position:relative}
+.brand.home>*:not(.hdeco):not(.tw){position:relative;z-index:1}
+.hdeco{position:absolute;right:-16px;top:-34px;width:62%;height:300px;background:url(img/lavender.jpg) left center/cover no-repeat;transform:scaleX(-1);-webkit-mask-image:radial-gradient(ellipse 70% 65% at 38% 50%,#000 30%,transparent 74%);mask-image:radial-gradient(ellipse 70% 65% at 38% 50%,#000 30%,transparent 74%);opacity:.78;pointer-events:none;z-index:0;animation:fadein 1.6s ease-out both}
+.tw{position:absolute;z-index:1;color:#f6e2ff;font-size:15px;text-shadow:0 0 8px #d6a9ff,0 0 16px #b48fd8;animation:twk 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes twk{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.brand.home .t1{animation:rise 1s ease-out both}
+.brand.home .year{background:linear-gradient(100deg,#f3e6fb 0%,#d6b4f0 28%,#ffffff 42%,#e4c9f7 50%,#a983cf 72%,#d8b8f0 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;animation:yshim 7s ease-in-out infinite,yglow 3.5s ease-in-out infinite alternate,rise 1.2s .15s ease-out both}
+@keyframes yshim{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes yglow{from{filter:drop-shadow(0 4px 14px #0006) drop-shadow(0 0 6px #d6b4f022)}to{filter:drop-shadow(0 4px 14px #0006) drop-shadow(0 0 22px #d6b4f088)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fadein{from{opacity:0}}
+.brand.home .tags{animation:rise 1s .35s ease-out both}
+.brand.home .cdown{animation:rise 1s .5s ease-out both;box-shadow:0 0 18px #b48fd833}
+@media (prefers-reduced-motion:reduce){.brand.home *,.tw{animation:none!important}}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -940,7 +954,7 @@ function avaHTML(cls='ava',extra=''){const a=S.hero&&S.hero.ava?srcOf(S.hero.ava
 function vHome(){const d=dget(today()),act=S.quests.filter(dueToday),done=act.filter(q=>d.steps[q.id]).length,xp=xpTotal(),L=levelOf(xp),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
   const T=(t,ic,a,b,badge)=>`<button data-tab="${t}">${badge?`<em>${badge}</em>`:''}${ico(ic)}<b>${a}</b><small>${b}</small></button>`;
   return `<div class="hhead"><button data-act="ava" aria-label="Фото профиля">${avaHTML()}</button><div><small>${greet()},</small><b>${esc(S.hero.name)} ✨</b></div><span class="sp"></span><button class="icb" data-act="remind" aria-label="Напоминания">${ico('bell')}</button></div>
-  <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div><div class="cdown">${ico('clock')} ${yearCountdown()}</div></div>
+  <div class="brand home"><i class="hdeco" aria-hidden="true"></i><span class="tw" style="right:26%;top:8%">✦</span><span class="tw" style="right:8%;top:34%;animation-delay:1.3s">✧</span><span class="tw" style="right:40%;top:46%;animation-delay:2.4s;font-size:10px">✦</span><span class="tw" style="right:16%;top:66%;animation-delay:.7s;font-size:12px">✧</span><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div><div class="cdown">${ico('clock')} ${yearCountdown()}</div></div>
   <div class="hgrid6">${T('today','lotus','Сегодня','Мои действия',act.length?`${done}/${Math.min(3,act.length)}`:'')}${T('quests','target','Цели','Мои результаты')}${T('board','image','Карта','желаний')}${T('letter','mail','Письмо себе','В будущее')}${T('results','chart','Итоги','Мой рост')}${T('hero','user','Профиль','Настройки')}</div>
   ${marHomeHTML()}
   ${gratHomeHTML()}
