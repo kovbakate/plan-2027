@@ -574,6 +574,7 @@ input,textarea,select{color-scheme:dark}
 <input type="file" id="upPhoto" accept="image/*" multiple hidden>
 <input type="file" id="upJson" accept=".json" hidden>
 <input type="file" id="upAudio" accept="audio/*" hidden>
+<script src="config.js"></script>
 <script src="photos.js"></script>
 <script>
 window.addEventListener('error',e=>{const a=document.getElementById('app');if(a&&a.querySelector('.boot'))a.innerHTML=`<div class="boot"><div class="t1">Ой, не загрузилось</div><p>Закрой другие вкладки с приложением и обнови страницу.<br><small style="opacity:.6">${String(e.message||'').slice(0,120)}</small></p><button class="btn" style="margin-top:16px" onclick="location.reload()">Обновить</button></div>`});
@@ -792,11 +793,17 @@ function vOnboard(){
    <div class="script" style="font-size:44px;color:var(--acc);margin-top:8px">${esc(ob.name||'Всё')}, всё готово!</div><p class="mut" style="margin:8px 0 22px">Маленькие шаги — к большой мечте. Первый шаг ждёт на экране «Сегодня».</p>
    <button class="btn wide" data-obfinish="1">✦ Начать мой 2027</button></div>`;
 }
+/* ---- учёт входов для админки (только если задан trackUrl) ---- */
+function track(event){try{const url=(window.APP_CONFIG||{}).trackUrl;if(!url)return;
+  let did=localStorage.getItem('plan2027-did');if(!did){did='w'+uid()+uid();localStorage.setItem('plan2027-did',did)}
+  const tg=TG(),u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+  const p={event,id:u?'tg'+u.id:did,name:u?[u.first_name,u.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u&&u.username||'',source:u?'telegram':'web',initData:tg&&tg.initData||'',level:S.hero?levelOf(xpTotal()).l:'',goals:S.quests.length,streak:S.hero?streak():''};
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true}).catch(()=>{})}catch(e){}}
 function finishOnboard(){
   S.hero={name:ob.name.trim()||'Красотка',created:today()};
   S.quests=[...ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id))),...(ob.custom||[])];
   if(ob.picked.length){S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout();S.board.laid=true}
-  tab='home';location.hash='home';save();render();confetti();
+  tab='home';location.hash='home';save();render();confetti();track('signup');
 }
 function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
 
@@ -944,7 +951,7 @@ function sheetBackup(){sheet(`<h2>Резервное копирование</h2>
    <button class="btn wide" data-act="export">Сохранить копию</button><button class="btn ghost wide" style="margin-top:10px" data-act="import">Загрузить из файла</button>`)}
 function sheetStats(){const T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));sheet(`<h2>Характеристики</h2><div style="margin:10px 0 16px">${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1"><i style="width:${v/max*100}%"></i></div><b style="width:40px;text-align:right">${v}</b></div>`}).join('')}</div>
    <h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}`)}
-function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия). Данные хранятся только в твоём браузере.</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
+function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
 
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
 
@@ -1558,6 +1565,7 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&
   if(STOCKS.length)S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src.startsWith('s:')&&!STOCKS.some(p=>p.id===i.src.slice(2))));
   const tg=TG();if(tg){try{tg.ready();tg.expand();if(!S.hero&&tg.initDataUnsafe&&tg.initDataUnsafe.user)ob.name=tg.initDataUnsafe.user.first_name||''}catch(e){}}
   render();
+  if(!sessionStorage.getItem('plan2027-seen')){sessionStorage.setItem('plan2027-seen','1');setTimeout(()=>track('open'),1500)}
 })();
 </script>
 </body>
