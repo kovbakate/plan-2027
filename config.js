@@ -3,6 +3,6 @@
    trackUrl — запасной вариант: веб-приложение Google Apps Script.
    Пока оба пустые, приложение никуда ничего не отправляет. */
 window.APP_CONFIG = {
-  apiUrl: '',
+  apiUrl: 'https://plan2027-katekovba.mia0.amvera.tech',
   trackUrl: ''
 };
