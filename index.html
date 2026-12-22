@@ -950,7 +950,7 @@ function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class
 
 /* ---------- карта желаний ---------- */
 const boardH=()=>RATIOS[S.board.ratio]||16/9;
-const WTHEMES=[['travel','Путешествия','Страны и места мечты'],['home','Дом и квартира','Ключи, интерьер, дом'],['car','Машина','Авто мечты'],['wedding','Свадьба','Кольцо и предложение'],['family','Дети и семья','Малыш, мама, семья'],['love','Любовь','Нежность и отношения'],['money','Деньги','Достаток и украшения'],['health','Здоровье и спорт','Тело и энергия'],['beauty','Красота','Уход, спа, цветы'],['joy','Радость','Кофе, друзья, котики'],['growth','Развитие','Учёба и карьера']];
+const WTHEMES=[['travel','Путешествия','Страны и места мечты'],['home','Дом и квартира','Ключи, интерьер, дом'],['car','Машина','Авто мечты'],['wedding','Свадьба','Кольцо и предложение'],['family','Дети и семья','Малыш, мама, семья'],['love','Любовь','Нежность и отношения'],['money','Деньги','Достаток и украшения'],['health','Здоровье и спорт','Тело и энергия'],['beauty','Красота','Уход, спа, цветы'],['joy','Радость','Кофе, друзья, котики'],['growth','Карьера и блог','Сцена, блог, бизнес']];
 let bmode='themes',btheme='travel',bgroup='Все',uploadCat=null,uploadCover=null,uploadReplace=null;
 function photosOf(cat){const uc=S.userCats||{};return [...Object.keys(USER).filter(k=>uc[k]===cat).map(k=>({src:'u:'+k,s:USER[k],l:'Моё фото'})),...STOCKS.filter(p=>p.c===cat).map(p=>({src:'s:'+p.id,s:p.s,l:p.l,g:p.g}))]}
 const onBoard=src=>S.board.items.some(i=>i.kind==='photo'&&i.src===src);
@@ -1090,8 +1090,8 @@ function aiUse(){if(!aiPending)return;const k=uid(),src='u:'+k;idbPut(k,aiPendin
     const n=S.board.items.length;S.board.items.push({id:uid(),kind:'photo',src,x:30+(n*13)%40,y:25+(n*17)%50,w:34,h:44,r:0,z:maxZ()+1,caption:'',done:false});S.board.dirty=true}
   aiPending=null;save();render();toast('Картинка на карте ✨')}
 /* чёткие фото для визуализации */
-const hiRes=src=>src&&src.startsWith('s:')?`https://images.unsplash.com/photo-${src.slice(2)}?w=1200&q=80&auto=format&fit=crop`:null;
-function setVisImg(el,src){el.style.filter='';el.style.backgroundImage=`url(${srcOf(src)})`;const h=hiRes(src);if(!h)return;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${h})`;el.style.filter='saturate(.86) contrast(.92) brightness(1.04) sepia(.06)'};im.src=h}
+const hiRes=src=>src&&src.startsWith('s:my-')?`img/wish/${src.slice(2)}.jpg`:src&&src.startsWith('s:')?`https://images.unsplash.com/photo-${src.slice(2)}?w=1200&q=80&auto=format&fit=crop`:null;
+function setVisImg(el,src){el.style.filter='';el.style.backgroundImage=`url(${srcOf(src)})`;const h=hiRes(src);if(!h)return;const im=new Image();im.onload=()=>{el.style.backgroundImage=`url(${h})`;el.style.filter=h.includes('unsplash')?'saturate(.86) contrast(.92) brightness(1.04) sepia(.06)':''};im.src=h}
 function visCardHTML(){const ph=S.board.items.find(i=>i.kind==='photo');if(!ph)return '';const done=dget(today()).rit.vXp;
   return `<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px;background-image:linear-gradient(100deg,#1d0f3ae6 35%,#1d0f3a33),url(${srcOf(ph.src)})" data-act="vis"><span style="color:var(--acc2)">${ico('eye')}</span><span style="flex:1"><h3>Минутка визуализации</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${done?'✓ Сегодня сделано ♡':'1 минута с картой желаний · +10 опыта'}</span></span><span class="playb">▶</span></button>`}
 /* ---- спокойная музыка для визуализации (генерируется в браузере) ---- */
@@ -1159,7 +1159,7 @@ function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf
   ${groups.length?`<div class="ptabs">${['Все',...groups].map(g=>`<button class="pill ${bgroup===g?'on':''}" data-bgroup="${g}">${g}</button>`).join('')}</div>`:''}
   <div class="pgrid">${list.map(p=>`<button class="${onBoard(p.src)?'on':''}" style="background-image:url(${p.s})" data-wish="${p.src}"><i>${onBoard(p.src)?'♥':'♡'}</i><span>${esc(p.l)}</span></button>`).join('')}<button class="add" data-act="uploadTheme">＋ Своё фото</button><button class="add" data-act="aiTheme">✨ Нарисовать<br>с ИИ</button></div>
   <div class="card" style="margin-top:14px"><h3 style="margin-bottom:8px">✍️ Аффирмация к теме</h3>${affHelperHTML(t[0])}</div>
-  <div style="position:sticky;bottom:96px;margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-bmode="themes">‹ Темы</button><button class="btn lime" style="flex:1" data-bmode="themes">Готово · выбрано ${c}</button></div>`}
+  <div style="position:sticky;bottom:calc(112px + env(safe-area-inset-bottom));margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-bmode="themes">‹ Темы</button><button class="btn lime" style="flex:1" data-bmode="themes">Готово · выбрано ${c}</button></div>`}
 function vBoardEdit(){
   const B=S.board,items=[...B.items].sort((a,b)=>a.z-b.z),it=B.items.find(i=>i.id===sel);
   return `<div class="row" style="margin-bottom:10px"><button class="back" data-bmode="themes">‹ Темы</button><span class="sp"></span><h2>Мой коллаж</h2><span class="sp"></span><span style="width:64px"></span></div>
