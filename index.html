@@ -964,7 +964,8 @@ function vHome(){const d=dget(today()),act=S.quests.filter(dueToday),done=act.fi
   ${gratHomeHTML()}
   <div class="card" style="display:flex;align-items:center;gap:14px"><span style="color:var(--acc2)">${ico('star')}</span><div style="flex:1"><div class="row" style="flex-wrap:nowrap"><b style="font-weight:500">Уровень ${L.l}</b><span class="sp"></span><span class="mut sm">${fmt(xp)} опыта</span></div><div class="bar" style="margin-top:8px"><i style="width:${L.cur/L.need*100}%"></i></div></div></div>
   <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
-  ${visCardHTML()}`}
+  ${visCardHTML()}
+  <p class="fbk" style="margin-top:14px"><button data-act="feedback">Нашла ошибку или есть идея? Напиши автору ♡</button></p>`}
 function weekStrip(){const t=new Date(),dow=(t.getDay()+6)%7,mon=addDays(t,-dow),N=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   return `<div class="week">${N.map((n,i)=>{const dd=addDays(mon,i),k=key(dd);return `<div class="${k===today()?'on':''} ${activeDay(k)?'act':''}"><small>${n}</small><b>${dd.getDate()}</b></div>`}).join('')}</div>`}
 function greet(){const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'}
@@ -1112,6 +1113,7 @@ function vHero(){
    ${R('pMusic','sparkle','Музыка для визуализации',`<span class="mut sm">${trackName(musicKind())}</span><span class="chev">${ico('chev')}</span>`)}
    ${R('pBackup','cloud','Резервное копирование')}
    ${R('pStats','star','Характеристики и титулы')}
+   ${R('feedback','mail','Написать автору · ошибка или идея')}
    ${R('pAbout','info','О приложении')}
   </div>
   <p class="fbk"><button data-act="feedback">Оставить отзыв или сообщить об ошибке</button></p>`;
