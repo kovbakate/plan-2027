@@ -232,11 +232,11 @@ body .mini{border-color:var(--line)}
 .it.nt.cd{filter:drop-shadow(0 .2em .4em #0003)}
 .it.nt.cd .pp{clip-path:none!important;background:#fffffff2;border-radius:.6em;font-family:var(--font);font-weight:800;font-size:.72em;padding:.9em 1em;color:#3b2f2a}
 .vis{position:fixed;inset:0;z-index:90;background:#120a1c;overflow:hidden;color:#fff}
-.vis .vimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s}
-.vis .vimg.on{opacity:1;animation:kb 7s linear forwards}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.vis .vimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease}
+.vis .vimg.on{opacity:1}
+
 .vis .vshade{position:absolute;inset:0;background:linear-gradient(180deg,#0007,transparent 30%,transparent 50%,#000b)}
-.vis .vtxt{position:absolute;left:24px;right:24px;bottom:calc(110px + env(safe-area-inset-bottom));text-align:center;font-size:34px;line-height:1.15;text-shadow:0 2px 16px #000a;opacity:0;transform:translateY(10px);transition:.9s}
+.vis .vtxt{position:absolute;left:24px;right:24px;bottom:calc(110px + env(safe-area-inset-bottom));text-align:center;font-size:34px;line-height:1.15;text-shadow:0 2px 16px #000a;opacity:0;transition:.9s}
 .vis .vtxt.on{opacity:1;transform:none}
 .vis .vbar{position:absolute;left:20px;right:20px;top:calc(18px + env(safe-area-inset-top));height:4px;border-radius:4px;background:#ffffff40}
 .vis .vbar i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
