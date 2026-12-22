@@ -607,6 +607,8 @@ input,textarea,select{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){.brand.home *,.tw{animation:none!important}}
 .fbk{text-align:center;margin:4px 0 10px}
 .fbk button{font-size:12px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.delbtn{display:block;width:100%;margin-top:12px;padding:12px;border-radius:999px;border:1px solid #f2a9c455;background:#f2a9c414;color:#f6c3d6;font-weight:500}
+.gmore{font-style:normal;font-size:20px;line-height:1;padding:0 4px 6px 10px;color:var(--mut)}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -977,7 +979,7 @@ function vToday(){
   const act=S.quests.filter(dueToday),free=S.quests.filter(q=>!qDone(q)&&!q.ritual&&(q.freq==='free'||(q.freq==='week'&&!dueToday(q)))),list=showAll?act:act.slice(0,3),aff=AFFIRM[now.getDate()%AFFIRM.length],r=d.rit,mo=r.water&&r.move&&r.intent,sk=streak();
   const row=(on,attr,title,sub,extra='',right='')=>`<div class="arow ${on?'done':''}"><button class="sq ${on?'on':''}" ${attr}>${on?ico('check'):''}</button><div class="t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra}</div>${right}</div>`;
   const qrow=q=>{const st=d.steps[q.id],base=q.type==='check'?q.stages[Math.min(qProgress(q),q.stages.length-1)]:q.step,label=light&&q.light&&!st?q.light:base;
-    return row(!!st,st?`data-undo="${q.id}" aria-label="Отменить"`:`data-do="${q.id}" aria-label="Отметить"`,esc(label),st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title),!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:'')};
+    return row(!!st,st?`data-undo="${q.id}" aria-label="Отменить"`:`data-do="${q.id}" aria-label="Отметить"`,`<span data-openqx="${q.id}">${esc(label)}</span>`,st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title),!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:'')};
   return `<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><div><h1 class="ttl">Сегодня</h1><div class="mut" style="margin-top:4px">${now.getDate()} ${MON[now.getMonth()]}</div></div><span class="sp"></span>${sk?`<span class="pill" style="margin-top:8px">${ico('flame')} ${sk}</span>`:''}</div>
   ${weekStrip()}
   ${dueLetter()?`<button class="ritual photo-card" style="width:100%;text-align:left;background-image:linear-gradient(100deg,#251c2bf2 38%,#251c2b33),url(img/letter-envelope.jpg)" data-letter="${dueLetter().id}"><span style="color:var(--acc2)">${ico('mail')}</span><span style="flex:1"><h3>Письмо от тебя ждёт!</h3><span class="sm mut">Написано ${longDate(dueLetter().written)}</span></span><span class="playb">${ico('chev')}</span></button>`:''}
@@ -1042,7 +1044,7 @@ const QF=[['all','Все'],['health','Здоровье',['str','harm']],['grow',
 function vQuests(){const f=QF.find(x=>x[0]===qfilter)||QF[0],list=S.quests.filter(q=>!f[2]||f[2].includes(q.stat));
   return `<div class="phead"><h1 class="ttl">Цели 2027</h1></div>
   <div class="chipsrow">${QF.map(([k,n])=>`<button class="pill ${qfilter===k?'on':''}" data-qf="${k}">${n}</button>`).join('')}</div>
-  ${list.map(q=>{const done=qDone(q),pc=Math.round(qPct(q)*100),im=imgOf(q);return `<button class="gcard ${done?'done':''}" data-openq="${q.id}"><span class="gph" style="${im?`background-image:url(${im})`:''}">${im?'':q.icon}</span><span class="gt"><span class="row" style="flex-wrap:nowrap;gap:8px"><b>${esc(q.title)}</b><span class="sp"></span><em>${done?'🏆':pc+'%'}</em></span><span class="bar"><i style="width:${pc}%"></i></span><small>${progText(q)}${forecast(q)?' · '+forecast(q):''}</small></span></button>`}).join('')||`<div class="empty">В этой категории пока нет целей</div>`}
+  ${list.map(q=>{const done=qDone(q),pc=Math.round(qPct(q)*100),im=imgOf(q);return `<button class="gcard ${done?'done':''}" data-openq="${q.id}"><span class="gph" style="${im?`background-image:url(${im})`:''}">${im?'':q.icon}</span><span class="gt"><span class="row" style="flex-wrap:nowrap;gap:8px"><b>${esc(q.title)}</b><span class="sp"></span><em>${done?'🏆':pc+'%'}</em><i class="gmore" data-gmore="${q.id}" aria-label="Настроить или удалить">⋯</i></span><span class="bar"><i style="width:${pc}%"></i></span><small>${progText(q)}${forecast(q)?' · '+forecast(q):''}</small></span></button>`}).join('')||`<div class="empty">В этой категории пока нет целей</div>`}
   <div style="height:40px"></div>`;
 }
 
@@ -1074,7 +1076,8 @@ function questSheet(id){const q=qById(id);if(!q)return;const p=qProgress(q),t=qT
    ${q.type==='check'?q.stages.map((s,i)=>`<div class="stage ${i<p?'d':''}">${i<p?'✓':'○'} ${esc(s)}</div>`).join(''):`<p class="sm" style="font-weight:700">${FREQ[q.freq||'day']}: ${esc(q.step)}</p>`}
    ${(q.type==='sum'||q.type==='count')&&!qDone(q)?`<div class="qadd"><span class="mut sm">${q.unit==='₽'?'Отложила сегодня':'Добавить сегодня'}</span><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input class="field" id="qaddAmt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount||1}"><span class="mut" style="white-space:nowrap">${esc(q.unit||'')}</span><button class="btn sm" data-qadd="${q.id}">＋ Добавить</button></div></div>`:''}
    <p class="mut sm" style="font-weight:700;margin-top:8px">${qDone(q)?'🏆 Квест пройден! +500 опыта':forecast(q)?'В таком темпе '+forecast(q):'Начато '+fromKey(q.started).toLocaleDateString('ru',{day:'numeric',month:'long'})}</p>
-   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-qedit="${q.id}">✎ Настроить</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button><span class="sp"></span><button class="pill" data-delq="${q.id}">Удалить</button></div>`)}
+   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-qedit="${q.id}">✎ Настроить</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button></div>
+   <button class="delbtn" data-delq="${q.id}">🗑 Удалить цель</button>`)}
 function addQuestSheet(only){const used=S.quests.map(q=>q.tpl);
   sheet(`<h2>Новая цель ♡</h2><p class="mut sm" style="margin-bottom:14px">Придумай свою или возьми готовую</p>
    <form id="customQ" class="card" style="display:grid;gap:8px;margin-bottom:16px">
@@ -1122,18 +1125,21 @@ function sheetBackup(){sheet(`<h2>Резервное копирование</h2>
    <button class="btn wide" data-act="export">Сохранить копию</button><button class="btn ghost wide" style="margin-top:10px" data-act="import">Загрузить из файла</button>`)}
 function sheetStats(){const T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));sheet(`<h2>Характеристики</h2><div style="margin:10px 0 16px">${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1"><i style="width:${v/max*100}%"></i></div><b style="width:40px;text-align:right">${v}</b></div>`}).join('')}</div>
    <h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}`)}
-let fbType='idea';
+let fbType='idea';const FB_TG='katerinaturzina';
 function feedbackSheet(){sheet(`<h2>Напиши автору ♡</h2><p class="mut sm" style="margin:6px 0 12px">Идея, отзыв или что-то не работает — я прочитаю каждое сообщение</p>
   <div class="row" style="margin-bottom:10px">${[['idea','💡 Идея'],['bug','🐞 Ошибка'],['love','💜 Отзыв']].map(([k,n])=>`<button class="pill ${fbType===k?'on':''}" data-fbtype="${k}">${n}</button>`).join('')}</div>
   <textarea class="field" id="fbText" rows="5" maxlength="2000" placeholder="Расскажи, что хочешь…"></textarea>
   <input class="field" id="fbContact" style="margin-top:10px" maxlength="120" placeholder="Как с тобой связаться (необязательно): @ник или почта">
-  <button class="btn wide" style="margin-top:12px" data-act="fbsend">Отправить</button>
-  <p class="mut" style="font-size:11px;margin-top:10px;line-height:1.4">Вместе с сообщением отправятся твоё имя, ник в Telegram и модель телефона — чтобы было проще разобраться с ошибкой.</p>`)}
+  <button class="btn wide" style="margin-top:12px" data-act="fbsend">Отправить в Telegram</button>
+  <p class="mut" style="font-size:11px;margin-top:10px;line-height:1.4">Откроется чат с автором (@${FB_TG}) с твоим сообщением — останется нажать «Отправить».</p>`)}
 function sendFeedback(){const te=$('#fbText'),ce=$('#fbContact'),t=te?te.value.trim():'',c=ce?ce.value.trim():'';if(t.length<3)return toast('Напиши хотя бы пару слов ♡');
-  const url=(window.APP_CONFIG||{}).trackUrl;if(!url){closeSheet();return toast('Спасибо! Отправка сообщений скоро заработает ♡')}
+  const url=(window.APP_CONFIG||{}).trackUrl,TT={idea:'💡 Идея',bug:'🐞 Ошибка',love:'💜 Отзыв'};
+  const msg=`${TT[fbType]||'💬'} · Мой план на 2027\n\n${t}${c?`\n\nКонтакт: ${c}`:''}\n— ${(S.hero&&S.hero.name)||''}`,link='https://t.me/'+FB_TG+'?text='+encodeURIComponent(msg.slice(0,1500));
+  const tgw=TG();try{if(tgw&&tgw.openTelegramLink&&tgw.initData)tgw.openTelegramLink(link);else window.open(link,'_blank')}catch(x){location.href=link}
+  if(!url){closeSheet();haptic('success');return toast('Открываю Telegram — нажми «Отправить» ♡')}
   const tg=TG(),u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;let did=localStorage.getItem('plan2027-did');if(!did){did='w'+uid()+uid();localStorage.setItem('plan2027-did',did)}
   const p={event:'feedback',type:fbType,text:t.slice(0,2000),contact:c.slice(0,120),id:u?'tg'+u.id:did,name:u?[u.first_name,u.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u&&u.username||'',source:u?'telegram':'web',initData:tg&&tg.initData||'',page:tab,ua:navigator.userAgent.slice(0,180)};
-  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true}).then(()=>{closeSheet();haptic('success');toast('Сообщение отправлено — спасибо ♡')}).catch(()=>toast('Не получилось отправить, проверь интернет'))}
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true}).catch(()=>{});closeSheet();haptic('success');toast('Открываю Telegram — нажми «Отправить» ♡')}
 function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="feedback">💌 Написать автору</button><button class="btn ghost wide" style="margin-top:10px" data-act="reset">Начать заново</button>`)}
 
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
@@ -1318,12 +1324,14 @@ function musicSheet(){const cur=musicKind();sheet(`<h2>Музыка для ви�
   <div class="plist" style="margin:0 0 12px">${TRACKS.map(([k,n,d])=>`<button data-music="${k}"><i class="sq ${cur===k?'on':''}" style="border-radius:50%">${cur===k?ico('check'):''}</i><span><b style="font-weight:500;display:block">${n}${k==='mine'&&S.musicName?` · <span class="mut sm">${esc(S.musicName)}</span>`:''}</b><small class="mut">${d}</small></span>${k==='off'?'':`<span class="rplay" data-mprev="${k}" aria-label="Послушать">${MUS&&MUS.kind===k?'■':ico('play')}</span>`}</button>`).join('')}</div>
   <button class="btn ghost wide" data-act="pickaudio">🎵 Выбрать музыку с телефона</button>
   <p class="mut" style="font-size:11.5px;margin-top:10px;line-height:1.4">Подойдёт любой файл mp3 или m4a из памяти телефона. Музыка из Яндекс Музыки, ВК или Spotify сюда не добавляется — у них своя защита. На iPhone проверь, что звук не выключен.<br><br>Музыка «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), лицензия Creative Commons: By Attribution 4.0.</p>`)}
+const AFF_KEYS={travel:/путеш|море|стран|лечу|отпуск|мир |мир$|итал|париж|пляж|чемодан|поездк|круиз|гор/,home:/дом|квартир|ключ|интерьер/,car:/машин|авто|за рул|вожу/,wedding:/свадьб|замуж|невест|предложен|кольц/,family:/мам|малыш|дет|семь|беремен/,love:/люб|мужчин|отношен|вдвоём|любим/,money:/деньг|доход|₽|руб|подушк|богат|позволить|копил|зарабат/,health:/вес|кг|тело|спорт|энерг|стройн|здоров|трениров|бег|йог/,beauty:/красив|уход|сия|кож|ухожен/,joy:/радост|счаст|кофе|подруг|улыб/,growth:/англ|работ|карьер|блог|бизнес|диплом|учёб|сцен|выступ|подписч|охват/};
 function visualize(){const ph=S.board.items.filter(i=>i.kind==='photo');if(!ph.length)return toast('Сначала добавь мечты на карту ♡');
-  const own=S.board.items.filter(i=>i.kind==='note'||i.kind==='aff').map(i=>i.text),txt=own.length?own:['Мои мечты сбываются легко','Я достойна всего самого лучшего','Я благодарю за всё, что уже есть'];
+  const own=S.board.items.filter(i=>i.kind==='note'||i.kind==='aff').map(i=>i.text),used={};
+  const textFor=src=>{const c=catOfSrc(src)||'',re=AFF_KEYS[c],mine=re?own.filter(t=>re.test(t.toLowerCase())):[],pool=[...new Set([...mine,...(AFF_T[c]||['Мои мечты сбываются легко','Я достойна всего самого лучшего','Я благодарю за всё, что уже есть'])])];const n=used[c]=(used[c]||0)+1;return pool[(n-1)%pool.length]};
   const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><button class="vm" aria-label="Звук">${(musicKind())==='off'?'♪ выкл':'♪ '+trackName(musicKind())}</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
   const T=60000,t0=Date.now(),imgs=o.querySelectorAll('.vimg'),tx=o.querySelector('.vtxt'),bar=o.querySelector('.vbar i');let i=0,raf;
   ph.forEach(p=>{const h=hiRes(p.src);if(h){const im=new Image();im.src=h}});
-  const show=()=>{const k=i,el=imgs[k%2];setVisImg(el,ph[k%ph.length].src);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');imgs[(k+1)%2].classList.remove('on');tx.classList.remove('on');setTimeout(()=>{tx.textContent=txt[k%txt.length];tx.classList.add('on')},500);i++};
+  const show=()=>{const k=i,el=imgs[k%2];setVisImg(el,ph[k%ph.length].src);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');imgs[(k+1)%2].classList.remove('on');tx.classList.remove('on');const cap=textFor(ph[k%ph.length].src);setTimeout(()=>{tx.textContent=cap;tx.classList.add('on')},500);i++};
   show();const iv=setInterval(show,6000);startMusic(musicKind());
   const vm=o.querySelector('.vm');vm.onclick=()=>{if(MUS){stopMusic(1);vm.textContent='♪ выкл'}else{const k=musicKind()==='off'?'calm':musicKind();startMusic(k);vm.textContent='♪ '+trackName(k)}};
   const stop=()=>{clearInterval(iv);cancelAnimationFrame(raf);stopMusic(2.5);o.remove()};
@@ -1607,7 +1615,7 @@ function sheet(html){closeSheet(1);const sh=document.createElement('div');sh.cla
 function closeSheet(keep){if(!keep&&$('.sheet')&&MUS&&!$('.vis'))stopMusic(1);$$('.sheet,.shade').forEach(e=>e.remove())}
 
 /* ============ события ============ */
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const oq=e.target.closest('[data-openqx]');if(oq){questSheet(oq.dataset.openqx);return}const gm=e.target.closest('[data-gmore]');if(gm){e.stopPropagation();const q=qById(gm.dataset.gmore);if(q)sheet(`<h2>${esc(q.title)}</h2><button class="btn ghost wide" style="margin-top:14px" data-qedit="${q.id}">✎ Настроить цель</button><button class="delbtn" data-delq="${q.id}">🗑 Удалить цель</button>`);return}
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.tab){tab=d.tab;if(tab==='letter')lmode='land';location.hash=tab;sel=null;closeSheet();render();scrollTo(0,0);return}
   if(d.oblook){ob.name=($('#obName')||{}).value??ob.name;ob.look=+d.oblook;return render()}
@@ -1630,7 +1638,7 @@ document.addEventListener('click',e=>{
   if(d.mr){const r=day(today()).rit;if(d.mr==='intent'&&!r.intent){const t=prompt('Твоё намерение на сегодня одной фразой:','Я спокойна и всё успеваю');if(t===null)return;r.intentText=t}r[d.mr]=!r[d.mr];
     haptic('light');const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b);sparkle(b)}else if(!all)r.mXp=0;save();return render()}
   if(d.openq)return questSheet(d.openq);
-  if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
+  if(d.delq){const q=qById(d.delq);if(q&&confirm(`Удалить цель «${q.title}» вместе с прогрессом?`)){S.quests=S.quests.filter(x=>x.id!==d.delq);closeSheet();save();render();toast('Цель удалена')}return}
   if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');const nq=newQuest(TPL.find(t=>t.id===d.addtpl));S.quests.push(nq);closeSheet();save();render();if(nq.type==='sum')return editQuestSheet(nq.id);return toast('Цель добавлена ♡')}
   if(d.qedit)return editQuestSheet(d.qedit);
   if(d.fbtype){fbType=d.fbtype;document.querySelectorAll('.sheet [data-fbtype]').forEach(x=>x.classList.toggle('on',x.dataset.fbtype===fbType));return}
