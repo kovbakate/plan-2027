@@ -556,6 +556,31 @@ input,textarea,select{color-scheme:dark}
 .boot{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .boot .t1{font-family:var(--serif);font-style:italic;font-size:34px;color:#efe4f4}
 .boot p{color:var(--mut);margin-top:18px;font-size:14px}
+.spk{position:fixed;z-index:96;pointer-events:none;color:#f6e2ff;text-shadow:0 0 8px #d6a9ff,0 0 14px #b48fd8;transform:translate(-50%,-50%);animation:spk .9s ease-out forwards}
+@keyframes spk{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4) rotate(40deg);opacity:0}}
+.cdown{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:99px;background:#ffffff10;border:1px solid #ffffff22;font-size:12.5px;color:#eadff0}
+.cdown .ic{width:15px;height:15px}
+.glass2{background:linear-gradient(160deg,#ffffff17,#ffffff06);border:1px solid #ffffff22;box-shadow:inset 0 1px 0 #ffffff1a,0 14px 34px #00000045;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.garden{display:block;width:100%;border-radius:24px;padding:14px 14px 10px;margin-bottom:12px;text-align:left;color:var(--ink)}
+.garden .gtop{display:flex;align-items:flex-start;gap:8px}
+.garden b{font-weight:500;font-size:16px;display:block}
+.garden small{color:var(--mut);font-size:12px}
+.garden em{font-style:normal;font-size:11.5px;padding:4px 10px;border-radius:99px;background:#e2c38a26;color:#f3dcae;white-space:nowrap}
+.gsvg{display:block;width:100%;height:auto;margin:4px 0 2px}
+.gsvg .new{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleY(0);opacity:0}}
+.ghint{display:block;text-align:center;color:var(--acc2)!important}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;border-radius:22px;padding:14px 16px;margin-bottom:12px;color:var(--ink)}
+.mcard b{display:block;font-weight:500;font-size:15px;line-height:1.3}
+.mcard small{display:block;color:var(--mut);font-size:12px;margin-bottom:3px}
+.marhero{border-radius:26px;padding:120px 18px 18px;margin:8px 0 14px;background-size:cover;background-position:center;border:1px solid #ffffff22;box-shadow:0 18px 40px #0006}
+.wowboard{display:flex;justify-content:center}
+.wowboard .pv{position:relative;isolation:isolate;width:min(260px,70vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px #ffffff30,0 20px 50px #0008,0 0 60px #b48fd855}
+.wowboard .it{pointer-events:none}
+.diary{padding:12px 0;border-bottom:1px solid #ffffff14}
+.diary:last-child{border-bottom:0}
+.diary small{color:var(--acc2);font-size:12px}
+.diary p{font-family:var(--script);font-size:19px;margin-top:4px;color:#f2e8f6}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -699,12 +724,12 @@ function qProgress(q){let v=0;for(const k in S.log){const st=S.log[k].steps[q.id
 const qPct=q=>Math.min(1,qProgress(q)/qTarget(q));
 const qStages=q=>Math.min(4,Math.floor(qPct(q)*4+1e-9));
 const qDone=q=>qPct(q)>=1;
-function xpTotal(){let x=0;for(const k in S.log){const d=S.log[k];for(const id in d.steps)x+=d.steps[id].xp||0;x+=(d.rit.mXp||0)+(d.rit.nXp||0)+(d.rit.vXp||0)}
+function xpTotal(){let x=0;for(const k in S.log){const d=S.log[k];for(const id in d.steps)x+=d.steps[id].xp||0;x+=(d.rit.mXp||0)+(d.rit.nXp||0)+(d.rit.vXp||0)+(d.rit.marXp||0)+(d.rit.gXp||0)}
   for(const q of S.quests){x+=qStages(q)*100;if(qDone(q))x+=500}return x+S.board.items.filter(i=>i.done).length*200}
 function levelOf(xp){let l=1,need=100;while(xp>=need){xp-=need;l++;need=100+(l-1)*25}return{l,cur:xp,need}}
 function statXp(stat){let x=0;for(const q of S.quests){if(q.stat!==stat)continue;for(const k in S.log){const st=S.log[k].steps[q.id];if(st)x+=st.xp||0}x+=qStages(q)*100}
   for(const k in S.log){if(stat==='harm')x+=S.log[k].rit.mXp||0;if(stat==='wis')x+=S.log[k].rit.nXp||0}if(stat==='soul')x+=S.board.items.filter(i=>i.done).length*100+Object.values(S.log).reduce((a,d)=>a+(d.rit.vXp||0),0);return x}
-const activeDay=k=>{const d=dget(k);return Object.keys(d.steps).length>0||!!d.rit.mXp||!!d.rit.nXp||!!d.rit.vXp};
+const activeDay=k=>{const d=dget(k);return Object.keys(d.steps).length>0||!!d.rit.mXp||!!d.rit.nXp||!!d.rit.vXp||!!d.rit.marXp||!!d.rit.gXp};
 function streak(){let d=new Date();if(!activeDay(key(d)))d=addDays(d,-1);let n=0;while(activeDay(key(d))){n++;d=addDays(d,-1)}return n}
 function bestStreak(){const ks=Object.keys(S.log).filter(activeDay).sort();let b=0,r=0,p=null;for(const k of ks){r=p&&key(addDays(fromKey(p),1))===k?r+1:1;b=Math.max(b,r);p=k}return b}
 function mood(){if(activeDay(today()))return'happy';if(activeDay(key(addDays(new Date(),-1))))return'calm';return Object.keys(S.log).length?'miss':'calm'}
@@ -763,14 +788,97 @@ function render(){
   document.body.dataset.c=S.color;
   const fab=$('#fab');if(fab)fab.remove();
   if(!S.hero){$('#tabs').style.display='none';$('#app').innerHTML=vOnboard();return}
-  $('#tabs').style.display='';const act=tab==='hero'?'home':tab;
+  $('#tabs').style.display='';const act=tab==='hero'||tab==='mar'?'home':tab;
   $('#tabs').innerHTML=TABS.map(([id,t,ic])=>`<button class="${act===id?'on':''}" data-tab="${id}" aria-label="${t.replace('<br>',' ')}">${ico(ic)}<span>${t}</span></button>`).join('');
-  $('#app').innerHTML=({home:vHome,today:vToday,quests:vQuests,hero:vHero,board:vBoard,letter:vLetter,results:vResults}[tab]||vHome)();
+  $('#app').innerHTML=({mar:vMar,home:vHome,today:vToday,quests:vQuests,hero:vHero,board:vBoard,letter:vLetter,results:vResults}[tab]||vHome)();
   if(tab==='quests'){const f=document.createElement('button');f.id='fab';f.className='fab';f.dataset.act='addq';f.setAttribute('aria-label','Добавить цель');f.innerHTML=ico('plus');document.body.append(f)}
   if(tab==='board')bindBoard();
 }
 
 /* ---------- онбординг ---------- */
+/* ---------- приятные мелочи ---------- */
+function haptic(kind){try{const h=TG()&&Telegram.WebApp.HapticFeedback;if(h){kind==='success'?h.notificationOccurred('success'):h.impactOccurred(kind||'light');return}}catch(e){}try{if(navigator.vibrate)navigator.vibrate(kind==='success'?[12,40,18]:12)}catch(e){}}
+function sparkle(el){if(!el||!el.getBoundingClientRect)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;for(let i=0;i<12;i++){const s=document.createElement('i');s.className='spk';s.textContent=i%3?'✦':'✧';const a=i/12*Math.PI*2+Math.random()*.4,d=30+Math.random()*30;s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');s.style.fontSize=(10+Math.random()*8)+'px';document.body.append(s);setTimeout(()=>s.remove(),950)}}
+function yearCountdown(){const now=new Date(),y27=new Date(2027,0,1),end=new Date(2028,0,1);
+  if(now<y27){const n=Math.ceil((y27-now)/864e5);return `До 2027 года ${n} ${plural(n,'день','дня','дней')} ✨`}
+  if(now<end){const n=Math.ceil((end-now)/864e5);return `До конца 2027 ${plural(n,'остался','осталось','осталось')} ${n} ${plural(n,'день','дня','дней')}`}
+  return 'Твой 2027 позади — посмотри итоги ♡'}
+
+/* ---------- лавандовый сад ---------- */
+const gardenCount=()=>Object.keys(S.log).filter(activeDay).length;
+function gardenStage(n){return n>=60?['Лавандовое поле',null]:n>=21?['Цветущий сад',60]:n>=7?['Букет',21]:n>=1?['Росток',7]:['Семечко',1]}
+let GSLOTS=null;
+function gslots(){if(GSLOTS)return GSLOTS;const r=seedRnd('lavender-garden'),a=[];for(let i=0;i<60;i++){const depth=r();a.push({x:16+r()*288,y:142-depth*24,h:(78+r()*42)*(1-depth*.28),lean:(r()-.5)*18,d:depth})}return GSLOTS=a}
+function sprigSVG(p,cls,ghost){const {x,y,h,lean}=p,tx=x+lean,ty=y-h;let g=`<g class="${cls||''}"${ghost?' opacity=".22"':''}><path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${(x+lean*.25).toFixed(1)} ${(y-h*.55).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${ghost?'#cbb8dc':'#8fa37a'}" stroke-width="1.5" fill="none" ${ghost?'stroke-dasharray="3 3"':''}/>`;
+  g+=`<ellipse cx="${(x+lean*.08).toFixed(1)}" cy="${(y-h*.18).toFixed(1)}" rx="1.4" ry="6" transform="rotate(${-30} ${(x+lean*.08).toFixed(1)} ${(y-h*.18).toFixed(1)})" fill="${ghost?'none':'#7f9670'}"/>`;
+  if(!ghost)for(let k=0;k<8;k++){const t=.56+k*.06,bx=x+(lean*.25)*2*t*(1-t)+lean*t*t,by=y-h*(2*t*(1-t)*.55+t*t)+0,sd=k%2?1:-1,rx=k===7?2.6:3.6;g+=`<ellipse cx="${(bx+sd*1.6).toFixed(1)}" cy="${by.toFixed(1)}" rx="${rx}" ry="${(rx*1.45).toFixed(1)}" transform="rotate(${sd*24} ${(bx+sd*1.6).toFixed(1)} ${by.toFixed(1)})" fill="url(#glav)"/>`}
+  return g+'</g>'}
+function gardenSVG(n,todayDone,grow){const S2=gslots(),shown=Math.min(n,60),items=[];
+  for(let i=0;i<shown;i++)items.push([S2[i],i===shown-1&&grow?'new':'',false]);
+  if(!todayDone&&shown<60)items.push([S2[shown],'',true]);
+  items.sort((a,b)=>b[0].d-a[0].d);
+  return `<svg class="gsvg" viewBox="0 14 320 140" aria-hidden="true"><defs><linearGradient id="glav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eed9ff"/><stop offset="1" stop-color="#9a72c8"/></linearGradient><radialGradient id="gground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d6b8f0" stop-opacity=".28"/><stop offset="1" stop-color="#d6b8f0" stop-opacity="0"/></radialGradient></defs>
+   <ellipse cx="160" cy="146" rx="170" ry="20" fill="url(#gground)"/>${n?'':'<ellipse cx="160" cy="132" rx="7" ry="4" fill="#9a7f6a"/><path d="M160 129q2-7 6-9" stroke="#8fa37a" stroke-width="1.5" fill="none"/>'}
+   ${items.map(([p,c,gh])=>sprigSVG(p,c,gh)).join('')}</svg>`}
+function gardenCardHTML(){const n=gardenCount(),td=activeDay(today()),[st,next]=gardenStage(n),sk=streak(),grow=td&&(S.gardenSeen||0)<n;
+  if(grow){S.gardenSeen=n;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+  return `<button class="garden glass2" data-act="garden"><span class="gtop"><span style="flex:1"><b>Мой лавандовый сад</b><small>${n} ${plural(n,'цветок','цветка','цветков')} · ${st}${next?` · до следующей ступени ${next-n}`:''}</small></span>${sk>=7?'<em>🎀 букет недели</em>':''}</span>${gardenSVG(n,td,grow)}<small class="ghint">${td?'Сегодняшний цветок распустился ✨':'Сделай один шаг сегодня — и вырастет новый цветок'}</small></button>`}
+function gardenSheet(){const n=gardenCount(),[st,next]=gardenStage(n),steps=[['Семечко',0],['Росток',1],['Букет',7],['Цветущий сад',21],['Лавандовое поле',60]];
+  sheet(`<h2>Лавандовый сад</h2><p class="mut sm" style="margin:6px 0 14px;line-height:1.5">Каждый день, когда ты делаешь хотя бы один шаг — к цели, ритуал, благодарность или задание марафона, — в саду распускается новый цветок. Если пропустишь день, сад не завянет: он просто подождёт тебя ♡</p>
+   <div class="plist" style="margin:0 0 12px">${steps.map(([t,k])=>`<button style="cursor:default"><i class="sq ${n>=k?'on':''}" style="border-radius:50%">${n>=k?ico('check'):''}</i><span><b style="font-weight:500;display:block">${t}</b><small class="mut">${k?`${k} ${plural(k,'цветок','цветка','цветков')}`:'начало пути'}</small></span></button>`).join('')}</div>
+   ${next?`<div class="bar"><i style="width:${Math.min(100,n/next*100)}%"></i></div><p class="mut sm" style="margin-top:8px">Сейчас: ${st} · ${n} из ${next}</p>`:'<p class="mut sm">Ты вырастила целое лавандовое поле 💜</p>'}`)}
+
+/* ---------- марафоны ---------- */
+const MARS=[
+ {id:'morning',n:'Утро без телефона',d:7,img:'1552558636-f6a8f071c2b3',s:'7 спокойных утр только для себя',t:['Не бери телефон первые 15 минут после пробуждения','Выпей стакан тёплой воды и потянись','Запиши 3 мысли в блокнот сразу после пробуждения','Сделай 10-минутную зарядку под любимую музыку','Позавтракай спокойно, без экрана','Выйди утром на 10 минут на свежий воздух','Первый час утра — только для себя: без соцсетей и новостей']},
+ {id:'self',n:'Любовь к себе',d:21,img:'1603077864615-538e955d1ad1',s:'21 день заботы и нежности к себе',t:['Скажи себе в зеркало три комплимента','Сделай себе маленький подарок — цветы, кофе или десерт','Прими ванну или долгий душ с любимым ароматом','Напиши 5 вещей, которые ты в себе любишь','Откажись сегодня от одного дела, которое не хочется делать','Сходи на прогулку одна и послушай любимый альбом','Ляг спать на час раньше','Сделай уход за лицом и маску — не торопясь','Разбери один ящик или полку — освободи место','Запиши, чем ты гордишься в этом году','Надень сегодня самую красивую вещь — просто так','Отпишись от 10 аккаунтов, после которых тебе хуже','Приготовь себе красивый завтрак и сфотографируй его','Потанцуй 10 минут под любимые песни','Напиши письмо себе маленькой','Проведи час без телефона — книга, ванна, тишина','Скажи «нет» тому, что тебе не подходит','Запишись на то, что давно откладывала: массаж, маникюр, врач','Вспомни 3 трудности, которые ты преодолела','Сделай что-то творческое: рисунок, коллаж, стих','Напиши себе благодарность за эти 21 день ♡']},
+ {id:'newme',n:'Новая я',d:21,img:'my-run-sunset',s:'21 день движения и энергии',t:['Пройди сегодня 8 000 шагов','Выпей 6 стаканов воды за день','Сделай 15-минутную растяжку','Добавь овощи в каждый приём пищи','Сделай 3 подхода приседаний по 15 раз','Ляг спать до 23:00','Прогуляйся 30 минут на свежем воздухе','Откажись сегодня от сладкого','Попробуй новую тренировку на YouTube','Сделай планку: 3 раза по 40 секунд','Приготовь полезный обед на завтра','10 000 шагов — ты сможешь ✨','Йога или пилатес 20 минут','Замени перекус на фрукты или орехи','Танцевальная тренировка 20 минут','Без телефона за час до сна','Пресс: 3 подхода по 20 раз','Сходи в бассейн или на долгую прогулку','Сфотографируй себя — сравнишь в конце','Приготовь новый полезный рецепт','Тренировка мечты: сделай то, что раньше казалось сложным']},
+ {id:'money',n:'Финансовая подушка',d:30,img:'1600586316434-29a13a4f9aa9',s:'30 дней денежных привычек',t:['Запиши все свои доходы за месяц','Запиши все траты за вчера','Открой отдельный счёт или копилку для подушки','Отложи 10% от любой суммы, которая придёт','Найди одну подписку, которую можно отменить','День без лишних покупок','Посчитай, сколько тебе нужно на 3 месяца жизни','Отложи 1 000 ₽ в копилку','Приготовь еду дома вместо доставки','Продай одну ненужную вещь','Составь список крупных покупок на год','Сравни цены перед одной покупкой','Отложи то, что сэкономила на этой неделе','Прочитай одну статью о финансах','Запиши свои денежные цели на 2027','День без кафе и кофе с собой','Посмотри, на что ушло больше всего денег в этом месяце','Поставь автоперевод в копилку в день зарплаты','Придумай, как заработать на 5 000 ₽ больше','Отложи ещё 1 000 ₽','Разбери шкаф и реши, что продать','Неделя без импульсивных покупок — начни сегодня','Посчитай, сколько ты уже накопила','Сделай одну вещь для дополнительного дохода','Узнай про накопительный счёт с процентами','Запиши 3 убеждения о деньгах и перепиши их на добрые','День «ноль трат»','Отложи всё, что осталось от недели','Похвали себя: посмотри на сумму в копилке','Запиши, как изменились твои привычки за 30 дней ♡']}];
+const marById=id=>MARS.find(m=>m.id===id);
+function marActive(){return S.mar&&marById(S.mar.id)?S.mar:null}
+const marProg=()=>{const m=marActive();return m?Object.keys(m.done||{}).length:0};
+const marTodayDone=()=>{const m=marActive();return !!m&&Object.values(m.done||{}).includes(today())};
+function marTask(){const m=marActive();if(!m)return '';const M=marById(m.id),k=Math.min(marProg()-(marTodayDone()?1:0),M.d-1);return M.t[k%M.t.length]}
+function doMar(el){const m=marActive();if(!m||marTodayDone())return;const M=marById(m.id),k=marProg();m.done[k]=today();const r=day(today()).rit;r.marXp=(r.marXp||0)+15;
+  haptic('success');sparkle(el);xpFly(15,el);
+  if(k+1>=M.d){S.marDone=S.marDone||{};S.marDone[M.id]=today();S.mar=null;save();render();setTimeout(()=>celebrate('🏅','Марафон пройден!',`«${M.n}» — ${M.d} ${plural(M.d,'день','дня','дней')}. Ты большая молодец ♡`,()=>marCard(M)),300);return}
+  save();render()}
+function marHomeHTML(){const m=marActive();if(!m)return `<button class="mcard glass2" data-tab="mar"><span class="gi">${ico('flame','ic g')}</span><span style="flex:1;text-align:left"><b>Марафоны</b><small>7, 21 и 30 дней · каждый день маленькое задание</small></span><span class="chev">${ico('chev')}</span></button>`;
+  const M=marById(m.id),p=marProg(),td=marTodayDone();
+  return `<div class="mcard glass2"><button class="sq ${td?'on':''}" ${td?'':'data-act="mardo"'} aria-label="Задание выполнено">${td?ico('check'):''}</button><button data-tab="mar" style="flex:1;text-align:left;color:inherit"><small>Марафон «${esc(M.n)}» · день ${Math.min(p+(td?0:1),M.d)} из ${M.d}</small><b>${esc(marTask())}</b></button></div>`}
+function vMar(){const m=marActive();
+  const act=m?(()=>{const M=marById(m.id),p=marProg(),td=marTodayDone();return `<div class="marhero" style="background-image:linear-gradient(180deg,#1d162133,#1d1621f2 70%),url(${srcOf('s:'+M.img)})"><small class="mut">Сейчас идёт</small><h2 style="font-size:34px">${esc(M.n)}</h2><p class="mut sm">День ${Math.min(p+(td?0:1),M.d)} из ${M.d}</p><div class="bar" style="margin:10px 0 14px"><i style="width:${p/M.d*100}%"></i></div>
+     <div class="arow" style="border:0;padding:0"><button class="sq ${td?'on':''}" ${td?'':'data-act="mardo"'} aria-label="Выполнено">${td?ico('check'):''}</button><div class="t"><b>${esc(marTask())}</b><small>${td?`✓ Сделано · завтра день ${p+1}`:'Задание дня · +15 опыта'}</small></div></div></div>
+     ${p?`<details class="tips" style="margin-bottom:14px"><summary style="cursor:pointer">Пройденные дни · ${p}</summary><div style="margin-top:8px">${Object.keys(m.done).map(Number).sort((a,b)=>a-b).map(k=>`<div style="margin:4px 0">✓ День ${k+1}: ${esc(M.t[k%M.t.length])}</div>`).join('')}</div></details>`:''}
+     <button class="lite" style="margin:0 6px 16px" data-act="marstop">Остановить марафон</button>`})():'';
+  return `<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><div><h1 class="ttl">Марафоны</h1><p class="mut" style="margin-top:4px">Каждый день одно маленькое задание</p></div></div>${act}
+   <div class="sectt" style="margin-top:6px">${m?'Другие марафоны':'Выбери свой'}</div>
+   ${MARS.filter(M=>!m||M.id!==m.id).map(M=>{const done=(S.marDone||{})[M.id];return `<div class="gcard" style="align-items:center"><span class="gph" style="background-image:url(${srcOf('s:'+M.img)})"></span><span class="gt"><b>${esc(M.n)}</b><small>${M.d} ${plural(M.d,'день','дня','дней')} · ${esc(M.s)}</small>${done?`<small style="color:var(--acc2)">🏅 Пройден ${longDate(done)}</small>`:''}<span><button class="btn sm" data-marstart="${M.id}">${done?'Пройти ещё раз':'Начать'}</button></span></span></div>`}).join('')}`}
+async function marCard(M){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#4a3854');gr.addColorStop(.5,'#2b2131');gr.addColorStop(1,'#1c151f');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  try{await document.fonts.load('500 120px "Cormorant Garamond"');await document.fonts.load('italic 400 80px "Cormorant Garamond"')}catch(e){}
+  const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=srcOf('s:'+M.img)});
+  if(im){g.save();rr(g,140,330,800,800,60);g.clip();const sc=Math.max(800/im.width,800/im.height);g.drawImage(im,540-im.width*sc/2,730-im.height*sc/2,im.width*sc,im.height*sc);g.restore()}
+  g.fillStyle='#f4ecf6';g.textAlign='center';g.textBaseline='middle';g.font='italic 400 72px "Cormorant Garamond", serif';g.fillText('Марафон пройден',W/2,210);
+  g.font='500 110px "Cormorant Garamond", serif';const words=('«'+M.n+'»');g.fillText(words,W/2,1270);
+  g.fillStyle='#dcc3f3';g.font='500 64px Manrope, sans-serif';g.fillText(`${M.d} ${plural(M.d,'день','дня','дней')} подряд ✨`,W/2,1400);
+  g.fillStyle='#b6a6bf';g.font='400 44px Manrope, sans-serif';g.fillText(`${S.hero.name} · ${longDate(today())}`,W/2,1500);
+  g.font='300 42px Manrope, sans-serif';g.fillStyle='#e9dfee';g.fillText('Мой план на 2027 ♡',W/2,1780);
+  cv.toBlob(b=>showWallpaper(b,'marafon-2027.png'),'image/png')}
+
+/* ---------- дневник благодарности ---------- */
+function gratSheet(){const d=dget(today()),g=d.grat||[];sheet(`<h2>Благодарность дня</h2><p class="mut sm" style="margin:6px 0 14px">3 вещи, за которые ты благодарна сегодня. Даже маленькие: тёплый кофе, звонок мамы, солнце ♡</p>
+  ${[0,1,2].map(i=>`<input class="field gratin" style="margin-bottom:10px;font-family:var(--script);font-size:20px" placeholder="${['Сегодня я благодарна за…','А ещё за…','И за…'][i]}" value="${esc(g[i]||'')}" maxlength="140">`).join('')}
+  <button class="btn wide" style="margin-top:4px" data-act="gratsave">Сохранить ♡</button>`)}
+
+/* ---------- «вау»-финал знакомства ---------- */
+function obBoard(){const key=ob.picked.join(',');if(ob.board&&ob.boardKey===key)return ob.board;
+  const B={ratio:'9:16',bg:7,style:'mosaic',items:[],laid:true,dirty:false};let z=0;
+  ob.picked.forEach(id=>B.items.push({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:z++,caption:'',done:false}));
+  const cats=[...new Set(ob.picked.map(id=>(STOCKS.find(p=>p.id===id)||{}).c).filter(c=>AFF_T[c]))].slice(0,2);
+  const affs=cats.length?cats.map(c=>AFF_T[c][0]):['Мой 2027 — мой лучший год ♡'];
+  affs.forEach((t,i)=>B.items.push({id:uid(),kind:'note',text:t,s:4.8,w:noteW(t),v:NOTEV[i%3],x:50,y:50,r:0,z:300+i}));
+  autoLayout(B);ob.board=B;ob.boardKey=key;return B}
 function vOnboard(){
   const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${ob.step===i?'on':''}"></i>`).join('')}</div>`;
   if(ob.step===0&&!ob.go)return `<div class="splash2"><div class="sp-img"></div><div class="sp-bot"><p>Личный трекер целей,<br>привычек и мечт</p><button class="btn" data-obgo="1">Начать →</button><div class="dots" style="margin:0">${[0,1,2,3,4].map(i=>`<i class="${i===0?'on':''}"></i>`).join('')}</div></div></div>`;
@@ -789,6 +897,10 @@ function vOnboard(){
    ${cu.map((q,i)=>`<div class="tpl on">${thumb(q)}<span style="flex:1"><b>${esc(q.title)}</b><small>${esc(q.sub)}</small></span><button class="rplay" data-obdelc="${i}" aria-label="Убрать">✕</button></div>`).join('')}
    ${TPL.map(t=>{const on=ob.quests.includes(t.id);return `<button class="tpl ${on?'on':''}" data-obq="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span class="sq ${on?'on':''}">${on?ico('check'):''}</span></button>`}).join('')}
    <div class="obbar"><button class="btn" style="flex:1;${n?'':'opacity:.5'}" data-obnext="3" ${n?'':'disabled'}>Выбрано ${n} из 5 · далее ›</button></div></div>`}
+  if(ob.picked.length&&STOCKS.length){const B=obBoard();return `<div class="ob" style="text-align:center">${dots}<p class="mut">${esc(ob.name||'Красотка')}, всё готово ✨</p><h1 class="ttl" style="font-size:40px;margin:4px 0 16px">Твоя карта 2027</h1>
+   <div class="wowboard"><div class="pv" style="background:${bgCss(B.bg)}">${[...B.items].sort((a,b)=>a.z-b.z).map(i=>itemHTML(i,true)).join('')}</div></div>
+   <p class="mut sm" style="margin:16px auto 14px;max-width:300px">Поставь её на заставку — и каждый раз, разблокируя телефон, ты будешь видеть свои мечты</p>
+   <button class="btn wide" data-obfinish="wall">📲 Поставить на заставку</button><button class="btn ghost wide" style="margin-top:10px" data-obfinish="1">✦ Начать мой 2027</button></div>`}
   return `<div class="ob" style="justify-content:center;text-align:center">${dots}<div class="float gi big">${ico('sparkle','ic g')}</div>
    <div class="script" style="font-size:44px;color:var(--acc);margin-top:8px">${esc(ob.name||'Всё')}, всё готово!</div><p class="mut" style="margin:8px 0 22px">Маленькие шаги — к большой мечте. Первый шаг ждёт на экране «Сегодня».</p>
    <button class="btn wide" data-obfinish="1">✦ Начать мой 2027</button></div>`;
@@ -802,7 +914,7 @@ function track(event){try{const url=(window.APP_CONFIG||{}).trackUrl;if(!url)ret
 function finishOnboard(){
   S.hero={name:ob.name.trim()||'Красотка',created:today()};
   S.quests=[...ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id))),...(ob.custom||[])];
-  if(ob.picked.length){S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout();S.board.laid=true}
+  if(ob.picked.length){if(STOCKS.length)Object.assign(S.board,JSON.parse(JSON.stringify(obBoard())));else{S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout()}S.board.laid=true}
   tab='home';location.hash='home';save();render();confetti();track('signup');
 }
 function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
@@ -812,8 +924,10 @@ function avaHTML(cls='ava',extra=''){const a=S.hero&&S.hero.ava?srcOf(S.hero.ava
 function vHome(){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)&&!q.ritual),done=act.filter(q=>d.steps[q.id]).length,xp=xpTotal(),L=levelOf(xp),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
   const T=(t,ic,a,b,badge)=>`<button data-tab="${t}">${badge?`<em>${badge}</em>`:''}${ico(ic)}<b>${a}</b><small>${b}</small></button>`;
   return `<div class="hhead"><button data-act="ava" aria-label="Фото профиля">${avaHTML()}</button><div><small>${greet()},</small><b>${esc(S.hero.name)} ✨</b></div><span class="sp"></span><button class="icb" data-act="remind" aria-label="Напоминания">${ico('bell')}</button></div>
-  <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div></div>
+  <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div><div class="cdown">${ico('clock')} ${yearCountdown()}</div></div>
   <div class="hgrid6">${T('today','lotus','Сегодня','Мои действия',act.length?`${done}/${Math.min(3,act.length)}`:'')}${T('quests','target','Цели','Мои результаты')}${T('board','image','Карта','желаний')}${T('letter','mail','Письмо себе','В будущее')}${T('results','chart','Итоги','Мой рост')}${T('hero','user','Профиль','Настройки')}</div>
+  ${gardenCardHTML()}
+  ${marHomeHTML()}
   <div class="card" style="display:flex;align-items:center;gap:14px"><span style="color:var(--acc2)">${ico('star')}</span><div style="flex:1"><div class="row" style="flex-wrap:nowrap"><b style="font-weight:500">Уровень ${L.l}</b><span class="sp"></span><span class="mut sm">${fmt(xp)} опыта</span></div><div class="bar" style="margin-top:8px"><i style="width:${L.cur/L.need*100}%"></i></div></div></div>
   <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
   ${visCardHTML()}`}
@@ -842,6 +956,8 @@ function vToday(){
    ${list.map(qrow).join('')}
    ${row(mo,'data-mrall="1"','Утренняя практика','Вода · зарядка · намерение',`<div class="chips">${[['water','💧','Вода'],['move','🤸‍♀️','Зарядка'],['intent','✨','Намерение']].map(([x,e,n])=>`<button class="pill ${r[x]?'on':''}" data-mr="${x}">${e} ${n}</button>`).join('')}</div>${r.intent&&r.intentText?`<p class="serif" style="font-style:italic;font-size:18px;color:var(--acc2);margin-top:6px">${esc(r.intentText)}</p>`:''}`)}
    ${row(!!r.read,'data-ritual="night"','Чтение перед сном',r.read?`✓ ${r.read} мин${r.pages?` · ${r.pages} стр.`:''}`:'Вечерний ритуал · +15 опыта','',`<button class="rplay" data-ritual="night" aria-label="Начать">${ico('play')}</button>`)}
+   ${marActive()?row(marTodayDone(),marTodayDone()?'':'data-act="mardo"',esc(marTask()),`Марафон «${esc(marById(S.mar.id).n)}» · день ${Math.min(marProg()+(marTodayDone()?0:1),marById(S.mar.id).d)} из ${marById(S.mar.id).d}`):''}
+   ${row(!!(d.grat&&d.grat.length),'data-act="grat"','Благодарность дня',d.grat&&d.grat.length?`«${esc(d.grat[0])}»${d.grat.length>1?' и ещё '+(d.grat.length-1):''}`:'3 вещи, за которые я благодарна · +10 опыта')}
    ${S.board.items.some(i=>i.kind==='photo')?row(!!r.vXp,'data-act="vis"','Минутка визуализации',r.vXp?'✓ Сделано · +10 опыта':'1 минута с картой желаний','',`<button class="rplay" data-act="vis" aria-label="Смотреть">${ico('play')}</button>`):''}
   </div>
   ${act.length>3?`<button class="lite" style="margin:-4px 6px 12px" data-act="showall">${showAll?'Свернуть':`Ещё ${act.length-3} ${plural(act.length-3,'цель','цели','целей')}`}</button>`:''}
@@ -854,7 +970,7 @@ function doStep(id,light,el){
   let amount=light?q.lightAmount:q.amount;
   if(!light&&q.ask){const v=parseFloat(($('#amt-'+id)||{}).value);if(isNaN(v)||v<=0)return toast('Укажи, сколько получилось');amount=v}
   day(today()).steps[id]={amount,light:!!light,xp:light?5:10};
-  save();xpFly(light?5:10,el);
+  save();xpFly(light?5:10,el);haptic('success');sparkle(el);
   const L=levelOf(xpTotal()).l;
   if(qDone(q)&&!doneB)setTimeout(()=>celebrate('🏆','Квест пройден!',`${q.title}: ${q.final}. +500 опыта`),400);
   else if(qStages(q)>stB)setTimeout(()=>celebrate('⭐',`Этап ${qStages(q)} из 4`,`${q.title} — ${Math.round(qPct(q)*100)}%. +100 опыта`),400);
@@ -1370,6 +1486,9 @@ const MEDALS=[
  ['l10','💫','Уровень 10','Достигни 10 уровня',()=>levelOf(xpTotal()).l>=10],
  ['l25','🪐','Уровень 25','Достигни 25 уровня',()=>levelOf(xpTotal()).l>=25],
  ['vis7','🔮','Визуализатор','7 минуток визуализации',()=>Object.values(S.log).filter(d=>d.rit.vXp).length>=7],
+ ['mar1','🏅','Марафонка','Пройди первый марафон',()=>Object.keys(S.marDone||{}).length>=1],
+ ['grat7','🙏','Благодарная','7 вечеров благодарности',()=>Object.values(S.log).filter(d=>d.grat&&d.grat.length).length>=7],
+ ['garden30','💜','Лавандовое поле','30 цветков в саду',()=>Object.keys(S.log).filter(activeDay).length>=30],
  ['allday','✨','Идеальный день','3 шага и оба ритуала',()=>Object.values(S.log).some(d=>d.rit.mXp&&d.rit.nXp&&Object.keys(d.steps).length>=3)],
 ];
 function pagesTotal(){const bq=S.quests.find(q=>q.tpl==='books');return bq?qProgress(bq):Object.values(S.log).reduce((a,d)=>a+(d.rit.pages||0),0)}
@@ -1380,7 +1499,10 @@ function nextMedal(){if($('.overlay'))return setTimeout(nextMedal,800);const m=m
 function vResults(){
   const start=new Date(2026,11,1),end=new Date(2027,11,31),t=today();
   const ph=`<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><h1 class="ttl">Итоги</h1></div>
-  <div class="chipsrow">${[['prog','Прогресс'],['ach','Достижения'],['ser','Серии']].map(([k,n])=>`<button class="pill ${rtab===k?'on':''}" data-rtab="${k}">${n}</button>`).join('')}</div>`;
+  <div class="chipsrow">${[['prog','Прогресс'],['ach','Достижения'],['ser','Серии'],['diary','Дневник']].map(([k,n])=>`<button class="pill ${rtab===k?'on':''}" data-rtab="${k}">${n}</button>`).join('')}</div>`;
+  if(rtab==='diary'){const ks=Object.keys(S.log).filter(k=>S.log[k].grat&&S.log[k].grat.length).sort().reverse();
+    return ph+`<div class="card"><div class="row" style="margin-bottom:6px"><h3>🙏 Дневник благодарности</h3><span class="sp"></span><span class="mut sm">${ks.length} ${plural(ks.length,'вечер','вечера','вечеров')}</span></div>
+     ${ks.length?ks.map(k=>`<div class="diary"><small>${longDate(k)}</small>${S.log[k].grat.map(t=>`<p>♡ ${esc(t)}</p>`).join('')}</div>`).join(''):`<p class="mut sm">Каждый вечер на экране «Сегодня» записывай 3 вещи, за которые благодарна. Здесь соберётся твой дневник года ✨</p><button class="btn sm" style="margin-top:10px" data-act="grat">Записать сегодня</button>`}</div>`}
   if(rtab==='ach'){const dn=S.board.items.filter(i=>i.kind==='photo'&&i.done);
     return ph+`<div class="card"><div class="row" style="margin-bottom:10px"><h3>🌠 Сбылось</h3><span class="sp"></span><span class="mut sm">${dn.length} ${plural(dn.length,'мечта','мечты','мечт')}</span></div>${dn.length?`<div class="dgal">${dn.map(i=>`<div style="background-image:url(${srcOf(i.src)})"><span>${esc(wishLabel(i))}</span></div>`).join('')}</div>`:`<p class="mut sm">Когда мечта сбудется, открой карту, нажми на фото → «★ Сбылось». На коллаже появится штамп, а здесь — твоя галерея чудес ✨</p>`}</div>
     <div class="card"><div class="row" style="margin-bottom:12px"><h3>Медали</h3><span class="sp"></span><span class="mut sm">${Object.keys(S.medals).length} из ${MEDALS.length}</span></div><div class="medals">${MEDALS.map(([id,e,n,c])=>`<div class="medal ${S.medals[id]?'':'off'}"><div class="e">${e}</div><b>${n}</b><small>${c}</small></div>`).join('')}</div></div>`}
@@ -1426,7 +1548,7 @@ document.addEventListener('click',e=>{
   if(d.obpick){const i=ob.picked.indexOf(d.obpick);i<0?ob.picked.push(d.obpick):ob.picked.splice(i,1);const y=scrollY,xs=$$('.ptabs').map(r=>r.scrollLeft);render();$$('.ptabs').forEach((r,j)=>r.scrollLeft=xs[j]||0);scrollTo(0,y);return}
   if(d.obq){const i=ob.quests.indexOf(d.obq);if(i<0){if(ob.quests.length+(ob.custom||[]).length>=5)return toast('Не больше 5 целей — так их реально пройти');ob.quests.push(d.obq)}else ob.quests.splice(i,1);const y=scrollY;render();scrollTo(0,y);return}
   if(d.obnext){if(ob.step===0)ob.name=$('#obName').value;if(d.skip)ob.picked=[];ob.step=+d.obnext;render();scrollTo(0,0);return}
-  if(d.obfinish)return finishOnboard();
+  if(d.obfinish){const w=d.obfinish==='wall';finishOnboard();if(w)setTimeout(exportPNG,500);return}
   if(d.obdelc!==undefined){(ob.custom||[]).splice(+d.obdelc,1);return render()}
   if(d.obgo){ob.go=+d.obgo;render();return scrollTo(0,0)}
   if(d.do){const q=qById(d.do);return doStep(d.do,!!(dget(today()).lightMode&&q&&q.light),b)}
@@ -1435,10 +1557,11 @@ document.addEventListener('click',e=>{
   if(d.undo){delete day(today()).steps[d.undo];save();toast('Отменено');return render()}
   if(d.ritual)return readingRitual();
   if(d.qf){qfilter=d.qf;return render()}
+  if(d.marstart){if(marActive()&&!confirm('Начать новый марафон? Текущий остановится.'))return;S.mar={id:d.marstart,start:today(),done:{}};save();haptic('success');render();scrollTo(0,0);return toast('Марафон начался ✨ Первое задание уже ждёт')}
   if(d.rtab){rtab=d.rtab;return render()}
-  if(d.mrall){const r=day(today()).rit,v=!(r.water&&r.move&&r.intent);r.water=r.move=r.intent=v;if(v&&!r.mXp){r.mXp=15;xpFly(15,b)}else if(!v)r.mXp=0;save();return render()}
+  if(d.mrall){const r=day(today()).rit,v=!(r.water&&r.move&&r.intent);r.water=r.move=r.intent=v;if(v&&!r.mXp){r.mXp=15;xpFly(15,b);haptic('success');sparkle(b)}else if(!v)r.mXp=0;save();return render()}
   if(d.mr){const r=day(today()).rit;if(d.mr==='intent'&&!r.intent){const t=prompt('Твоё намерение на сегодня одной фразой:','Я спокойна и всё успеваю');if(t===null)return;r.intentText=t}r[d.mr]=!r[d.mr];
-    const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b)}else if(!all)r.mXp=0;save();return render()}
+    haptic('light');const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b);sparkle(b)}else if(!all)r.mXp=0;save();return render()}
   if(d.openq)return questSheet(d.openq);
   if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
   if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');S.quests.push(newQuest(TPL.find(t=>t.id===d.addtpl)));closeSheet();save();render();return toast('Цель добавлена ♡')}
@@ -1503,6 +1626,11 @@ document.addEventListener('click',e=>{
   if(a==='uploadReplace'){uploadReplace=sel;closeSheet();return $('#upPhoto').click()}
   if(a==='notev'&&it){it.v=NOTEALL[(NOTEALL.indexOf(it.v)+1)%4];save();return render()}
   if(a==='vis')return visualize();
+  if(a==='garden')return gardenSheet();
+  if(a==='mardo')return doMar(b);
+  if(a==='marstop'){if(confirm('Остановить марафон? Прогресс по нему сбросится.')){S.mar=null;save();render()}return}
+  if(a==='grat')return gratSheet();
+  if(a==='gratsave'){const v=$$('.gratin').map(i=>i.value.trim()).filter(Boolean);if(!v.length)return toast('Напиши хоть одну вещь ♡');const dd=day(today());dd.grat=v;let fly=false;if(!dd.rit.gXp){dd.rit.gXp=10;fly=true}closeSheet();save();render();haptic('success');if(fly){xpFly(10,null);toast('Записала в дневник благодарности ♡')}return}
   if(a==='pMusic')return musicSheet();
   if(a==='pickaudio'){audioUnlock();return $('#upAudio').click()}
   if(a==='aigo')return aiGo();
