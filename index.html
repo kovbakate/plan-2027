@@ -429,7 +429,8 @@ input,textarea,select{color-scheme:dark}
 .addbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff26;color:var(--ink);font-weight:500}
 .chipsrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 16px;padding:0 16px}
 .chipsrow::-webkit-scrollbar{display:none}
-.chipsrow .pill{padding:8px 16px;font-size:13px}
+.chipsrow .pill{padding:8px 14px;font-size:13px}
+.chipsrow{flex-wrap:wrap;overflow:visible}
 .gcard{display:flex;align-items:stretch;gap:12px;width:100%;border-radius:22px;padding:8px;margin-bottom:12px;text-align:left;color:var(--ink)}
 .gcard .gph{width:104px;min-height:84px;border-radius:16px;background-size:cover;background-position:center;flex:none;display:grid;place-items:center;font-size:34px;background-color:#ffffff10}
 .gcard .gt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:4px 6px 4px 0;gap:6px}
@@ -581,6 +582,9 @@ input,textarea,select{color-scheme:dark}
 .diary:last-child{border-bottom:0}
 .diary small{color:var(--acc2);font-size:12px}
 .diary p{font-family:var(--script);font-size:19px;margin-top:4px;color:#f2e8f6}
+.marin{font-size:12.5px;color:var(--mut)}
+.marin summary{cursor:pointer;color:var(--acc2);margin:2px 0}
+.marin ol{margin:6px 0 4px 18px;line-height:1.45;color:#e6dbeb}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -832,8 +836,7 @@ function gardenSheet(){const n=gardenCount(),[st,next]=gardenStage(n),steps=[['�
 const MARS=[
  {id:'morning',n:'Утро без телефона',d:7,img:'1552558636-f6a8f071c2b3',s:'7 спокойных утр только для себя',t:['Не бери телефон первые 15 минут после пробуждения','Выпей стакан тёплой воды и потянись','Запиши 3 мысли в блокнот сразу после пробуждения','Сделай 10-минутную зарядку под любимую музыку','Позавтракай спокойно, без экрана','Выйди утром на 10 минут на свежий воздух','Первый час утра — только для себя: без соцсетей и новостей']},
  {id:'self',n:'Любовь к себе',d:21,img:'1603077864615-538e955d1ad1',s:'21 день заботы и нежности к себе',t:['Скажи себе в зеркало три комплимента','Сделай себе маленький подарок — цветы, кофе или десерт','Прими ванну или долгий душ с любимым ароматом','Напиши 5 вещей, которые ты в себе любишь','Откажись сегодня от одного дела, которое не хочется делать','Сходи на прогулку одна и послушай любимый альбом','Ляг спать на час раньше','Сделай уход за лицом и маску — не торопясь','Разбери один ящик или полку — освободи место','Запиши, чем ты гордишься в этом году','Надень сегодня самую красивую вещь — просто так','Отпишись от 10 аккаунтов, после которых тебе хуже','Приготовь себе красивый завтрак и сфотографируй его','Потанцуй 10 минут под любимые песни','Напиши письмо себе маленькой','Проведи час без телефона — книга, ванна, тишина','Скажи «нет» тому, что тебе не подходит','Запишись на то, что давно откладывала: массаж, маникюр, врач','Вспомни 3 трудности, которые ты преодолела','Сделай что-то творческое: рисунок, коллаж, стих','Напиши себе благодарность за эти 21 день ♡']},
- {id:'newme',n:'Новая я',d:21,img:'my-run-sunset',s:'21 день движения и энергии',t:['Пройди сегодня 8 000 шагов','Выпей 6 стаканов воды за день','Сделай 15-минутную растяжку','Добавь овощи в каждый приём пищи','Сделай 3 подхода приседаний по 15 раз','Ляг спать до 23:00','Прогуляйся 30 минут на свежем воздухе','Откажись сегодня от сладкого','Попробуй новую тренировку на YouTube','Сделай планку: 3 раза по 40 секунд','Приготовь полезный обед на завтра','10 000 шагов — ты сможешь ✨','Йога или пилатес 20 минут','Замени перекус на фрукты или орехи','Танцевальная тренировка 20 минут','Без телефона за час до сна','Пресс: 3 подхода по 20 раз','Сходи в бассейн или на долгую прогулку','Сфотографируй себя — сравнишь в конце','Приготовь новый полезный рецепт','Тренировка мечты: сделай то, что раньше казалось сложным']},
- {id:'money',n:'Финансовая подушка',d:30,img:'1600586316434-29a13a4f9aa9',s:'30 дней денежных привычек',t:['Запиши все свои доходы за месяц','Запиши все траты за вчера','Открой отдельный счёт или копилку для подушки','Отложи 10% от любой суммы, которая придёт','Найди одну подписку, которую можно отменить','День без лишних покупок','Посчитай, сколько тебе нужно на 3 месяца жизни','Отложи 1 000 ₽ в копилку','Приготовь еду дома вместо доставки','Продай одну ненужную вещь','Составь список крупных покупок на год','Сравни цены перед одной покупкой','Отложи то, что сэкономила на этой неделе','Прочитай одну статью о финансах','Запиши свои денежные цели на 2027','День без кафе и кофе с собой','Посмотри, на что ушло больше всего денег в этом месяце','Поставь автоперевод в копилку в день зарплаты','Придумай, как заработать на 5 000 ₽ больше','Отложи ещё 1 000 ₽','Разбери шкаф и реши, что продать','Неделя без импульсивных покупок — начни сегодня','Посчитай, сколько ты уже накопила','Сделай одну вещь для дополнительного дохода','Узнай про накопительный счёт с процентами','Запиши 3 убеждения о деньгах и перепиши их на добрые','День «ноль трат»','Отложи всё, что осталось от недели','Похвали себя: посмотри на сумму в копилке','Запиши, как изменились твои привычки за 30 дней ♡']}];
+ {id:'newme',n:'Новая я',d:21,img:'my-run-sunset',s:'21 день движения и энергии',t:['Пройди сегодня 8 000 шагов','Выпей 6 стаканов воды за день','Сделай 15-минутную растяжку','Добавь овощи в каждый приём пищи','Сделай 3 подхода приседаний по 15 раз','Ляг спать до 23:00','Прогуляйся 30 минут на свежем воздухе','Откажись сегодня от сладкого','Попробуй новую тренировку на YouTube','Сделай планку: 3 раза по 40 секунд','Приготовь полезный обед на завтра','10 000 шагов — ты сможешь ✨','Йога или пилатес 20 минут','Замени перекус на фрукты или орехи','Танцевальная тренировка 20 минут','Без телефона за час до сна','Пресс: 3 подхода по 20 раз','Сходи в бассейн или на долгую прогулку','Сфотографируй себя — сравнишь в конце','Приготовь новый полезный рецепт','Тренировка мечты: сделай то, что раньше казалось сложным']}];
 const marById=id=>MARS.find(m=>m.id===id);
 function marActive(){return S.mar&&marById(S.mar.id)?S.mar:null}
 const marProg=()=>{const m=marActive();return m?Object.keys(m.done||{}).length:0};
@@ -843,7 +846,7 @@ function doMar(el){const m=marActive();if(!m||marTodayDone())return;const M=marB
   haptic('success');sparkle(el);xpFly(15,el);
   if(k+1>=M.d){S.marDone=S.marDone||{};S.marDone[M.id]=today();S.mar=null;save();render();setTimeout(()=>celebrate('🏅','Марафон пройден!',`«${M.n}» — ${M.d} ${plural(M.d,'день','дня','дней')}. Ты большая молодец ♡`,()=>marCard(M)),300);return}
   save();render()}
-function marHomeHTML(){const m=marActive();if(!m)return `<button class="mcard glass2" data-tab="mar"><span class="gi">${ico('flame','ic g')}</span><span style="flex:1;text-align:left"><b>Марафоны</b><small>7, 21 и 30 дней · каждый день маленькое задание</small></span><span class="chev">${ico('chev')}</span></button>`;
+function marHomeHTML(){const m=marActive();if(!m)return `<button class="mcard glass2" data-tab="mar"><span class="gi">${ico('flame','ic g')}</span><span style="flex:1;text-align:left"><b>Марафоны</b><small>7 и 21 день · каждый день новое маленькое задание</small></span><span class="chev">${ico('chev')}</span></button>`;
   const M=marById(m.id),p=marProg(),td=marTodayDone();
   return `<div class="mcard glass2"><button class="sq ${td?'on':''}" ${td?'':'data-act="mardo"'} aria-label="Задание выполнено">${td?ico('check'):''}</button><button data-tab="mar" style="flex:1;text-align:left;color:inherit"><small>Марафон «${esc(M.n)}» · день ${Math.min(p+(td?0:1),M.d)} из ${M.d}</small><b>${esc(marTask())}</b></button></div>`}
 function vMar(){const m=marActive();
@@ -853,7 +856,7 @@ function vMar(){const m=marActive();
      <button class="lite" style="margin:0 6px 16px" data-act="marstop">Остановить марафон</button>`})():'';
   return `<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><div><h1 class="ttl">Марафоны</h1><p class="mut" style="margin-top:4px">Каждый день одно маленькое задание</p></div></div>${act}
    <div class="sectt" style="margin-top:6px">${m?'Другие марафоны':'Выбери свой'}</div>
-   ${MARS.filter(M=>!m||M.id!==m.id).map(M=>{const done=(S.marDone||{})[M.id];return `<div class="gcard" style="align-items:center"><span class="gph" style="background-image:url(${srcOf('s:'+M.img)})"></span><span class="gt"><b>${esc(M.n)}</b><small>${M.d} ${plural(M.d,'день','дня','дней')} · ${esc(M.s)}</small>${done?`<small style="color:var(--acc2)">🏅 Пройден ${longDate(done)}</small>`:''}<span><button class="btn sm" data-marstart="${M.id}">${done?'Пройти ещё раз':'Начать'}</button></span></span></div>`}).join('')}`}
+   ${MARS.filter(M=>!m||M.id!==m.id).map(M=>{const done=(S.marDone||{})[M.id];return `<div class="gcard" style="align-items:center"><span class="gph" style="background-image:url(${srcOf('s:'+M.img)})"></span><span class="gt"><b>${esc(M.n)}</b><small>${M.d} ${plural(M.d,'день','дня','дней')} · ${esc(M.s)}</small><details class="marin"><summary>Что внутри · ${M.d} ${plural(M.d,'задание','задания','заданий')}</summary><ol>${M.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>${done?`<small style="color:var(--acc2)">🏅 Пройден ${longDate(done)}</small>`:''}<span><button class="btn sm" data-marstart="${M.id}">${done?'Пройти ещё раз':'Начать'}</button></span></span></div>`}).join('')}`}
 async function marCard(M){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#4a3854');gr.addColorStop(.5,'#2b2131');gr.addColorStop(1,'#1c151f');g.fillStyle=gr;g.fillRect(0,0,W,H);
   try{await document.fonts.load('500 120px "Cormorant Garamond"');await document.fonts.load('italic 400 80px "Cormorant Garamond"')}catch(e){}
@@ -867,9 +870,10 @@ async function marCard(M){const W=1080,H=1920,cv=document.createElement('canvas'
   cv.toBlob(b=>showWallpaper(b,'marafon-2027.png'),'image/png')}
 
 /* ---------- дневник благодарности ---------- */
+function gratHomeHTML(){const g=dget(today()).grat;return `<button class="mcard glass2" data-act="grat"><span class="gi">${ico('heart','ic g')}</span><span style="flex:1;text-align:left"><b>Благодарность дня</b><small style="margin:3px 0 0">${g&&g.length?'✓ «'+esc(g[0])+'»'+(g.length>1?' и ещё '+(g.length-1):''):'3 вещи, за которые я благодарна сегодня'}</small></span><span class="chev">${ico('chev')}</span></button>`}
 function gratSheet(){const d=dget(today()),g=d.grat||[];sheet(`<h2>Благодарность дня</h2><p class="mut sm" style="margin:6px 0 14px">3 вещи, за которые ты благодарна сегодня. Даже маленькие: тёплый кофе, звонок мамы, солнце ♡</p>
   ${[0,1,2].map(i=>`<input class="field gratin" style="margin-bottom:10px;font-family:var(--script);font-size:20px" placeholder="${['Сегодня я благодарна за…','А ещё за…','И за…'][i]}" value="${esc(g[i]||'')}" maxlength="140">`).join('')}
-  <button class="btn wide" style="margin-top:4px" data-act="gratsave">Сохранить ♡</button>`)}
+  <button class="btn wide" style="margin-top:4px" data-act="gratsave">Сохранить ♡</button><button class="btn ghost wide" style="margin-top:10px" data-act="diary">📖 Открыть дневник благодарности</button>`)}
 
 /* ---------- «вау»-финал знакомства ---------- */
 function obBoard(){const key=ob.picked.join(',');if(ob.board&&ob.boardKey===key)return ob.board;
@@ -926,8 +930,8 @@ function vHome(){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)&&!q.ritu
   return `<div class="hhead"><button data-act="ava" aria-label="Фото профиля">${avaHTML()}</button><div><small>${greet()},</small><b>${esc(S.hero.name)} ✨</b></div><span class="sp"></span><button class="icb" data-act="remind" aria-label="Напоминания">${ico('bell')}</button></div>
   <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div><div class="cdown">${ico('clock')} ${yearCountdown()}</div></div>
   <div class="hgrid6">${T('today','lotus','Сегодня','Мои действия',act.length?`${done}/${Math.min(3,act.length)}`:'')}${T('quests','target','Цели','Мои результаты')}${T('board','image','Карта','желаний')}${T('letter','mail','Письмо себе','В будущее')}${T('results','chart','Итоги','Мой рост')}${T('hero','user','Профиль','Настройки')}</div>
-  ${gardenCardHTML()}
   ${marHomeHTML()}
+  ${gratHomeHTML()}
   <div class="card" style="display:flex;align-items:center;gap:14px"><span style="color:var(--acc2)">${ico('star')}</span><div style="flex:1"><div class="row" style="flex-wrap:nowrap"><b style="font-weight:500">Уровень ${L.l}</b><span class="sp"></span><span class="mut sm">${fmt(xp)} опыта</span></div><div class="bar" style="margin-top:8px"><i style="width:${L.cur/L.need*100}%"></i></div></div></div>
   <div class="quote"><i class="qimg" style="background-image:url(${UI(UI_SPRIG)})"></i><span class="qm">“</span><p>${esc(aff)} ✨</p></div>
   ${visCardHTML()}`}
@@ -1488,7 +1492,6 @@ const MEDALS=[
  ['vis7','🔮','Визуализатор','7 минуток визуализации',()=>Object.values(S.log).filter(d=>d.rit.vXp).length>=7],
  ['mar1','🏅','Марафонка','Пройди первый марафон',()=>Object.keys(S.marDone||{}).length>=1],
  ['grat7','🙏','Благодарная','7 вечеров благодарности',()=>Object.values(S.log).filter(d=>d.grat&&d.grat.length).length>=7],
- ['garden30','💜','Лавандовое поле','30 цветков в саду',()=>Object.keys(S.log).filter(activeDay).length>=30],
  ['allday','✨','Идеальный день','3 шага и оба ритуала',()=>Object.values(S.log).some(d=>d.rit.mXp&&d.rit.nXp&&Object.keys(d.steps).length>=3)],
 ];
 function pagesTotal(){const bq=S.quests.find(q=>q.tpl==='books');return bq?qProgress(bq):Object.values(S.log).reduce((a,d)=>a+(d.rit.pages||0),0)}
@@ -1499,7 +1502,7 @@ function nextMedal(){if($('.overlay'))return setTimeout(nextMedal,800);const m=m
 function vResults(){
   const start=new Date(2026,11,1),end=new Date(2027,11,31),t=today();
   const ph=`<div class="phead"><button class="back" data-tab="home" aria-label="Назад">${ico('back')}</button><h1 class="ttl">Итоги</h1></div>
-  <div class="chipsrow">${[['prog','Прогресс'],['ach','Достижения'],['ser','Серии'],['diary','Дневник']].map(([k,n])=>`<button class="pill ${rtab===k?'on':''}" data-rtab="${k}">${n}</button>`).join('')}</div>`;
+  <div class="chipsrow">${[['prog','Прогресс'],['diary','Дневник'],['ach','Награды'],['ser','Серии']].map(([k,n])=>`<button class="pill ${rtab===k?'on':''}" data-rtab="${k}">${n}</button>`).join('')}</div>`;
   if(rtab==='diary'){const ks=Object.keys(S.log).filter(k=>S.log[k].grat&&S.log[k].grat.length).sort().reverse();
     return ph+`<div class="card"><div class="row" style="margin-bottom:6px"><h3>🙏 Дневник благодарности</h3><span class="sp"></span><span class="mut sm">${ks.length} ${plural(ks.length,'вечер','вечера','вечеров')}</span></div>
      ${ks.length?ks.map(k=>`<div class="diary"><small>${longDate(k)}</small>${S.log[k].grat.map(t=>`<p>♡ ${esc(t)}</p>`).join('')}</div>`).join(''):`<p class="mut sm">Каждый вечер на экране «Сегодня» записывай 3 вещи, за которые благодарна. Здесь соберётся твой дневник года ✨</p><button class="btn sm" style="margin-top:10px" data-act="grat">Записать сегодня</button>`}</div>`}
@@ -1630,6 +1633,7 @@ document.addEventListener('click',e=>{
   if(a==='mardo')return doMar(b);
   if(a==='marstop'){if(confirm('Остановить марафон? Прогресс по нему сбросится.')){S.mar=null;save();render()}return}
   if(a==='grat')return gratSheet();
+  if(a==='diary'){closeSheet();tab='results';rtab='diary';location.hash='results';render();return scrollTo(0,0)}
   if(a==='gratsave'){const v=$$('.gratin').map(i=>i.value.trim()).filter(Boolean);if(!v.length)return toast('Напиши хоть одну вещь ♡');const dd=day(today());dd.grat=v;let fly=false;if(!dd.rit.gXp){dd.rit.gXp=10;fly=true}closeSheet();save();render();haptic('success');if(fly){xpFly(10,null);toast('Записала в дневник благодарности ♡')}return}
   if(a==='pMusic')return musicSheet();
   if(a==='pickaudio'){audioUnlock();return $('#upAudio').click()}
