@@ -588,6 +588,9 @@ input,textarea,select{color-scheme:dark}
 .exrow{display:grid;grid-template-columns:1.5fr 1fr auto;gap:8px;margin:12px 0 2px}
 .exrow .btn{padding:12px 10px;font-size:14px;min-width:0}
 .exrow .btn .ic{width:20px;height:20px}
+.qadd{margin:12px 0 4px;padding:12px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff1c}
+.qadd .field{flex:1;min-width:0}
+.thumb.tbig{width:84px;height:84px;border-radius:18px}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -636,7 +639,7 @@ const TPL=[
  {id:'yoga',icon:'🧘‍♀️',img:'1506126613408-eca07ce68773',title:'100 дней йоги',sub:'Забота о себе',stat:'harm',type:'count',unit:'дней',target:100,final:'100 дней практики',step:'Йога или медитация 10 минут',amount:1,light:'3 минуты дыхания',lightAmount:1,titles:[[100,'Дзен-мастер']]},
  {id:'sleep',icon:'😴',img:'1552558636-f6a8f071c2b3',title:'Сон до 23:00',sub:'200 ранних вечеров',stat:'harm',type:'count',unit:'вечеров',target:200,final:'200 ранних вечеров',step:'Лечь спать до 23:00',amount:1,light:'Лечь до 23:30',lightAmount:0,titles:[[200,'Королева сна']]},
  {id:'care',icon:'🧴',img:'1603077864615-538e955d1ad1',title:'Уход за собой',sub:'Ритуал красоты каждый день',stat:'harm',type:'count',unit:'дней',target:100,final:'100 дней ухода',step:'Сделать утренний ритуал красоты',amount:1,light:'Хотя бы вечерний уход',lightAmount:1,titles:[[100,'Сияющая']]},
- {id:'money',icon:'💰',img:'1600586316434-29a13a4f9aa9',title:'Подушка',sub:'Финансовая свобода',stat:'rich',type:'sum',unit:'₽',target:100000,final:'Своя подушка безопасности',step:'Отложить денежку',ask:'₽',amount:1000,light:'Отложить 100 ₽',lightAmount:100,titles:[[50000,'Копилочка'],[100000,'Финансово свободная']]},
+ {id:'money',icon:'💰',img:'1600586316434-29a13a4f9aa9',title:'Подушка',sub:'Финансовая свобода',stat:'rich',type:'sum',unit:'₽',target:100000,final:'Своя подушка безопасности',step:'Отложить деньги',freq:'free',ask:'₽',amount:1000,light:'Отложить 100 ₽',lightAmount:100,titles:[[50000,'Копилочка'],[100000,'Финансово свободная']]},
  {id:'trip',icon:'✈️',img:'1500835556837-99ac94a94552',title:'Путешествие мечты',sub:'Шаг за шагом к поездке',stat:'soul',type:'check',unit:'этапов',stages:['Выбрать место мечты','Накопить на поездку','Купить билеты','Забронировать жильё','Поехать!'],final:'Поездка мечты',step:'',amount:1,light:'Посмотреть идеи для поездки',lightAmount:0,titles:[[5,'Путешественница']]},
  {id:'hobby',icon:'🎨',img:'1586380951230-e6703d9f6833',title:'Своё хобби',sub:'Время для творчества',stat:'art',type:'count',unit:'занятий',target:100,final:'Готовая работа',step:'Хобби 30 минут',amount:1,light:'Хобби 10 минут',lightAmount:1,titles:[[100,'Мастерица']]},
 ];
@@ -725,7 +728,7 @@ function openAudioDB(){return new Promise(r=>{let done=false;const fin=()=>{if(!
 function idbAll(){return new Promise(r=>{if(!idb)return r();const rq=idb.transaction('photos').objectStore('photos').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){USER[c.key]=c.value;c.continue()}else r()};rq.onerror=()=>r()})}
 function idbPut(k,v){USER[k]=v;if(idb)idb.transaction('photos','readwrite').objectStore('photos').put(v,k)}
 function idbDel(k){delete USER[k];if(idb)idb.transaction('photos','readwrite').objectStore('photos').delete(k)}
-function srcOf(s){if(!s)return'';if(s.startsWith('s:')){const p=STOCKS.find(x=>x.id===s.slice(2));return p?p.s:''}if(s.startsWith('u:'))return USER[s.slice(2)]||'';return s}
+function srcOf(s){if(!s)return'';if(s.startsWith('s:')){const id=s.slice(2),p=STOCKS.find(x=>x.id===id);return p?p.s:id.startsWith('my-')?`img/wish/${id}.jpg`:/^\d+-[0-9a-f]+$/.test(id)?`https://images.unsplash.com/photo-${id}?w=500&q=70&auto=format&fit=crop`:''}if(s.startsWith('u:'))return USER[s.slice(2)]||'';return s}
 const imgOf=q=>q.cover?srcOf(q.cover):q.img?srcOf('s:'+q.img):'';
 const thumb=(q,cls='thumb')=>{const s=imgOf(q);return s?`<div class="${cls}" style="background-image:url(${s})"></div>`:`<div class="${cls}">${q.icon}</div>`};
 
@@ -928,12 +931,13 @@ function finishOnboard(){
   S.quests=[...ob.quests.map(id=>newQuest(TPL.find(t=>t.id===id))),...(ob.custom||[])];
   if(ob.picked.length){if(STOCKS.length)Object.assign(S.board,JSON.parse(JSON.stringify(obBoard())));else{S.board.items=ob.picked.map(id=>({id:uid(),kind:'photo',src:'s:'+id,x:50,y:50,w:30,h:40,r:0,z:0,caption:'',done:false}));autoLayout()}S.board.laid=true}
   tab='home';location.hash='home';save();render();confetti();track('signup');
+  const mq=S.quests.find(q=>q.tpl==='money');if(mq)setTimeout(()=>{if(!$('.overlay'))editQuestSheet(mq.id)},1200);
 }
-function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
+function newQuest(t){const q={id:uid(),tpl:t.id,started:today()};['icon','img','title','sub','stat','type','unit','target','stages','final','step','ask','amount','light','lightAmount','ritual','freq'].forEach(k=>{if(t[k]!==undefined)q[k]=t[k]});return q}
 
 /* ---------- сегодня ---------- */
 function avaHTML(cls='ava',extra=''){const a=S.hero&&S.hero.ava?srcOf(S.hero.ava):'';return `<div class="${cls}" style="${a?`background-image:url(${a})`:''}">${a?'':esc((S.hero.name||'♡')[0].toUpperCase())}${extra}</div>`}
-function vHome(){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)&&!q.ritual),done=act.filter(q=>d.steps[q.id]).length,xp=xpTotal(),L=levelOf(xp),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
+function vHome(){const d=dget(today()),act=S.quests.filter(dueToday),done=act.filter(q=>d.steps[q.id]).length,xp=xpTotal(),L=levelOf(xp),aff=AFFIRM[new Date().getDate()%AFFIRM.length];
   const T=(t,ic,a,b,badge)=>`<button data-tab="${t}">${badge?`<em>${badge}</em>`:''}${ico(ic)}<b>${a}</b><small>${b}</small></button>`;
   return `<div class="hhead"><button data-act="ava" aria-label="Фото профиля">${avaHTML()}</button><div><small>${greet()},</small><b>${esc(S.hero.name)} ✨</b></div><span class="sp"></span><button class="icb" data-act="remind" aria-label="Напоминания">${ico('bell')}</button></div>
   <div class="brand home"><div class="t1">Мой план на</div><div class="year">2027</div><div class="tags">Цели • Развитие • Баланс • Счастье</div><div class="cdown">${ico('clock')} ${yearCountdown()}</div></div>
@@ -954,7 +958,7 @@ function speech(m){const d=dget(today()),act=S.quests.filter(q=>!qDone(q)),goal=
 const AFFIRM=['Я притягиваю свои мечты','Каждый день я ближе к цели','Я заслуживаю самого лучшего','Маленькие шаги — большие перемены','Мой 2027 — мой лучший год','Я верю в себя и свои силы','Я выбираю себя и свою мечту'];
 function vToday(){
   const k=today(),d=dget(k),light=!!d.lightMode,now=new Date();
-  const act=S.quests.filter(q=>!qDone(q)&&!q.ritual),list=showAll?act:act.slice(0,3),aff=AFFIRM[now.getDate()%AFFIRM.length],r=d.rit,mo=r.water&&r.move&&r.intent,sk=streak();
+  const act=S.quests.filter(dueToday),free=S.quests.filter(q=>!qDone(q)&&!q.ritual&&(q.freq==='free'||(q.freq==='week'&&!dueToday(q)))),list=showAll?act:act.slice(0,3),aff=AFFIRM[now.getDate()%AFFIRM.length],r=d.rit,mo=r.water&&r.move&&r.intent,sk=streak();
   const row=(on,attr,title,sub,extra='',right='')=>`<div class="arow ${on?'done':''}"><button class="sq ${on?'on':''}" ${attr}>${on?ico('check'):''}</button><div class="t"><b>${title}</b>${sub?`<small>${sub}</small>`:''}${extra}</div>${right}</div>`;
   const qrow=q=>{const st=d.steps[q.id],base=q.type==='check'?q.stages[Math.min(qProgress(q),q.stages.length-1)]:q.step,label=light&&q.light&&!st?q.light:base;
     return row(!!st,st?`data-undo="${q.id}" aria-label="Отменить"`:`data-do="${q.id}" aria-label="Отметить"`,esc(label),st?`✦ +${st.xp} опыта${st.amount&&q.ask?` · ${fmt(st.amount)} ${esc(q.unit)}`:''}`:esc(q.title),!st&&q.ask&&!light?`<label class="amtrow"><input class="amt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount}" id="amt-${q.id}">${esc(q.ask)}</label>`:'')};
@@ -973,7 +977,8 @@ function vToday(){
    ${S.board.items.some(i=>i.kind==='photo')?row(!!r.vXp,'data-act="vis"','Минутка визуализации',r.vXp?'✓ Сделано · +10 опыта':'1 минута с картой желаний','',`<button class="rplay" data-act="vis" aria-label="Смотреть">${ico('play')}</button>`):''}
   </div>
   ${act.length>3?`<button class="lite" style="margin:-4px 6px 12px" data-act="showall">${showAll?'Свернуть':`Ещё ${act.length-3} ${plural(act.length-3,'цель','цели','целей')}`}</button>`:''}
-  ${act.length?'':`<p class="mut sm" style="margin:0 6px 12px">Нет активных целей — добавь первую ♡</p>`}
+  ${act.length||free.length?'':`<p class="mut sm" style="margin:0 6px 12px">Нет активных целей — добавь первую ♡</p>`}
+  ${free.length?`<div class="sectt" style="margin-top:4px">Когда получится</div><div class="row" style="margin:0 2px 14px">${free.map(q=>`<button class="pill" data-openq="${q.id}">${q.icon||'⭐'} ${esc(q.title)} ＋</button>`).join('')}</div>`:''}
   <button class="addbtn" data-act="addq">${ico('plus')} Добавить цель</button>`;
 }
 
@@ -1025,14 +1030,35 @@ function vQuests(){const f=QF.find(x=>x[0]===qfilter)||QF[0],list=S.quests.filte
   <div style="height:40px"></div>`;
 }
 
+/* ---- как часто и своя цель ---- */
+const FREQ={day:'Каждый день',week:'Раз в неделю',free:'Когда получится'};
+const weekKeys=()=>{const t=new Date(),dow=(t.getDay()+6)%7;return [...Array(dow+1)].map((_,i)=>key(addDays(t,-i)))};
+function dueToday(q){if(qDone(q)||q.ritual)return false;const f=q.freq||'day';if(f==='free')return false;if(f==='week')return !weekKeys().some(k=>k!==today()&&dget(k).steps[q.id]);return true}
+function logStep(id,amount,el){const q=qById(id);if(!q)return;const before=levelOf(xpTotal()).l,stB=qStages(q),doneB=qDone(q),dd=day(today()),st=dd.steps[id];
+  if(st){st.amount=(+st.amount||0)+amount}else dd.steps[id]={amount,light:false,xp:10};
+  save();if(!st)xpFly(10,el);haptic('success');sparkle(el);
+  const L=levelOf(xpTotal()).l;
+  if(qDone(q)&&!doneB)setTimeout(()=>celebrate('🏆','Цель достигнута!',`${q.title}: ${q.final}. +500 опыта`),400);
+  else if(qStages(q)>stB)setTimeout(()=>celebrate('⭐',`Этап ${qStages(q)} из 4`,`${q.title} — ${Math.round(qPct(q)*100)}%. +100 опыта`),400);
+  else if(L>before)setTimeout(()=>celebrate('👑',`Уровень ${L}!`,`${S.hero.name}, ты растёшь — так держать ✦`),400)}
+function editQuestSheet(id){const q=qById(id);if(!q)return;const f=q.freq||'day',num=q.type!=='check';
+  sheet(`<h2>Настроить цель</h2><form id="editQ" data-q="${q.id}" style="display:grid;gap:10px;margin-top:12px">
+   <label class="mut sm">Название<input class="field" name="title" value="${esc(q.title)}" style="margin-top:4px"></label>
+   ${num?`<label class="mut sm">${q.unit==='₽'?'Сколько хочу накопить':'Цель'}<div class="row" style="flex-wrap:nowrap;margin-top:4px"><input class="field" name="target" type="number" inputmode="decimal" min="1" value="${qTarget(q)}"><input class="field" name="unit" value="${esc(q.unit||'')}" style="width:90px"></div></label>
+   ${q.unit==='₽'?`<div class="row">${[50000,100000,300000,500000,1000000].map(v=>`<button type="button" class="pill" data-amtpick="${v}">${fmt(v)} ₽</button>`).join('')}</div>`:''}`:''}
+   <div class="mut sm">Как часто<div class="row" style="margin-top:6px">${Object.entries(FREQ).map(([k,n])=>`<label class="pill ${f===k?'on':''}" style="cursor:pointer"><input type="radio" name="freq" value="${k}" ${f===k?'checked':''} hidden>${n}</label>`).join('')}</div></div>
+   <label class="mut sm">Шаг<input class="field" name="step" value="${esc(q.step||'')}" style="margin-top:4px"></label>
+   <p class="mut" style="font-size:12px">«Когда получится» — цель не появится в списке на каждый день, а прогресс ты будешь добавлять сама в карточке цели.</p>
+   <button class="btn wide">Сохранить</button></form>`)}
 function questSheet(id){const q=qById(id);if(!q)return;const p=qProgress(q),t=qTarget(q),pct=qPct(q);
-  sheet(`<div class="row" style="flex-wrap:nowrap;gap:12px">${thumb(q).replace('class="thumb"','class="thumb" style="width:84px;height:84px"')}<div style="flex:1"><h2>${esc(q.title)}</h2><p class="mut sm" style="font-weight:700">${STATS[q.stat][0]} ${STATS[q.stat][1]} · финал: ${esc(q.final||'')}</p></div></div>
+  sheet(`<div class="row" style="flex-wrap:nowrap;gap:12px">${thumb(q,'thumb tbig')}<div style="flex:1"><h2>${esc(q.title)}</h2><p class="mut sm" style="font-weight:700">${STATS[q.stat][0]} ${STATS[q.stat][1]} · финал: ${esc(q.final||'')}</p></div></div>
    <div style="display:flex;justify-content:space-between;margin:18px 0 6px;font-weight:800"><span>${q.type==='check'?`${Math.min(p,t)} из ${t} этапов`:q.type==='best'?`Рекорд: ${fmt(p)} из ${fmt(t)} ${q.unit}`:`${fmt(p)} из ${fmt(t)} ${q.unit}`}</span><span>${Math.round(pct*100)}%</span></div>
    <div class="bar" style="height:10px"><i style="width:${pct*100}%"></i></div>
    <div class="row" style="justify-content:space-between;margin:8px 0 14px">${[1,2,3,4].map(i=>`<span class="pill ${pct>=i/4?'on':''}">${i<4?'⭐ этап '+i:'👑 финал'}</span>`).join('')}</div>
-   ${q.type==='check'?q.stages.map((s,i)=>`<div class="stage ${i<p?'d':''}">${i<p?'✓':'○'} ${esc(s)}</div>`).join(''):`<p class="sm" style="font-weight:700">Каждый день: ${esc(q.step)}</p>`}
+   ${q.type==='check'?q.stages.map((s,i)=>`<div class="stage ${i<p?'d':''}">${i<p?'✓':'○'} ${esc(s)}</div>`).join(''):`<p class="sm" style="font-weight:700">${FREQ[q.freq||'day']}: ${esc(q.step)}</p>`}
+   ${(q.type==='sum'||q.type==='count')&&!qDone(q)?`<div class="qadd"><span class="mut sm">${q.unit==='₽'?'Отложила сегодня':'Добавить сегодня'}</span><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input class="field" id="qaddAmt" type="number" inputmode="decimal" min="0" step="any" value="${q.amount||1}"><span class="mut" style="white-space:nowrap">${esc(q.unit||'')}</span><button class="btn sm" data-qadd="${q.id}">＋ Добавить</button></div></div>`:''}
    <p class="mut sm" style="font-weight:700;margin-top:8px">${qDone(q)?'🏆 Квест пройден! +500 опыта':forecast(q)?'В таком темпе '+forecast(q):'Начато '+fromKey(q.started).toLocaleDateString('ru',{day:'numeric',month:'long'})}</p>
-   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button><span class="sp"></span><button class="pill" data-delq="${q.id}">Удалить</button></div>`)}
+   <div class="row" style="margin-top:16px"><button class="btn sm" data-act="closeSheet">Готово</button><button class="pill" data-qedit="${q.id}">✎ Настроить</button><button class="pill" data-act="cover" data-q="${q.id}">📷 Обложка</button><span class="sp"></span><button class="pill" data-delq="${q.id}">Удалить</button></div>`)}
 function addQuestSheet(only){const used=S.quests.map(q=>q.tpl);
   sheet(`<h2>Новая цель ♡</h2><p class="mut sm" style="margin-bottom:14px">Придумай свою или возьми готовую</p>
    <form id="customQ" class="card" style="display:grid;gap:8px;margin-bottom:16px">
@@ -1050,7 +1076,7 @@ function addQuestSheet(only){const used=S.quests.map(q=>q.tpl);
    ${TPL.filter(t=>!used.includes(t.id)).map(t=>`<button class="tpl" data-addtpl="${t.id}">${thumb(t)}<span style="flex:1"><b>${t.title}</b><small>${t.sub}</small></span><span style="color:var(--acc2);font-size:20px">＋</span></button>`).join('')}`}`)}
 document.addEventListener('input',e=>{if(e.target.id==='letterText'){const c=$('#lcnt');if(c)c.textContent=e.target.value.length;return}if(e.target.dataset.afftip===undefined)return;const box=e.target.parentNode.querySelector('.afftips'),t=e.target.value.trim();if(!box)return;
   const tips=affTips(t);box.innerHTML=!t?'':tips.length?tips.map(x=>`<div class="w">💡 ${esc(x)}</div>`).join(''):(t.length>12?'<div class="ok">✦ Отлично сформулировано!</div>':'')});
-document.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.form&&e.target.form.id==='customQ'){const chk=e.target.value==='check';$$('.only-check',e.target.form).forEach(x=>x.style.display=chk?'block':'none');$$('.only-num',e.target.form).forEach(x=>x.style.display=chk?'none':'');const u=e.target.form.elements.unit;if(e.target.value==='sum'&&u.value==='занятий')u.value='км'}});
+document.addEventListener('change',e=>{if(e.target.name==='freq'&&e.target.form&&e.target.form.id==='editQ'){$$('#editQ label.pill').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));return}if(e.target.name==='type'&&e.target.form&&e.target.form.id==='customQ'){const chk=e.target.value==='check';$$('.only-check',e.target.form).forEach(x=>x.style.display=chk?'block':'none');$$('.only-num',e.target.form).forEach(x=>x.style.display=chk?'none':'');const u=e.target.form.elements.unit;if(e.target.value==='sum'&&u.value==='занятий')u.value='км'}});
 
 /* ---------- героиня ---------- */
 function vHero(){
@@ -1576,7 +1602,10 @@ document.addEventListener('click',e=>{
     haptic('light');const all=r.water&&r.move&&r.intent;if(all&&!r.mXp){r.mXp=15;xpFly(15,b);sparkle(b)}else if(!all)r.mXp=0;save();return render()}
   if(d.openq)return questSheet(d.openq);
   if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
-  if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');S.quests.push(newQuest(TPL.find(t=>t.id===d.addtpl)));closeSheet();save();render();return toast('Цель добавлена ♡')}
+  if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');const nq=newQuest(TPL.find(t=>t.id===d.addtpl));S.quests.push(nq);closeSheet();save();render();if(nq.type==='sum')return editQuestSheet(nq.id);return toast('Цель добавлена ♡')}
+  if(d.qedit)return editQuestSheet(d.qedit);
+  if(d.amtpick){const f=$('#editQ');if(f)f.elements.target.value=d.amtpick;return}
+  if(d.qadd){const v=parseFloat(($('#qaddAmt')||{}).value);if(isNaN(v)||v<=0)return toast('Укажи сумму');const id=d.qadd;logStep(id,v,b);closeSheet();render();return toast('Добавлено ✨')}
   if(d.hlook||d.hcolor){if(d.hlook)S.hero.look=+d.hlook;if(d.hcolor)S.hero.color=d.hcolor;S.hero.name=$('#heName').value.trim()||S.hero.name;save();editHeroSheet();render();return}
   if(d.color){S.color=d.color;save();render();if($('.sheet'))sheetTheme();return}
   if(d.addaff){const t=prompt('Поправь под себя — цифры, город, сумму:',d.addaff);if(t)addAff(t);return}
@@ -1672,6 +1701,9 @@ document.addEventListener('click',e=>{
   if(a==='reset'){if(confirm('Стереть героиню, квесты и карту и начать заново?')){localStorage.removeItem(LS);Object.keys(USER).forEach(idbDel);const c=S.color;S=blank();S.color=c;ob.step=0;render()}return}
 });
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+  if(f.id==='editQ'){const q=qById(f.dataset.q);if(!q)return;const E=f.elements,t=E.title.value.trim();if(t)q.title=t;
+    if(E.target){const v=parseFloat(E.target.value);if(v>0){q.target=v;const u=E.unit.value.trim();if(u){q.unit=u;if(q.ask)q.ask=u}q.final=q.tpl==='money'?`Подушка ${fmt(v)} ${q.unit}`:`${fmt(v)} ${q.unit}`;q.sub=`${fmt(v)} ${q.unit}`}}
+    const fr=E.freq.value;if(FREQ[fr])q.freq=fr;const st=E.step.value.trim();if(st)q.step=st;save();closeSheet();render();return questSheet(q.id)}
   if(f.id==='customQ'){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');
     const E=f.elements,type=E.type.value,title=E.title.value.trim(),stages=E.stages.value.split('\n').map(s=>s.trim()).filter(Boolean);
     if(!title)return toast('Напиши название цели');
@@ -1706,7 +1738,7 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&
   try{const c=await cloudLoad();if(c&&c.v&&(c.savedAt||0)>(S.savedAt||0)){S=Object.assign(blank(),c);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}}catch(e){}
   openAudioDB().then(()=>{try{if(adb){const q=adb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}});
   if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
-  S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
+  S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img;if(q.tpl==='money'&&!q.freq){q.freq='free';if(q.step==='Отложить денежку')q.step='Отложить деньги'}});
   if(STOCKS.length)S.board.items=S.board.items.filter(i=>!(i.kind==='photo'&&i.src.startsWith('s:')&&!STOCKS.some(p=>p.id===i.src.slice(2))));
   const tg=TG();if(tg){try{tg.ready();tg.expand();if(!S.hero&&tg.initDataUnsafe&&tg.initDataUnsafe.user)ob.name=tg.initDataUnsafe.user.first_name||''}catch(e){}}
   render();
