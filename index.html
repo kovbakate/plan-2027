@@ -936,7 +936,7 @@ function vHero(){
    ${R('editHero','user','Мои данные')}
    ${R('pTheme','palette','Оформление',`<span class="mut sm">${th[1]}</span><span class="sw"></span>`)}
    ${R('remind','bell','Напоминания')}
-   ${R('pMusic','sparkle','Музыка для визуализации',`<span class="mut sm">${trackName(S.music||'garden')}</span><span class="chev">${ico('chev')}</span>`)}
+   ${R('pMusic','sparkle','Музыка для визуализации',`<span class="mut sm">${trackName(musicKind())}</span><span class="chev">${ico('chev')}</span>`)}
    ${R('pBackup','cloud','Резервное копирование')}
    ${R('pStats','star','Характеристики и титулы')}
    ${R('pAbout','info','О приложении')}
@@ -951,7 +951,7 @@ function sheetBackup(){sheet(`<h2>Резервное копирование</h2>
    <button class="btn wide" data-act="export">Сохранить копию</button><button class="btn ghost wide" style="margin-top:10px" data-act="import">Загрузить из файла</button>`)}
 function sheetStats(){const T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));sheet(`<h2>Характеристики</h2><div style="margin:10px 0 16px">${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1"><i style="width:${v/max*100}%"></i></div><b style="width:40px;text-align:right">${v}</b></div>`}).join('')}</div>
    <h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}`)}
-function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
+function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
 
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
 
@@ -1102,7 +1102,8 @@ function setVisImg(el,src){el.style.filter='';el.style.backgroundImage=`url(${sr
 function visCardHTML(){const ph=S.board.items.find(i=>i.kind==='photo');if(!ph)return '';const done=dget(today()).rit.vXp;
   return `<button class="ritual photo-card" style="width:100%;text-align:left;margin-top:12px;background-image:linear-gradient(100deg,#1d0f3ae6 35%,#1d0f3a33),url(${srcOf(ph.src)})" data-act="vis"><span style="color:var(--acc2)">${ico('eye')}</span><span style="flex:1"><h3>Минутка визуализации</h3><span class="sm" style="opacity:.9;font-weight:700;display:block;margin-top:3px">${done?'✓ Сегодня сделано ♡':'1 минута с картой желаний · +10 опыта'}</span></span><span class="playb">▶</span></button>`}
 /* ---- спокойная музыка для визуализации (генерируется в браузере) ---- */
-const TRACKS=[['garden','Тихий сад','мягкие аккорды и редкие колокольчики'],['sea','Море','шум волн и тёплый фон'],['stars','Звёзды','хрустальный звон и глубокая тишина'],['mine','Своя музыка','файл с твоего телефона'],['off','Без музыки','только тишина']];
+const TRACKS=[['calm','Медитация','спокойное пианино · Kevin MacLeod'],['mine','Своя музыка','файл с твоего телефона'],['off','Без музыки','только тишина']];
+const musicKind=()=>['calm','mine','off'].includes(S.music)?S.music:'calm';
 let AC=null,MUS=null,mineURL=null,silentEl=null;
 const trackName=k=>(TRACKS.find(t=>t[0]===k)||TRACKS[0])[1];
 function audioUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
@@ -1113,9 +1114,9 @@ function actx(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
 function mkReverb(ac,sec){const len=ac.sampleRate*sec,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}const cv=ac.createConvolver();cv.buffer=b;return cv}
 const mf=m=>440*Math.pow(2,(m-69)/12);
 function stopMusic(fade=2.5){const m=MUS;MUS=null;if(!m)return;m.timers.forEach(clearInterval);const ac=AC;if(ac&&m.out){const t=ac.currentTime;m.out.gain.cancelScheduledValues(t);m.out.gain.setValueAtTime(m.out.gain.value,t);m.out.gain.linearRampToValueAtTime(0,t+fade)}setTimeout(()=>{try{m.out.disconnect()}catch(e){}if(m.el){m.el.pause();m.el.src=''}(m.nodes||[]).forEach(n=>{try{n.stop()}catch(e){}})},fade*1000+200)}
-function startMusic(kind){stopMusic(.6);kind=kind||'garden';if(kind==='off')return;audioUnlock();const ac=actx(),out=ac.createGain(),t0=ac.currentTime;
-  out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(kind==='mine'?.9:1,t0+4);out.connect(ac.destination);const m={out,timers:[],kind};MUS=m;
-  if(kind==='mine'){if(!mineURL){toast('Сначала выбери музыку в профиле ♡');return}const el=new Audio(mineURL);el.loop=true;el.setAttribute('playsinline','');m.el=el;try{ac.createMediaElementSource(el).connect(out)}catch(e){}el.play().catch(()=>toast('Не получилось включить файл'));return}
+function startMusic(kind){stopMusic(.6);kind=['calm','mine','off'].includes(kind)?kind:'calm';if(kind==='off')return;audioUnlock();const ac=actx(),out=ac.createGain(),t0=ac.currentTime;
+  out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(.9,t0+3);out.connect(ac.destination);const m={out,timers:[],kind};MUS=m;
+  if(kind==='calm'||kind==='mine'){const url=kind==='mine'?mineURL:'music/meditation.mp3';if(!url){toast('Сначала выбери музыку в профиле ♡');return}const el=new Audio(url);el.loop=true;el.setAttribute('playsinline','');m.el=el;try{ac.createMediaElementSource(el).connect(out)}catch(e){}el.play().catch(()=>toast('Не получилось включить файл'));return}
   const rv=mkReverb(ac,kind==='stars'?6:4.5),wet=ac.createGain(),dry=ac.createGain(),bus=ac.createGain(),lp=ac.createBiquadFilter();
   wet.gain.value=kind==='stars'?.85:.6;dry.gain.value=.45;rv.connect(wet);wet.connect(out);dry.connect(out);bus.connect(dry);bus.connect(rv);
   lp.type='lowpass';lp.frequency.value=kind==='sea'?900:1300;lp.connect(bus);
@@ -1130,18 +1131,18 @@ function startMusic(kind){stopMusic(.6);kind=kind||'garden';if(kind==='off')retu
     const src=ac.createBufferSource();src.buffer=nb;src.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=ac.createGain();g.gain.value=.16;
     const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.09;lg.gain.value=.13;lfo.connect(lg);lg.connect(g.gain);src.connect(f);f.connect(g);g.connect(out);src.start();lfo.start();
     m.nodes=[src,lfo]}}
-function musicSheet(){const cur=S.music||'garden';sheet(`<h2>Музыка для визуализации</h2><p class="mut sm" style="margin:6px 0 14px">Спокойные мелодии создаются прямо в телефоне — без интернета. Нажми ▶, чтобы послушать.</p>
+function musicSheet(){const cur=musicKind();sheet(`<h2>Музыка для визуализации</h2><p class="mut sm" style="margin:6px 0 14px">Спокойная мелодия для медитации или твоя любимая музыка с телефона. Нажми ▶, чтобы послушать.</p>
   <div class="plist" style="margin:0 0 12px">${TRACKS.map(([k,n,d])=>`<button data-music="${k}"><i class="sq ${cur===k?'on':''}" style="border-radius:50%">${cur===k?ico('check'):''}</i><span><b style="font-weight:500;display:block">${n}${k==='mine'&&S.musicName?` · <span class="mut sm">${esc(S.musicName)}</span>`:''}</b><small class="mut">${d}</small></span>${k==='off'?'':`<span class="rplay" data-mprev="${k}" aria-label="Послушать">${MUS&&MUS.kind===k?'■':ico('play')}</span>`}</button>`).join('')}</div>
   <button class="btn ghost wide" data-act="pickaudio">🎵 Выбрать музыку с телефона</button>
-  <p class="mut" style="font-size:11.5px;margin-top:10px;line-height:1.4">Подойдёт любой файл mp3 или m4a из памяти телефона. Музыка из Яндекс Музыки, ВК или Spotify сюда не добавляется — у них своя защита. На iPhone проверь, что звук не выключен.</p>`)}
+  <p class="mut" style="font-size:11.5px;margin-top:10px;line-height:1.4">Подойдёт любой файл mp3 или m4a из памяти телефона. Музыка из Яндекс Музыки, ВК или Spotify сюда не добавляется — у них своя защита. На iPhone проверь, что звук не выключен.<br><br>Музыка «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), лицензия Creative Commons: By Attribution 4.0.</p>`)}
 function visualize(){const ph=S.board.items.filter(i=>i.kind==='photo');if(!ph.length)return toast('Сначала добавь мечты на карту ♡');
   const own=S.board.items.filter(i=>i.kind==='note'||i.kind==='aff').map(i=>i.text),txt=own.length?own:['Мои мечты сбываются легко','Я достойна всего самого лучшего','Я благодарю за всё, что уже есть'];
-  const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><button class="vm" aria-label="Звук">${(S.music||'garden')==='off'?'♪ выкл':'♪ '+trackName(S.music||'garden')}</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
+  const o=document.createElement('div');o.className='vis';o.innerHTML=`<div class="vimg"></div><div class="vimg"></div><div class="vshade"></div><div class="vtxt script"></div><div class="vbar"><i></i></div><button class="vx" aria-label="Закрыть">✕</button><button class="vm" aria-label="Звук">${(musicKind())==='off'?'♪ выкл':'♪ '+trackName(musicKind())}</button><div class="vhint">Дыши медленно и представь, что это уже случилось ♡</div>`;document.body.append(o);
   const T=60000,t0=Date.now(),imgs=o.querySelectorAll('.vimg'),tx=o.querySelector('.vtxt'),bar=o.querySelector('.vbar i');let i=0,raf;
   ph.forEach(p=>{const h=hiRes(p.src);if(h){const im=new Image();im.src=h}});
   const show=()=>{const k=i,el=imgs[k%2];setVisImg(el,ph[k%ph.length].src);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');imgs[(k+1)%2].classList.remove('on');tx.classList.remove('on');setTimeout(()=>{tx.textContent=txt[k%txt.length];tx.classList.add('on')},500);i++};
-  show();const iv=setInterval(show,6000);startMusic(S.music||'garden');
-  const vm=o.querySelector('.vm');vm.onclick=()=>{if(MUS){stopMusic(1);vm.textContent='♪ выкл'}else{const k=(S.music&&S.music!=='off')?S.music:'garden';startMusic(k);vm.textContent='♪ '+trackName(k)}};
+  show();const iv=setInterval(show,6000);startMusic(musicKind());
+  const vm=o.querySelector('.vm');vm.onclick=()=>{if(MUS){stopMusic(1);vm.textContent='♪ выкл'}else{const k=musicKind()==='off'?'calm':musicKind();startMusic(k);vm.textContent='♪ '+trackName(k)}};
   const stop=()=>{clearInterval(iv);cancelAnimationFrame(raf);stopMusic(2.5);o.remove()};
   const finish=()=>{stop();const r=day(today()).rit;if(!r.vXp){r.vXp=10;save();render();celebrate('🔮','Ты это видишь!','+10 опыта. Мечты стали ещё ближе ♡');checkMedals()}else celebrate('🔮','Красиво ♡','Опыт за визуализацию сегодня уже получен — приходи завтра')};
   const tick=()=>{const p=(Date.now()-t0)/T;bar.style.width=Math.min(100,p*100)+'%';if(p>=1)return finish();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
