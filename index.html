@@ -1780,6 +1780,8 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&
   try{drawSky()}catch(e){}
   try{await openDB();await idbAll()}catch(e){}
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  try{if(location.hash.startsWith('#migrate=')){const raw=decodeURIComponent(escape(atob(location.hash.slice(9)))),d=JSON.parse(raw);history.replaceState(null,'',location.pathname+location.search);
+    if(d&&d.v&&(!S.hero||(d.savedAt||0)>(S.savedAt||0))){S=Object.assign(blank(),d);localStorage.setItem(LS,JSON.stringify(S));setTimeout(()=>toast('Твой план переехал на новый адрес ♡'),1500)}}}catch(e){}
   try{const c=await cloudLoad();if(c&&c.v&&(c.savedAt||0)>(S.savedAt||0)){S=Object.assign(blank(),c);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}}catch(e){}
   openAudioDB().then(()=>{try{if(adb){const q=adb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}});
   if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
