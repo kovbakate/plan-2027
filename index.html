@@ -895,7 +895,7 @@ async function marCard(M){const W=1080,H=1920,cv=document.createElement('canvas'
   g.font='500 110px "Cormorant Garamond", serif';const words=('«'+M.n+'»');g.fillText(words,W/2,1270);
   g.fillStyle='#dcc3f3';g.font='500 64px Manrope, sans-serif';g.fillText(`${M.d} ${plural(M.d,'день','дня','дней')} подряд ✨`,W/2,1400);
   g.fillStyle='#b6a6bf';g.font='400 44px Manrope, sans-serif';g.fillText(`${S.hero.name} · ${longDate(today())}`,W/2,1500);
-  g.font='300 42px Manrope, sans-serif';g.fillStyle='#e9dfee';g.fillText('Мой план на 2027 ♡',W/2,1780);
+  g.font='300 42px Manrope, sans-serif';g.fillStyle='#e9dfee';g.fillText('Мой план на 2027 ♡',W/2,1760);g.font='400 32px Manrope, sans-serif';g.fillStyle='#b6a6bf';g.fillText('@YearOfMe_bot',W/2,1820);
   cv.toBlob(b=>showWallpaper(b,'marafon-2027.png'),'image/png')}
 
 /* ---------- дневник благодарности ---------- */
@@ -939,7 +939,8 @@ function vOnboard(){
    <button class="btn wide" data-obfinish="1">✦ Начать мой 2027</button></div>`;
 }
 /* ---- учёт входов для админки (только если задан trackUrl) ---- */
-function track(event){try{const url=(window.APP_CONFIG||{}).trackUrl;if(!url)return;
+const API_URL=()=>((window.APP_CONFIG||{}).apiUrl||'').replace(/\/$/,'');
+function track(event){try{const url=API_URL()?API_URL()+'/track':(window.APP_CONFIG||{}).trackUrl;if(!url)return;
   let did=localStorage.getItem('plan2027-did');if(!did){did='w'+uid()+uid();localStorage.setItem('plan2027-did',did)}
   const tg=TG(),u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
   const p={event,id:u?'tg'+u.id:did,name:u?[u.first_name,u.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u&&u.username||'',source:u?'telegram':'web',initData:tg&&tg.initData||'',level:S.hero?levelOf(xpTotal()).l:'',goals:S.quests.length,streak:S.hero?streak():''};
@@ -1130,10 +1131,14 @@ function feedbackSheet(){sheet(`<h2>Напиши автору ♡</h2><p class="
   <div class="row" style="margin-bottom:10px">${[['idea','💡 Идея'],['bug','🐞 Ошибка'],['love','💜 Отзыв']].map(([k,n])=>`<button class="pill ${fbType===k?'on':''}" data-fbtype="${k}">${n}</button>`).join('')}</div>
   <textarea class="field" id="fbText" rows="5" maxlength="2000" placeholder="Расскажи, что хочешь…"></textarea>
   <input class="field" id="fbContact" style="margin-top:10px" maxlength="120" placeholder="Как с тобой связаться (необязательно): @ник или почта">
-  <button class="btn wide" style="margin-top:12px" data-act="fbsend">Отправить в Telegram</button>
-  <p class="mut" style="font-size:11px;margin-top:10px;line-height:1.4">Откроется чат с автором (@${FB_TG}) с твоим сообщением — останется нажать «Отправить».</p>`)}
+  <button class="btn wide" style="margin-top:12px" data-act="fbsend">${API_URL()?'Отправить':'Отправить в Telegram'}</button>
+  <p class="mut" style="font-size:11px;margin-top:10px;line-height:1.4">${API_URL()?'Сообщение сразу придёт автору в Telegram. Вместе с ним отправятся твоё имя и ник — чтобы автор могла ответить.':`Откроется чат с автором (@${FB_TG}) с твоим сообщением — останется нажать «Отправить».`}</p>`)}
 function sendFeedback(){const te=$('#fbText'),ce=$('#fbContact'),t=te?te.value.trim():'',c=ce?ce.value.trim():'';if(t.length<3)return toast('Напиши хотя бы пару слов ♡');
   const url=(window.APP_CONFIG||{}).trackUrl,TT={idea:'💡 Идея',bug:'🐞 Ошибка',love:'💜 Отзыв'};
+  if(API_URL()){const tg0=TG(),u0=tg0&&tg0.initDataUnsafe&&tg0.initDataUnsafe.user;const btn=$('[data-act=fbsend]');if(btn){btn.disabled=true;btn.textContent='Отправляю…'}
+    fetch(API_URL()+'/feedback',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:fbType,text:t.slice(0,2000),contact:c.slice(0,120),id:u0?'tg'+u0.id:(localStorage.getItem('plan2027-did')||''),name:u0?[u0.first_name,u0.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u0&&u0.username||'',source:u0?'telegram':'web',initData:tg0&&tg0.initData||'',page:tab,ua:navigator.userAgent.slice(0,180)})})
+     .then(r=>{if(!r.ok)throw 0;closeSheet();haptic('success');toast('Сообщение отправлено автору — спасибо ♡')})
+     .catch(()=>{if(btn){btn.disabled=false;btn.textContent='Отправить'}toast('Не получилось отправить, попробуй ещё раз')});return}
   const msg=`${TT[fbType]||'💬'} · Мой план на 2027\n\n${t}${c?`\n\nКонтакт: ${c}`:''}\n— ${(S.hero&&S.hero.name)||''}`,link='https://t.me/'+FB_TG+'?text='+encodeURIComponent(msg.slice(0,1500));
   const tgw=TG();try{if(tgw&&tgw.openTelegramLink&&tgw.initData)tgw.openTelegramLink(link);else window.open(link,'_blank')}catch(x){location.href=link}
   if(!url){closeSheet();haptic('success');return toast('Открываю Telegram — нажми «Отправить» ♡')}
@@ -1473,7 +1478,7 @@ async function exportStory(){const b=await drawBoard(),W=1080,H=1920,cv=document
   g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='86px "Marck Script", cursive';g.fillText('Моя карта желаний',W/2,by/2+12);
   g.save();g.shadowColor='#0005';g.shadowBlur=50;g.shadowOffsetY=20;rr(g,bx,by,bw,bh,40);g.fillStyle='#fff';g.fill();g.restore();
   g.save();rr(g,bx,by,bw,bh,40);g.clip();g.drawImage(b,bx,by,bw,bh);g.restore();
-  g.fillStyle=ink;g.font='800 42px Nunito, sans-serif';g.fillText('2027 — всё сбудется ✦',W/2,by+bh+(H-by-bh)/2);
+  g.fillStyle=ink;g.font='800 42px Nunito, sans-serif';g.fillText('2027 — всё сбудется ✦',W/2,by+bh+(H-by-bh)/2-22);g.font='500 30px Manrope, sans-serif';g.globalAlpha=.75;g.fillText('@YearOfMe_bot',W/2,by+bh+(H-by-bh)/2+30);g.globalAlpha=1;
   cv.toBlob(bl=>showWallpaper(bl,'karta-stories-2027.png'),'image/png')}
 async function drawBoard(){
   const W=1080,H=Math.round(W*boardH()),u=W/100,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');

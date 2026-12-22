@@ -76,7 +76,8 @@ const MON=['янв','фев','мар','апр','мая','июн','июл','ав�
 const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const fmtDate=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
 const ago=d=>{const m=Math.round((Date.now()-d)/6e4);if(m<2)return'только что';if(m<60)return`${m} мин назад`;const h=Math.round(m/60);if(h<24)return`${h} ${plural(h,'час','часа','часов')} назад`;const dd=Math.round(h/24);return dd===1?'вчера':`${dd} ${plural(dd,'день','дня','дней')} назад`};
-const URL_=(window.APP_CONFIG||{}).trackUrl||'';
+const API_=((window.APP_CONFIG||{}).apiUrl||'').replace(/\/$/,'');
+const URL_=API_?API_+'/api/stats':((window.APP_CONFIG||{}).trackUrl||'');
 const DEMO=new URLSearchParams(location.search).has('demo');
 let rows=[],fb=[],filter='all',q='';
 function demoFb(){const n=Date.now();return [[new Date(n-36e5).toISOString(),'💡 Идея','Добавьте марафон про чтение книг, очень хочу ✨','@anya.dreams','Аня','anya.dreams','telegram','mar','да'],[new Date(n-26e6).toISOString(),'🐞 Ошибка','Не сохраняется фото на заставку на айфоне','','Маша','','web','board',''],[new Date(n-90e6).toISOString(),'💜 Отзыв','Обожаю минутку визуализации, каждый вечер смотрю 💜','','Лиза','liza_k','telegram','home','да']]}
@@ -86,7 +87,7 @@ function demoRows(){const names=[['Катя','katya_plan'],['Аня','anya.dream
   return out}
 
 function login(err){$('#app').innerHTML=`<div class="glass login"><h1>Админка</h1><p class="mut">Мой план на 2027</p>
-  ${URL_?'':`<p class="err" style="margin-top:14px">Админка ещё не подключена: в файле config.js нет адреса таблицы. <a href="?demo=1" style="color:var(--acc2)">Посмотреть на примере</a></p>`}
+  ${URL_?'':`<p class="err" style="margin-top:14px">Админка ещё не подключена: в файле config.js нет адреса сервера. <a href="?demo=1" style="color:var(--acc2)">Посмотреть на примере</a></p>`}
   <form id="lf" style="margin-top:18px"><input class="field" id="key" type="password" placeholder="Пароль" autocomplete="current-password"><div class="err">${err||''}</div><button class="btn" style="width:100%">Войти</button></form></div>`;
   $('#lf').onsubmit=e=>{e.preventDefault();const k=$('#key').value.trim();if(!k)return;localStorage.setItem('plan2027-admin',k);load()}}
 
