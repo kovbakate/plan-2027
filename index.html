@@ -605,6 +605,8 @@ input,textarea,select{color-scheme:dark}
 .brand.home .tags{animation:rise 1s .35s ease-out both}
 .brand.home .cdown{animation:rise 1s .5s ease-out both;box-shadow:0 0 18px #b48fd833}
 @media (prefers-reduced-motion:reduce){.brand.home *,.tw{animation:none!important}}
+.fbk{text-align:center;margin:4px 0 10px}
+.fbk button{font-size:12px;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -1108,7 +1110,8 @@ function vHero(){
    ${R('pBackup','cloud','Резервное копирование')}
    ${R('pStats','star','Характеристики и титулы')}
    ${R('pAbout','info','О приложении')}
-  </div>`;
+  </div>
+  <p class="fbk"><button data-act="feedback">Оставить отзыв или сообщить об ошибке</button></p>`;
 }
 function sheetTheme(){sheet(`<h2>Оформление</h2><p class="mut sm" style="margin:6px 0 14px">Выбери оттенок приложения</p><div class="themes">${THEMES.map(([id,n,g])=>`<button class="${S.color===id?'on':''}" data-color="${id}"><i style="background:${g}"></i>${n}</button>`).join('')}</div><button class="btn wide" style="margin-top:16px" data-act="closeSheet">Готово</button>`)}
 function sheetRemind(){sheet(`<h2>Напоминания</h2><p class="mut sm" style="margin:8px 0 14px">Добавь в календарь телефона: утром он напомнит про аффирмацию и шаг к цели, вечером — про чтение и минутку визуализации. Каждый день до конца 2027.</p>
@@ -1119,7 +1122,19 @@ function sheetBackup(){sheet(`<h2>Резервное копирование</h2>
    <button class="btn wide" data-act="export">Сохранить копию</button><button class="btn ghost wide" style="margin-top:10px" data-act="import">Загрузить из файла</button>`)}
 function sheetStats(){const T=titles(),max=Math.max(100,...Object.keys(STATS).map(statXp));sheet(`<h2>Характеристики</h2><div style="margin:10px 0 16px">${Object.entries(STATS).map(([k,[e,n]])=>{const v=statXp(k);return `<div class="srow"><span>${e}</span><span style="width:96px">${n}</span><div class="bar" style="flex:1"><i style="width:${v/max*100}%"></i></div><b style="width:40px;text-align:right">${v}</b></div>`}).join('')}</div>
    <h3 style="margin-bottom:10px">Титулы</h3>${T.length?`<div class="row">${T.map(t=>`<span class="pill">🎀 ${esc(t)}</span>`).join('')}</div>`:'<p class="mut sm">Первые титулы появятся по мере прохождения целей</p>'}`)}
-function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="reset">Начать заново</button>`)}
+let fbType='idea';
+function feedbackSheet(){sheet(`<h2>Напиши автору ♡</h2><p class="mut sm" style="margin:6px 0 12px">Идея, отзыв или что-то не работает — я прочитаю каждое сообщение</p>
+  <div class="row" style="margin-bottom:10px">${[['idea','💡 Идея'],['bug','🐞 Ошибка'],['love','💜 Отзыв']].map(([k,n])=>`<button class="pill ${fbType===k?'on':''}" data-fbtype="${k}">${n}</button>`).join('')}</div>
+  <textarea class="field" id="fbText" rows="5" maxlength="2000" placeholder="Расскажи, что хочешь…"></textarea>
+  <input class="field" id="fbContact" style="margin-top:10px" maxlength="120" placeholder="Как с тобой связаться (необязательно): @ник или почта">
+  <button class="btn wide" style="margin-top:12px" data-act="fbsend">Отправить</button>
+  <p class="mut" style="font-size:11px;margin-top:10px;line-height:1.4">Вместе с сообщением отправятся твоё имя, ник в Telegram и модель телефона — чтобы было проще разобраться с ошибкой.</p>`)}
+function sendFeedback(){const te=$('#fbText'),ce=$('#fbContact'),t=te?te.value.trim():'',c=ce?ce.value.trim():'';if(t.length<3)return toast('Напиши хотя бы пару слов ♡');
+  const url=(window.APP_CONFIG||{}).trackUrl;if(!url){closeSheet();return toast('Спасибо! Отправка сообщений скоро заработает ♡')}
+  const tg=TG(),u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;let did=localStorage.getItem('plan2027-did');if(!did){did='w'+uid()+uid();localStorage.setItem('plan2027-did',did)}
+  const p={event:'feedback',type:fbType,text:t.slice(0,2000),contact:c.slice(0,120),id:u?'tg'+u.id:did,name:u?[u.first_name,u.last_name].filter(Boolean).join(' '):(S.hero&&S.hero.name)||'',username:u&&u.username||'',source:u?'telegram':'web',initData:tg&&tg.initData||'',page:tab,ua:navigator.userAgent.slice(0,180)};
+  fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),keepalive:true}).then(()=>{closeSheet();haptic('success');toast('Сообщение отправлено — спасибо ♡')}).catch(()=>toast('Не получилось отправить, проверь интернет'))}
+function sheetAbout(){sheet(`<h2>О приложении</h2><p class="mut" style="margin:10px 0 14px;line-height:1.5">«Мой план на 2027» — личный трекер целей, привычек и мечт. Маленькие шаги каждый день, карта желаний, письмо себе в будущее и итоги года.<br><br>Фото: Unsplash (бесплатная лицензия) и подборки автора. Музыка: «Meditation Impromptu 02» — Kevin MacLeod (incompetech.com), CC BY 4.0.<br><br>Твои цели, письма и карта хранятся только в твоём браузере. Автору приложения видно лишь, что ты заходила: имя, ник в Telegram, уровень и число целей — чтобы понимать, сколько девушек пользуется планом ♡</p><button class="btn ghost wide" data-act="feedback">💌 Написать автору</button><button class="btn ghost wide" style="margin-top:10px" data-act="reset">Начать заново</button>`)}
 
 function editHeroSheet(){sheet(`<h2>Как тебя зовут?</h2><input class="field" id="heName" value="${esc(S.hero.name)}" style="margin-top:12px" placeholder="Имя"><button class="btn wide" style="margin-top:12px" data-act="closeSheet">Готово</button>`)}
 
@@ -1618,6 +1633,7 @@ document.addEventListener('click',e=>{
   if(d.delq){if(confirm('Удалить квест вместе с прогрессом?')){S.quests=S.quests.filter(q=>q.id!==d.delq);closeSheet();save();render()}return}
   if(d.addtpl){if(S.quests.filter(q=>!qDone(q)).length>=10)return toast('Уже 10 активных целей — заверши или удали одну');const nq=newQuest(TPL.find(t=>t.id===d.addtpl));S.quests.push(nq);closeSheet();save();render();if(nq.type==='sum')return editQuestSheet(nq.id);return toast('Цель добавлена ♡')}
   if(d.qedit)return editQuestSheet(d.qedit);
+  if(d.fbtype){fbType=d.fbtype;document.querySelectorAll('.sheet [data-fbtype]').forEach(x=>x.classList.toggle('on',x.dataset.fbtype===fbType));return}
   if(d.amtpick){const f=$('#editQ');if(f)f.elements.target.value=d.amtpick;return}
   if(d.qadd){const v=parseFloat(($('#qaddAmt')||{}).value);if(isNaN(v)||v<=0)return toast('Укажи сумму');const id=d.qadd;logStep(id,v,b);closeSheet();render();return toast('Добавлено ✨')}
   if(d.hlook||d.hcolor){if(d.hlook)S.hero.look=+d.hlook;if(d.hcolor)S.hero.color=d.hcolor;S.hero.name=$('#heName').value.trim()||S.hero.name;save();editHeroSheet();render();return}
@@ -1668,6 +1684,8 @@ document.addEventListener('click',e=>{
   if(a==='pBackup')return sheetBackup();
   if(a==='pStats')return sheetStats();
   if(a==='pAbout')return sheetAbout();
+  if(a==='feedback')return feedbackSheet();
+  if(a==='fbsend')return sendFeedback();
   if(a==='ava'){uploadAva=true;return $('#upPhoto').click()}
   if(a==='writeletter'){lmode='write';render();return scrollTo(0,0)}
   if(a==='closeSheet'){const n=$('#heName');if(n&&n.value.trim())S.hero.name=n.value.trim();save();closeSheet();return render()}

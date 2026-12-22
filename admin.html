@@ -78,7 +78,8 @@ const fmtDate=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
 const ago=d=>{const m=Math.round((Date.now()-d)/6e4);if(m<2)return'только что';if(m<60)return`${m} мин назад`;const h=Math.round(m/60);if(h<24)return`${h} ${plural(h,'час','часа','часов')} назад`;const dd=Math.round(h/24);return dd===1?'вчера':`${dd} ${plural(dd,'день','дня','дней')} назад`};
 const URL_=(window.APP_CONFIG||{}).trackUrl||'';
 const DEMO=new URLSearchParams(location.search).has('demo');
-let rows=[],filter='all',q='';
+let rows=[],fb=[],filter='all',q='';
+function demoFb(){const n=Date.now();return [[new Date(n-36e5).toISOString(),'💡 Идея','Добавьте марафон про чтение книг, очень хочу ✨','@anya.dreams','Аня','anya.dreams','telegram','mar','да'],[new Date(n-26e6).toISOString(),'🐞 Ошибка','Не сохраняется фото на заставку на айфоне','','Маша','','web','board',''],[new Date(n-90e6).toISOString(),'💜 Отзыв','Обожаю минутку визуализации, каждый вечер смотрю 💜','','Лиза','liza_k','telegram','home','да']]}
 
 function demoRows(){const names=[['Катя','katya_plan'],['Аня','anya.dreams'],['Маша',''],['Лиза','liza_k'],['Даша','dasha2027'],['Соня',''],['Вика','vika_travel'],['Полина','polly']],out=[];
   for(let i=0;i<180;i++){const k=i%names.length,u=names[k],d=new Date(Date.now()-Math.random()*13*864e5*(k<5?1:.5));out.push([d.toISOString(),k%3?'tg'+(1000+k):'w'+k,u[0],u[1],k%3?'telegram':'web',i<names.length?'signup':'open',1+k%6,2+k%4,k%9,k%3?'да':''])}
@@ -90,12 +91,12 @@ function login(err){$('#app').innerHTML=`<div class="glass login"><h1>Админ
   $('#lf').onsubmit=e=>{e.preventDefault();const k=$('#key').value.trim();if(!k)return;localStorage.setItem('plan2027-admin',k);load()}}
 
 async function load(){
-  if(DEMO){rows=demoRows();return draw()}
+  if(DEMO){rows=demoRows();fb=demoFb();return draw()}
   const k=localStorage.getItem('plan2027-admin');if(!URL_||!k)return login();
   $('#app').innerHTML='<p class="empty">Загружаю…</p>';
   try{const r=await fetch(`${URL_}?key=${encodeURIComponent(k)}&t=${Date.now()}`);const j=await r.json();
     if(j.error){localStorage.removeItem('plan2027-admin');return login('Неверный пароль')}
-    rows=j.rows||[];draw()}catch(e){login('Не получилось загрузить данные. Проверь интернет и адрес в config.js')}}
+    rows=j.rows||[];fb=j.feedback||[];draw()}catch(e){login('Не получилось загрузить данные. Проверь интернет и адрес в config.js')}}
 
 function users(){const m=new Map();
   for(const r of rows){const d=new Date(r[0]);if(isNaN(d))continue;const id=String(r[1]||'?');let u=m.get(id);
@@ -120,6 +121,9 @@ function draw(){
    <div class="glass card"><h3>Откуда заходят</h3><div class="meter"><i style="width:${U.length?tg/U.length*100:0}%;background:#7fbef0"></i><i style="flex:1;background:var(--acc)"></i></div>
     <p class="mut" style="font-size:13px">● <span style="color:#bfe0ff">Telegram</span> — ${tg} · ● <span style="color:var(--acc2)">Браузер</span> — ${U.length-tg}</p>
     <h3 style="margin-top:18px">Самые активные</h3>${[...U].sort((a,b)=>b.days.size-a.days.size).slice(0,3).map(u=>`<p style="font-size:14px;margin:4px 0">${esc(u.name||'Без имени')} <span class="mut">· ${u.days.size} ${plural(u.days.size,'день','дня','дней')}</span></p>`).join('')||'<p class="mut">Пока никого</p>'}</div></div>
+  <div class="glass card"><h3>💌 Отзывы и ошибки <span class="mut" style="font-size:13px">· ${fb.length}</span></h3>
+   ${fb.length?[...fb].reverse().slice(0,50).map(f=>`<div class="urow" style="align-items:flex-start"><div class="ava" style="font-size:18px">${esc(String(f[1]||'💬').split(' ')[0])}</div><div class="t"><b>${esc(String(f[1]||'').replace(/^\S+\s/,''))}</b> <span class="mut" style="font-size:12px">· ${esc(f[4]||'Без имени')}${f[5]?` · <a href="https://t.me/${encodeURIComponent(f[5])}" target="_blank" rel="noopener">@${esc(f[5])}</a>`:''}</span>
+     <p style="margin:6px 0 4px;line-height:1.45;white-space:pre-wrap">${esc(f[2])}</p><small>${f[3]?`контакт: ${esc(f[3])} · `:''}${ago(new Date(f[0]))}</small></div></div>`).join(''):'<p class="empty">Пока сообщений нет. Девушки смогут написать из «Профиль → Оставить отзыв» ♡</p>'}</div>
   <div class="glass card"><div class="tools"><h3 style="margin:0 8px 0 0">Кто заходил</h3>${[['all','Все'],['new','Новые'],['tg','Telegram'],['web','Браузер']].map(([k,n])=>`<button class="pill ${filter===k?'on':''}" data-f="${k}">${n}</button>`).join('')}<span style="flex:1"></span><input class="field" id="qs" placeholder="Поиск по имени или нику" style="max-width:240px;padding:9px 14px" value="${esc(q)}"></div>
    ${list.length?list.map(u=>`<div class="urow"><div class="ava">${esc((u.name||'?')[0].toUpperCase())}</div><div class="t"><b>${esc(u.name||'Без имени')}</b>${u.source==='telegram'?`<span class="badge tg">Telegram${u.verified?' ✓':''}</span>`:'<span class="badge">браузер</span>'}${u.first>=wk?'<span class="badge new">новая</span>':''}
      ${u.username?`<br><a href="https://t.me/${encodeURIComponent(u.username)}" target="_blank" rel="noopener">@${esc(u.username)}</a>`:''}
