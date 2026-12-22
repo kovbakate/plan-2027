@@ -585,6 +585,9 @@ input,textarea,select{color-scheme:dark}
 .marin{font-size:12.5px;color:var(--mut)}
 .marin summary{cursor:pointer;color:var(--acc2);margin:2px 0}
 .marin ol{margin:6px 0 4px 18px;line-height:1.45;color:#e6dbeb}
+.exrow{display:grid;grid-template-columns:1.5fr 1fr auto;gap:8px;margin:12px 0 2px}
+.exrow .btn{padding:12px 10px;font-size:14px;min-width:0}
+.exrow .btn .ic{width:20px;height:20px}
 /* письмо */
 .envhero{position:relative;height:300px;border-radius:28px;margin:10px 0 18px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px #0006;border:1px solid #ffffff22}
 .envhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#6b4f8a 0%,#4a3560 55%,#2a1f33 100%);mix-blend-mode:multiply;opacity:.6}
@@ -700,7 +703,12 @@ const LS='plan2027';
 function blank(){return{v:1,hero:null,color:'lavender',quests:[],log:{},board:{ratio:'9:16',bg:0,items:[]},medals:{}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&s.v){if(s.theme==='dark'&&!s.color)s.color='night';return Object.assign(blank(),s)}}catch(e){}return blank()}
 let S=load();
-function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){if(!save.w){save.w=1;toast('Браузер не даёт сохранять — открой в Safari или Chrome')}}checkMedals()}
+const CS=()=>{const t=TG();try{return t&&t.CloudStorage&&(!t.isVersionAtLeast||t.isVersionAtLeast('6.9'))?t.CloudStorage:null}catch(e){return null}};
+let csTimer=null;
+function cloudSave(){const cs=CS();if(!cs)return;clearTimeout(csTimer);csTimer=setTimeout(()=>{try{const str=JSON.stringify(S),parts=[];for(let i=0;i<str.length;i+=3500)parts.push(str.slice(i,i+3500));if(parts.length>300)return;parts.forEach((p,i)=>cs.setItem('s'+i,p));cs.setItem('sn',String(parts.length))}catch(e){}},1200)}
+function cloudLoad(){return new Promise(r=>{const cs=CS();if(!cs)return r(null);let done=false;const fin=v=>{if(!done){done=true;r(v)}};setTimeout(()=>fin(null),2500);
+  try{cs.getItem('sn',(e,n)=>{n=+n;if(e||!n)return fin(null);const keys=[...Array(n)].map((_,i)=>'s'+i);cs.getItems(keys,(e2,v)=>{if(e2||!v)return fin(null);try{fin(JSON.parse(keys.map(k=>v[k]||'').join('')))}catch(x){fin(null)}})})}catch(e){fin(null)}})}
+function save(){S.savedAt=Date.now();cloudSave();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){if(!save.w){save.w=1;toast('Браузер не даёт сохранять — открой в Safari или Chrome')}}checkMedals()}
 const day=k=>S.log[k]||(S.log[k]={steps:{},rit:{}});
 const dget=k=>S.log[k]||{steps:{},rit:{}};
 
@@ -1290,12 +1298,14 @@ function vTheme(){const t=WTHEMES.find(x=>x[0]===btheme)||WTHEMES[0],ph=photosOf
   <div style="position:sticky;bottom:calc(112px + env(safe-area-inset-bottom));margin-top:14px;display:flex;gap:8px"><button class="btn ghost" data-bmode="themes">‹ Темы</button><button class="btn lime" style="flex:1" data-bmode="themes">Готово · выбрано ${c}</button></div>`}
 function vBoardEdit(){
   const B=S.board,items=[...B.items].sort((a,b)=>a.z-b.z),it=B.items.find(i=>i.id===sel);
-  return `<div class="row" style="margin-bottom:10px"><button class="back" data-bmode="themes">‹ Темы</button><span class="sp"></span><h2>Мой коллаж</h2><span class="sp"></span><span style="width:64px"></span></div>
+  return `<div class="row" style="margin-bottom:10px"><button class="back" data-bmode="themes">‹ Темы</button><span class="sp"></span><h2>Мой коллаж</h2><span class="sp"></span><button class="pill on" data-act="boardsave">✓ Сохранить</button></div>
   <div class="row" style="margin-bottom:12px">${Object.keys(RATIOS).map(r=>`<button class="pill ${B.ratio===r?'on':''}" data-ratio="${r}">${r}</button>`).join('')}<span class="sp"></span><button class="pill" data-act="auto">🪄 Собрать</button></div>
   <div class="ptabs" style="margin:-4px 0 12px">${STYLES.map(([k,nm])=>`<button class="pill ${(B.style||'mosaic')===k?'on':''}" data-style="${k}">${nm}</button>`).join('')}</div>
   <div class="boardwrap"><div class="board" id="board" style="aspect-ratio:1/${boardH()};background:${bgCss(B.bg)}">
    ${items.map(itemHTML).join('')}
    ${!B.items.length?`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:#7d7199;font-weight:800">Добавь фото снизу ↓</div>`:''}</div></div>
+  <div class="exrow"><button class="btn" data-act="png">📲 На заставку</button><button class="btn ghost" data-act="story">📤 Сторис</button><button class="btn ghost" data-act="vis">${ico('eye')}</button></div>
+  <p class="mut" style="font-size:11.5px;text-align:center;margin:6px 0 0">${S.savedAt?`✓ Карта сохраняется сама · ${new Date(S.savedAt).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}`:'✓ Карта сохраняется сама'}</p>
   ${it?`<div class="seltools">${it.kind==='photo'?`<button class="btn lime sm" data-act="replace">🔄 Заменить фото</button><button class="pill ${it.done?'on':''}" data-act="won">★ ${it.done?'Сбылось!':'Сбылось'}</button>${it.fr?'':`<button class="pill" data-act="caption">✎ Подпись</button>`}`:''}${it.kind==='aff'?`<button class="pill" data-act="edittext">✎ Текст</button><button class="pill" data-act="tonote">📌 Записка</button>`:''}${it.kind==='note'?`<button class="pill" data-act="edittext">✎ Текст</button><button class="pill" data-act="notev">📌 Вид</button>`:''}${it.kind==='text'?`<button class="pill" data-act="edittext">✎ Текст</button>${TXCOLORS.map(c=>`<button class="pill" style="background:${c};width:30px;padding:0;height:30px" data-txc="${c}"></button>`).join('')}<button class="pill" data-act="font">Aa</button>`:''}<button class="pill" data-act="up">⬆</button><button class="pill" data-act="down">⬇</button><button class="pill" data-act="del">🗑</button><button class="pill on" data-act="desel">Готово</button></div>`:
    `<p class="mut sm" style="text-align:center;margin:10px 0;font-weight:700">Нажми на фото, чтобы выбрать. Нажми ещё раз — заменить.<br>Выбранное можно двигать, менять размер ↘ и поворачивать ⟳</p>`}
   <div class="card"><div class="ptabs">${[['photos','📷 Фото'],['mine','🖼 Мои'],['text','✍️ Надписи'],['stk','🌾 Декор'],['bg','🎨 Фон']].map(([k,n])=>`<button class="pill ${ptab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div>
@@ -1304,8 +1314,7 @@ function vBoardEdit(){
    ${ptab==='text'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Заголовки</div><div class="row">${PHRASES.map(p=>`<button class="pill" data-addtx="${esc(p)}">${esc(p)}</button>`).join('')}</div><form id="txForm" class="row" style="margin:10px 0 16px;flex-wrap:nowrap"><input class="field" name="t" placeholder="Свой заголовок"><button class="btn sm">＋</button></form><div class="mut sm" style="font-weight:800;margin-bottom:6px">Аффирмации ${S.board.style==='grid'?'':'— появятся записками на булавке 📌'}</div>${affHelperHTML()}`:''}
    ${ptab==='stk'?`<div class="mut sm" style="font-weight:800;margin-bottom:6px">Сухоцветы</div><div class="row" style="margin-bottom:12px">${Object.entries(DECO).map(([k,n])=>`<button class="pill" data-adddc="${k}"><img src="${decoSrc(k)}" style="height:30px"> ${n}</button>`).join('')}</div><div class="stk">${STICKERS.map(s=>`<button data-addst="${s}" style="${s==='★'?'color:#f2c14e':''}">${s}</button>`).join('')}</div>`:''}
    ${ptab==='bg'?`<div class="bgs">${BGS.map(([n],i)=>`<button class="${B.bg===i?'on':''}" style="background:${bgCss(i)}" title="${n}" data-bg="${i}"></button>`).join('')}</div>`:''}</div>
-  <div class="row"><button class="btn" style="flex:1" data-act="png">📲 Сохранить как обои</button><button class="btn ghost" data-act="clearboard">Очистить</button></div>
-  <div class="row" style="margin-top:8px;flex-wrap:nowrap"><button class="btn ghost sm" style="flex:1" data-act="story">📤 Для сторис</button><button class="btn ghost sm" style="flex:1" data-act="savetpl">💾 Как шаблон</button><button class="btn ghost sm" style="flex:1" data-act="vis">🔮 Смотреть</button></div>`;
+  <div class="row" style="margin-top:4px"><button class="btn ghost sm" style="flex:1" data-act="savetpl">💾 Сохранить как шаблон</button><button class="btn ghost sm" data-act="clearboard">Очистить</button></div>`;
 }
 function itemHTML(i,mini){
   const base=`left:${i.x}%;top:${i.y}%;transform:translate(-50%,-50%) rotate(${i.r}deg);z-index:${i.z+1}`;
@@ -1629,6 +1638,7 @@ document.addEventListener('click',e=>{
   if(a==='uploadReplace'){uploadReplace=sel;closeSheet();return $('#upPhoto').click()}
   if(a==='notev'&&it){it.v=NOTEALL[(NOTEALL.indexOf(it.v)+1)%4];save();return render()}
   if(a==='vis')return visualize();
+  if(a==='boardsave'){sel=null;S.board.laid=true;save();haptic('success');render();sheet(`<div style="text-align:center"><div class="gi big" style="margin-bottom:14px">${ico('check','ic g')}</div><h2>Карта сохранена ♡</h2><p class="mut sm" style="margin:8px auto 16px;max-width:300px;line-height:1.5">Она останется здесь, даже если закрыть приложение. Поставь её на заставку, чтобы видеть мечты каждый день.</p><button class="btn wide" data-act="png">📲 Поставить на заставку</button><button class="btn ghost wide" style="margin-top:10px" data-act="story">📤 Картинка для сторис</button><button class="lite" style="margin-top:14px" data-act="closeSheet">Готово</button></div>`);return}
   if(a==='garden')return gardenSheet();
   if(a==='mardo')return doMar(b);
   if(a==='marstop'){if(confirm('Остановить марафон? Прогресс по нему сбросится.')){S.mar=null;save();render()}return}
@@ -1642,7 +1652,7 @@ document.addEventListener('click',e=>{
   if(a==='aiAdd')return aiSheet({mode:bmode==='edit'&&tab==='board'?'edit':'add'});
   if(a==='aiTheme')return aiSheet({mode:'add',cat:btheme});
   if(a==='aiReplace')return aiSheet({mode:'replace',id:sel});
-  if(a==='story'){sel=null;render();return exportStory()}
+  if(a==='story'){closeSheet();sel=null;render();return exportStory()}
   if(a==='savetpl'){if(!S.board.items.some(i=>i.kind==='photo'))return toast('Сначала добавь фото на карту');const n=prompt('Как назовём шаблон?','Мой шаблон');if(!n)return;S.myTpls=S.myTpls||[];if(S.myTpls.length>=6)return toast('Можно хранить до 6 своих шаблонов — удали один');
     S.myTpls.unshift({id:uid(),n:n.trim().slice(0,28),d:'Мой шаблон',ratio:S.board.ratio,bg:S.board.bg,style:S.board.style||'mosaic',items:JSON.parse(JSON.stringify(S.board.items))});save();return toast('Шаблон сохранён — он первый в списке шаблонов ♡')}
   if(a==='ics')return makeICS();
@@ -1655,7 +1665,7 @@ document.addEventListener('click',e=>{
   if(a==='clearboard'){if(confirm('Убрать всё с карты?')){S.board.items=[];sel=null;save();render()}return}
   if(a==='upload'){uploadCat=null;return $('#upPhoto').click()}
   if(a==='uploadTheme'){uploadCat=btheme;return $('#upPhoto').click()}
-  if(a==='png'){sel=null;render();return exportPNG()}
+  if(a==='png'){closeSheet();sel=null;render();return exportPNG()}
   if(a==='share')return shareResults();
   if(a==='export'){const bl=new Blob([JSON.stringify(Object.assign({},S,{userPhotos:USER}))],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=`plan2027-${today()}.json`;l.click();return toast('Копия сохранена')}
   if(a==='import')return $('#upJson').click();
@@ -1692,6 +1702,8 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==tab&
 (async()=>{
   try{drawSky()}catch(e){}
   try{await openDB();await idbAll()}catch(e){}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  try{const c=await cloudLoad();if(c&&c.v&&(c.savedAt||0)>(S.savedAt||0)){S=Object.assign(blank(),c);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}}catch(e){}
   openAudioDB().then(()=>{try{if(adb){const q=adb.transaction('audio').objectStore('audio').get('mine');q.onsuccess=()=>{if(q.result)mineURL=URL.createObjectURL(q.result)}}}catch(e){}});
   if(S.letter){S.letters=S.letters||[];S.letters.push(Object.assign({id:uid()},S.letter));delete S.letter;save()}
   S.quests.forEach(q=>{const t=TPL.find(x=>x.id===q.tpl);if(t&&!q.cover)q.img=t.img});
